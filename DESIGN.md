@@ -123,6 +123,16 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 - **Sound:** every press, detent and step sounds through the registry's `FormulaSound`, at the level the panel's own volume control sets and silenced by its mute key.
 - `prefers-reduced-motion`: the display rests at 0.00 and the switch bars turn without a transition; knobs still follow the pointer.
 
+`/lab/dither-wave` is a stage to draw on, after the Open Graph card of Outtrue by Jakub Krehel, under the same crumb and bare title as `/lab/ascii`, then a one-line credit.
+
+- **Look:** the stage keeps the card's tones in both colour schemes (`--dither-*` in `apps/web/src/index.css`, under `[data-lab="dither-wave"]`), at the card's 1200:630 ratio and 16px radius. The card's text is drawn where the card has it, in the card's own face: Inter at its display optical size, SemiBold, 64px on the 1200px card, -0.01em, matched to the original line by line. It is the page's only use of Inter, and it is hidden from screen readers. It is drawn twice: in the card's colours under the ink, and dark over the ink, as strong as the ink under it is dense, so the text stays readable inside the wave.
+- **Layout:** `max-w-lab`, the header at the 576px measure. Under the stage, the gestures in 14px `muted-foreground`, then a switch, "Show text", at the end, on by default: a native checkbox drawn as a 36×20px track whose thumb sits at the end when on (`foreground` track, `background` thumb) and at the start when off (`border` track, `muted-foreground` thumb). Both text layers fade together through a blur sized with them (10px on the 1200px card), in 300ms and out 200ms on `ease-settle`, as a transition so a second press turns it round mid-way.
+- **Canvas:** 120 square cells across at every width, snapped to device pixels. The ink has one colour; a 4×4 ordered dither draws its density, so it fades through the card's patterns: solid, a grid of holes, a checker, a grid of dots. Each cell runs a little early or late, so one pattern melts into the next.
+- **Gestures:** a drag lays a line that swells into the card's wave, 12 cells thick with a crest every 23, its proportions on the original, which runs along the stroke. A press that does not move leaves a ripple, the wave bent into a ring, which pushes the ink it passes. A pointer that moves over the stage without pressing stirs the water the ink floats on. Ink clears itself in about three seconds. The stage is `touch-pan-y`, like the ASCII scenes.
+- **Loop:** the ASCII scenes' engine (`useGlyphCanvas`). The canvas sleeps once the ink is gone and the water is still.
+- `prefers-reduced-motion`: the wave holds still, with no spring, no stir and no ripple; a press leaves a dot. Ink still fades.
+- **Wiring:** a row on the Lab and the home page (`DitherIcon`: a zigzag of cells fading from solid to faint, the fade running the other way on hover or focus, as the ASCII row's light crosses its grid), its own Open Graph card, a sitemap entry and a Markdown twin.
+
 ### Literal UI
 
 `/lab/literal-ui` is the fourth: a family of pieces, each one a UI SDK component built as the object it is named after. It is an index page (see Site) under the crumb "Alexandre Joly / Lab", and its list is a grid of slots, not rows.

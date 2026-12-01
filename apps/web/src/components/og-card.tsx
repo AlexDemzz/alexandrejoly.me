@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { CarouselIcon } from "@/components/carousel-icon";
 import { COMPONENT_ICONS } from "@/components/component-icons";
+import { DitherIcon } from "@/components/dither-icon";
 import { FormulaIcon } from "@/components/formula-icon";
 import { Formula1Icon } from "@/components/formula1-icon";
 import { LabIcon } from "@/components/lab-icon";
@@ -234,6 +235,24 @@ export const FormulaOgCard = () => (
       </OgGlyphFrame>
     }
     title={FORMULA_CARD.title}
+  />
+);
+
+export const DITHER_CARD = {
+  description: "An Open Graph card’s wave, drawn by hand: drag, tap, stir.",
+  title: "Dither Wave",
+};
+
+/** The `/lab/dither-wave` card. */
+export const DitherOgCard = () => (
+  <OgCardFrame
+    description={DITHER_CARD.description}
+    media={
+      <OgGlyphFrame className="size-32" scale="scale-500">
+        <DitherIcon />
+      </OgGlyphFrame>
+    }
+    title={DITHER_CARD.title}
   />
 );
 

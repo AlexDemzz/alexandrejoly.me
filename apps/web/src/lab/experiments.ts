@@ -2,6 +2,7 @@ export const LAB_PATH = "lab";
 export const ASCII_PATH = "lab/ascii";
 export const FORMULA_PATH = "lab/formula-2030";
 export const FORMULA1_PATH = "lab/formula-1";
+export const DITHER_PATH = "lab/dither-wave";
 /** The family of pieces, at `/lab/literal-ui`; each piece's page sits under it. */
 export const LITERAL_PATH = "lab/literal-ui";
 export const TOAST_PATH = "lab/literal-ui/toast";

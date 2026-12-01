@@ -3,6 +3,7 @@ import type { LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { COMPONENT_ICONS } from "@/components/component-icons";
+import { DitherIcon } from "@/components/dither-icon";
 import { FormulaIcon } from "@/components/formula-icon";
 import { Formula1Icon } from "@/components/formula1-icon";
 import {
@@ -20,6 +21,7 @@ import { RowList, RowListItems, RowListMore } from "@/components/row-list";
 import { SkillIcon } from "@/components/skill-icon";
 import {
   ASCII_PAGE,
+  DITHER_PAGE,
   FORMULA_PAGE,
   FORMULA1_PAGE,
   LITERAL_PAGE,
@@ -197,6 +199,17 @@ export const LabRows = ({ limit }: { limit?: number }) => (
   <Rows
     limit={limit}
     rows={[
+      <PageRow
+        description={DITHER_PAGE.rowDescription}
+        key="dither-wave"
+        media={
+          <ItemLightMedia>
+            <DitherIcon />
+          </ItemLightMedia>
+        }
+        title={DITHER_PAGE.title}
+        to="/lab/dither-wave"
+      />,
       <PageRow
         description={LITERAL_PAGE.rowDescription}
         key="literal-ui"
