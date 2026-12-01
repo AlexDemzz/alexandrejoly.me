@@ -1,20 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LabRows } from "@/components/home-rows";
-import { IndexPage } from "@/components/index-page";
+import { IndexPageContent } from "@/components/index-page";
 import { LAB_CARD } from "@/components/og-card";
 import { LAB_PAGE } from "@/content";
 import { LAB_PATH } from "@/lab/experiments";
+import { LabIndexNav } from "@/lab/lab-sidebar";
 import { pageHead } from "@/lib/head";
 
 const LabPage = () => (
-  <IndexPage
+  <IndexPageContent
     intro={LAB_PAGE.intro}
     listTitle={LAB_PAGE.listTitle}
+    nav={<LabIndexNav />}
     title={LAB_PAGE.title}
   >
     <LabRows />
-  </IndexPage>
+  </IndexPageContent>
 );
 
 const head = pageHead({

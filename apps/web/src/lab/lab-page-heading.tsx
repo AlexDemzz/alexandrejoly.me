@@ -7,7 +7,6 @@ import {
 } from "@portfolio/ui/components/breadcrumb";
 import { Heading } from "@portfolio/ui/components/heading";
 import { Text, TextLink } from "@portfolio/ui/components/text";
-import { cn } from "@portfolio/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -80,26 +79,27 @@ export const LiteralBreadcrumb = () => (
   </LabBreadcrumb>
 );
 
-/** The breadcrumb, title and credit at the top of a lab experiment page. */
+/** The breadcrumb, title, credit and hint at the top of a lab experiment page. */
 export const LabPageHeading = ({
-  className,
   credit,
+  hint,
+  nav,
   title,
 }: {
-  className?: string;
   credit?: readonly CreditRun[];
+  /** A line under the credit, such as a tip for the page. */
+  hint?: ReactNode;
+  /** The row above the title: the breadcrumb, and below md the Lab menu button. */
+  nav: ReactNode;
   title: string;
 }) => (
   // Not <header>: content extractors drop it, and it holds the page's title and credit.
-  <div className={cn("flex flex-col items-start gap-5 pb-6", className)}>
-    <LabBreadcrumb />
-    {credit ? (
-      <div>
-        <PageTitle>{title}</PageTitle>
-        <Credit runs={credit} />
-      </div>
-    ) : (
+  <div className="flex flex-col items-start gap-5 pb-6">
+    {nav}
+    <div>
       <PageTitle>{title}</PageTitle>
-    )}
+      {credit ? <Credit runs={credit} /> : null}
+      {hint}
+    </div>
   </div>
 );

@@ -326,6 +326,7 @@ export const literalMarkdown = () =>
 export const asciiMarkdown = () =>
   markdownDocument([
     `# ${ASCII_PAGE.title}`,
+    paragraphs([[...ASCII_PAGE.credit]]),
     section(
       "Scenes",
       EXPERIMENTS.map(

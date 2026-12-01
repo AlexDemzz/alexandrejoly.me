@@ -1,3 +1,4 @@
+import { HotkeysProvider } from "@tanstack/react-hotkeys";
 import {
   HeadContent,
   Outlet,
@@ -9,6 +10,7 @@ import type { ReactNode } from "react";
 
 import { NotFound } from "@/components/not-found";
 import { SITE } from "@/content";
+import { readerPlatform } from "@/lib/platform";
 
 import appCss from "../index.css?url";
 
@@ -40,13 +42,19 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
   </html>
 );
 
-const RootComponent = () => (
-  <RootDocument>
-    <Outlet />
-  </RootDocument>
-);
+const RootComponent = () => {
+  const { platform } = Route.useRouteContext();
+  return (
+    <RootDocument>
+      <HotkeysProvider defaultOptions={{ platform }}>
+        <Outlet />
+      </HotkeysProvider>
+    </RootDocument>
+  );
+};
 
 export const Route = createRootRoute({
+  beforeLoad: () => ({ platform: readerPlatform() }),
   component: RootComponent,
   notFoundComponent: NotFound,
   head: ({ matches }) => ({

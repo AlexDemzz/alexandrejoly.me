@@ -198,6 +198,9 @@ export const LAB_PAGE = {
 
 /** The lab's first experiment, at `/lab/ascii`. */
 export const ASCII_PAGE = {
+  credit: [
+    "Scenes drawn in glyphs on a canvas. Each one answers a drag, a hold or a fling, and shows the formula that draws it.",
+  ],
   description: `ASCII scenes by ${SITE.name}: pictures drawn in glyphs on a canvas that answer a drag, a hold or a fling.`,
   documentTitle: `ASCII – Lab – ${SITE.name}`,
   rowDescription:

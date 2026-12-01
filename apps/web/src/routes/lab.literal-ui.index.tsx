@@ -1,22 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { IndexPage } from "@/components/index-page";
+import { IndexPageContent } from "@/components/index-page";
 import { LITERAL_CARD } from "@/components/og-card";
 import { LITERAL_PAGE } from "@/content";
 import { LITERAL_PATH } from "@/lab/experiments";
-import { LabBreadcrumb } from "@/lab/lab-page-heading";
+import { LabPageNav } from "@/lab/lab-sidebar";
 import { PieceGrid } from "@/lab/literal-ui/piece-grid";
 import { pageHead } from "@/lib/head";
 
 const LiteralPage = () => (
-  <IndexPage
+  <IndexPageContent
     intro={LITERAL_PAGE.intro}
     listTitle={LITERAL_PAGE.listTitle}
-    nav={<LabBreadcrumb />}
+    nav={<LabPageNav />}
     title={LITERAL_PAGE.title}
   >
     <PieceGrid />
-  </IndexPage>
+  </IndexPageContent>
 );
 
 const head = pageHead({

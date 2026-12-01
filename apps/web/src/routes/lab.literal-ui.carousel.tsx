@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { DocsHeader, DocsSections } from "@/components/docs/docs-sections";
 import { CAROUSEL_CARD } from "@/components/og-card";
-import { SiteFooter } from "@/components/site-footer";
 import { CAROUSEL_PAGE } from "@/content";
 import {
   CAROUSEL_API,
@@ -12,7 +11,8 @@ import {
 } from "@/lab/carousel/docs";
 import { CarouselSoundScope } from "@/lab/carousel/sound-chrome";
 import { CAROUSEL_PATH } from "@/lab/experiments";
-import { CreditRuns, LiteralBreadcrumb } from "@/lab/lab-page-heading";
+import { CreditRuns } from "@/lab/lab-page-heading";
+import { LiteralPageNav } from "@/lab/lab-sidebar";
 import { getLabItemCode } from "@/lib/component-code";
 import { pageHead } from "@/lib/head";
 import { headingIds } from "@/lib/heading-ids";
@@ -23,15 +23,15 @@ const MainDemo = CAROUSEL_DEMO.Component;
 const CarouselPage = () => {
   const code = Route.useLoaderData();
   return (
-    <main className="content-grid py-12 sm:py-32 md:py-16" data-lab="carousel">
+    <div data-lab="carousel">
       <CarouselSoundScope>
         <DocsHeader
           description={<CreditRuns runs={CAROUSEL_PAGE.credit} />}
-          nav={<LiteralBreadcrumb />}
+          nav={<LiteralPageNav />}
           title={CAROUSEL_PAGE.title}
         />
 
-        <div className="breakout" data-carousel-room="">
+        <div data-carousel-room="">
           <ComponentPreview
             Chrome={CAROUSEL_DEMO.Chrome}
             code={code.demos[CAROUSEL_DEMO.file]}
@@ -40,19 +40,16 @@ const CarouselPage = () => {
           </ComponentPreview>
         </div>
 
-        <div>
-          <DocsSections
-            api={CAROUSEL_API}
-            cli={code.cli}
-            demos={code.demos}
-            examples={CAROUSEL_EXAMPLES}
-            ids={ids}
-            usage={code.usage}
-          />
-          <SiteFooter />
-        </div>
+        <DocsSections
+          api={CAROUSEL_API}
+          cli={code.cli}
+          demos={code.demos}
+          examples={CAROUSEL_EXAMPLES}
+          ids={ids}
+          usage={code.usage}
+        />
       </CarouselSoundScope>
-    </main>
+    </div>
   );
 };
 

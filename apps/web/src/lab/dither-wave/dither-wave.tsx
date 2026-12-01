@@ -1,7 +1,8 @@
 import "@fontsource-variable/inter/opsz.css";
-import { cn } from "@portfolio/ui/lib/utils";
+import { TextTIcon, TextTSlashIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
+import { PreviewToggle } from "@/components/docs/component-preview";
 import { DITHER_PAGE } from "@/content";
 
 import { useGlyphCanvas } from "../engine";
@@ -21,20 +22,8 @@ const LINES: readonly CardLine[] = [
 const setup = createDitherWave(LINES);
 
 /**
- * A native checkbox drawn as a switch: the thumb's side says on or off, and its colour never has to.
- * The transparent borders are what forced-colors mode draws, since it drops both fills.
- */
-const SWITCH = cn(
-  "bg-border relative h-5 w-9 flex-none cursor-pointer appearance-none rounded-full border border-transparent",
-  "before:bg-muted-foreground before:absolute before:inset-y-0.5 before:start-0.5 before:aspect-square before:rounded-full before:border before:border-transparent",
-  "checked:bg-foreground checked:before:bg-background checked:before:translate-x-4 rtl:checked:before:-translate-x-4",
-  "transition-colors duration-150 ease-out motion-safe:before:transition-transform motion-safe:before:duration-150 motion-safe:before:ease-out",
-  "focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
-);
-
-/**
  * The card as a stage to draw on, rounded on a black frame of drifting smoke: its text at rest, the ink over it,
- * then the gestures and the text's toggle.
+ * the text's toggle in the frame's top end, then the gestures.
  */
 export const DitherWave = () => {
   const { canvasRef } = useGlyphCanvas(setup);
@@ -81,26 +70,23 @@ export const DitherWave = () => {
             data-dither-layer="inked"
           />
         </div>
+        <div
+          className="absolute end-1.5 top-1.5 sm:end-3 sm:top-3"
+          data-dither-chrome
+        >
+          <PreviewToggle
+            label={DITHER_PAGE.textToggle}
+            onPressedChange={setText}
+            pressed={text}
+          >
+            {text ? <TextTIcon aria-hidden /> : <TextTSlashIcon aria-hidden />}
+          </PreviewToggle>
+        </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-muted-foreground text-sm">
-          {DITHER_PAGE.hint}
-          <span className="can-hover:inline hidden">
-            {DITHER_PAGE.hoverHint}
-          </span>
-        </p>
-        <label className="text-foreground flex min-h-8 cursor-pointer items-center gap-2 text-sm font-medium select-none">
-          <input
-            checked={text}
-            className={SWITCH}
-            onChange={(event) => {
-              setText(event.target.checked);
-            }}
-            type="checkbox"
-          />
-          {DITHER_PAGE.textToggle}
-        </label>
-      </div>
+      <p className="text-muted-foreground mt-4 text-sm">
+        {DITHER_PAGE.hint}
+        <span className="can-hover:inline hidden">{DITHER_PAGE.hoverHint}</span>
+      </p>
     </div>
   );
 };

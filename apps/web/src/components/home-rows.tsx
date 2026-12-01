@@ -3,9 +3,6 @@ import type { LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { COMPONENT_ICONS } from "@/components/component-icons";
-import { DitherIcon } from "@/components/dither-icon";
-import { FormulaIcon } from "@/components/formula-icon";
-import { Formula1Icon } from "@/components/formula1-icon";
 import {
   ItemLight,
   ItemLightActions,
@@ -14,22 +11,12 @@ import {
   ItemLightMedia,
   ItemLightTitle,
 } from "@/components/item-light";
-import { LabIcon } from "@/components/lab-icon";
-import { LiteralIcon } from "@/components/literal-icon";
 import { MediaBackdrop } from "@/components/media-backdrop";
 import { RowList, RowListItems, RowListMore } from "@/components/row-list";
 import { SkillIcon } from "@/components/skill-icon";
-import {
-  ASCII_PAGE,
-  DITHER_PAGE,
-  FORMULA_PAGE,
-  FORMULA1_PAGE,
-  LITERAL_PAGE,
-  PROJECTS,
-  SKILLS,
-  skillHref,
-} from "@/content";
+import { PROJECTS, SKILLS, skillHref } from "@/content";
 import type { Project } from "@/content";
+import { LAB_PAGES } from "@/lab/lab-pages";
 import { REGISTRY_ITEMS } from "@/lib/registry";
 import { isSkillPageName } from "@/skill-pages";
 
@@ -198,63 +185,19 @@ export const SkillRows = ({ limit }: { limit?: number }) => (
 export const LabRows = ({ limit }: { limit?: number }) => (
   <Rows
     limit={limit}
-    rows={[
+    rows={LAB_PAGES.map(({ description, Icon, title, to }) => (
       <PageRow
-        description={DITHER_PAGE.rowDescription}
-        key="dither-wave"
+        description={description}
+        key={to}
         media={
           <ItemLightMedia>
-            <DitherIcon />
+            <Icon />
           </ItemLightMedia>
         }
-        title={DITHER_PAGE.title}
-        to="/lab/dither-wave"
-      />,
-      <PageRow
-        description={LITERAL_PAGE.rowDescription}
-        key="literal-ui"
-        media={
-          <ItemLightMedia>
-            <LiteralIcon />
-          </ItemLightMedia>
-        }
-        title={LITERAL_PAGE.title}
-        to="/lab/literal-ui"
-      />,
-      <PageRow
-        description={FORMULA1_PAGE.rowDescription}
-        key="formula-1"
-        media={
-          <ItemLightMedia>
-            <Formula1Icon />
-          </ItemLightMedia>
-        }
-        title={FORMULA1_PAGE.title}
-        to="/lab/formula-1"
-      />,
-      <PageRow
-        description={FORMULA_PAGE.rowDescription}
-        key="formula-2030"
-        media={
-          <ItemLightMedia>
-            <FormulaIcon />
-          </ItemLightMedia>
-        }
-        title={FORMULA_PAGE.title}
-        to="/lab/formula-2030"
-      />,
-      <PageRow
-        description={ASCII_PAGE.rowDescription}
-        key="ascii"
-        media={
-          <ItemLightMedia>
-            <LabIcon />
-          </ItemLightMedia>
-        }
-        title={ASCII_PAGE.title}
-        to="/lab/ascii"
-      />,
-    ]}
+        title={title}
+        to={to}
+      />
+    ))}
   />
 );
 

@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ASCII_PAGE, FORMULA1_PAGE, FORMULA_PAGE } from "@/content";
 import { extractableText } from "@/lib/extractable-text";
 
-import { LabPageHeading } from "./lab-page-heading";
+import { LabBreadcrumb, LabPageHeading } from "./lab-page-heading";
 
 // A real <Link> needs a mounted router; the breadcrumb is dropped by extractors anyway.
 vi.mock("@tanstack/react-router", () => ({
@@ -19,7 +19,9 @@ const creditRuns = (
 describe("LabPageHeading", () => {
   it("keeps the ASCII title in the text extractors read without JavaScript", () => {
     const text = extractableText(
-      renderToStaticMarkup(<LabPageHeading title={ASCII_PAGE.title} />)
+      renderToStaticMarkup(
+        <LabPageHeading nav={<LabBreadcrumb />} title={ASCII_PAGE.title} />
+      )
     );
 
     expect(text).toContain(ASCII_PAGE.title);
@@ -33,7 +35,11 @@ describe("LabPageHeading", () => {
     (_name, page) => {
       const text = extractableText(
         renderToStaticMarkup(
-          <LabPageHeading credit={page.credit} title={page.title} />
+          <LabPageHeading
+            credit={page.credit}
+            nav={<LabBreadcrumb />}
+            title={page.title}
+          />
         )
       );
 

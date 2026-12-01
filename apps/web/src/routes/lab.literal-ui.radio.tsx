@@ -3,10 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { DocsHeader, DocsSections } from "@/components/docs/docs-sections";
 import { RADIO_CARD } from "@/components/og-card";
-import { SiteFooter } from "@/components/site-footer";
 import { RADIO_PAGE } from "@/content";
 import { RADIO_PATH } from "@/lab/experiments";
-import { CreditRuns, LiteralBreadcrumb } from "@/lab/lab-page-heading";
+import { CreditRuns } from "@/lab/lab-page-heading";
+import { LiteralPageNav } from "@/lab/lab-sidebar";
 import { RADIO_API, RADIO_DEMO, RADIO_EXAMPLES } from "@/lab/radio/docs";
 import { RadioSoundScope } from "@/lab/radio/sound-chrome";
 import { getLabItemCode } from "@/lib/component-code";
@@ -19,15 +19,15 @@ const MainDemo = RADIO_DEMO.Component;
 const RadioPage = () => {
   const code = Route.useLoaderData();
   return (
-    <main className="content-grid py-12 sm:py-32 md:py-16" data-lab="radio">
+    <div data-lab="radio">
       <RadioSoundScope>
         <DocsHeader
           description={<CreditRuns runs={RADIO_PAGE.credit} />}
-          nav={<LiteralBreadcrumb />}
+          nav={<LiteralPageNav />}
           title={RADIO_PAGE.title}
         />
 
-        <div className="breakout" data-radio-shelf="">
+        <div data-radio-shelf="">
           <ComponentPreview
             Chrome={RADIO_DEMO.Chrome}
             code={code.demos[RADIO_DEMO.file]}
@@ -36,19 +36,16 @@ const RadioPage = () => {
           </ComponentPreview>
         </div>
 
-        <div>
-          <DocsSections
-            api={RADIO_API}
-            cli={code.cli}
-            demos={code.demos}
-            examples={RADIO_EXAMPLES}
-            ids={ids}
-            usage={code.usage}
-          />
-          <SiteFooter />
-        </div>
+        <DocsSections
+          api={RADIO_API}
+          cli={code.cli}
+          demos={code.demos}
+          examples={RADIO_EXAMPLES}
+          ids={ids}
+          usage={code.usage}
+        />
       </RadioSoundScope>
-    </main>
+    </div>
   );
 };
 

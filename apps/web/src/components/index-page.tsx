@@ -19,7 +19,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SITE } from "@/content";
 import { EXACT_ACTIVE } from "@/lib/link";
 
-const HomeBreadcrumb = () => (
+/** The way up from a page right under the home. */
+export const HomeBreadcrumb = () => (
   <Breadcrumb>
     <BreadcrumbList>
       <BreadcrumbItem>
@@ -31,33 +32,37 @@ const HomeBreadcrumb = () => (
   </Breadcrumb>
 );
 
-/** A section's index: its title and intro, then one titled list of its pages. */
-export const IndexPage = ({
-  children,
-  intro,
-  listTitle,
-  nav,
-  title,
-}: {
+interface IndexPageProps {
   children: ReactNode;
   intro: string;
   listTitle: string;
   /** The way up, for an index that sits under another. Defaults to the home alone. */
   nav?: ReactNode;
   title: string;
-}) => (
-  <main className="max-w-column mx-auto px-6 py-12 sm:py-32 md:py-16">
+}
+
+/** An index's title and intro, then its one titled list, for a page whose layout draws the container. */
+export const IndexPageContent = ({
+  children,
+  intro,
+  listTitle,
+  nav,
+  title,
+}: IndexPageProps) => (
+  <>
     {/* Not <header>: content extractors drop it, and it holds the page title and intro. */}
     <div className="flex flex-col items-start gap-5 pb-6">
       {nav ?? <HomeBreadcrumb />}
-      <Heading
-        render={({ children: heading, ...props }) => (
-          <h1 {...props}>{heading}</h1>
-        )}
-      >
-        {title}
-      </Heading>
-      <Text>{intro}</Text>
+      <div>
+        <Heading
+          render={({ children: heading, ...props }) => (
+            <h1 {...props}>{heading}</h1>
+          )}
+        >
+          {title}
+        </Heading>
+        <Text>{intro}</Text>
+      </div>
     </div>
 
     <SectionStack>
@@ -66,7 +71,13 @@ export const IndexPage = ({
         <SectionContent>{children}</SectionContent>
       </Section>
     </SectionStack>
+  </>
+);
 
+/** A section's index: its title and intro, then one titled list of its pages. */
+export const IndexPage = (props: IndexPageProps) => (
+  <main className="max-w-column mx-auto px-6 py-12 sm:py-32 md:py-16">
+    <IndexPageContent {...props} />
     <SiteFooter />
   </main>
 );

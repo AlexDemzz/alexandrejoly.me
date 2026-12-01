@@ -3,10 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { DocsHeader, DocsSections } from "@/components/docs/docs-sections";
 import { TOAST_CARD } from "@/components/og-card";
-import { SiteFooter } from "@/components/site-footer";
 import { TOAST_PAGE } from "@/content";
 import { TOAST_PATH } from "@/lab/experiments";
-import { CreditRuns, LiteralBreadcrumb } from "@/lab/lab-page-heading";
+import { CreditRuns } from "@/lab/lab-page-heading";
+import { LiteralPageNav } from "@/lab/lab-sidebar";
 import { TOAST_API, TOAST_DEMO, TOAST_EXAMPLES } from "@/lab/toast/docs";
 import { ToastSoundScope } from "@/lab/toast/sound-chrome";
 import { getLabItemCode } from "@/lib/component-code";
@@ -19,15 +19,15 @@ const MainDemo = TOAST_DEMO.Component;
 const ToastPage = () => {
   const code = Route.useLoaderData();
   return (
-    <main className="content-grid py-12 sm:py-32 md:py-16" data-lab="toast">
+    <div data-lab="toast">
       <ToastSoundScope>
         <DocsHeader
           description={<CreditRuns runs={TOAST_PAGE.credit} />}
-          nav={<LiteralBreadcrumb />}
+          nav={<LiteralPageNav />}
           title={TOAST_PAGE.title}
         />
 
-        <div className="breakout" data-toast-kitchen="">
+        <div data-toast-kitchen="">
           <ComponentPreview
             Chrome={TOAST_DEMO.Chrome}
             code={code.demos[TOAST_DEMO.file]}
@@ -36,19 +36,16 @@ const ToastPage = () => {
           </ComponentPreview>
         </div>
 
-        <div>
-          <DocsSections
-            api={TOAST_API}
-            cli={code.cli}
-            demos={code.demos}
-            examples={TOAST_EXAMPLES}
-            ids={ids}
-            usage={code.usage}
-          />
-          <SiteFooter />
-        </div>
+        <DocsSections
+          api={TOAST_API}
+          cli={code.cli}
+          demos={code.demos}
+          examples={TOAST_EXAMPLES}
+          ids={ids}
+          usage={code.usage}
+        />
       </ToastSoundScope>
-    </main>
+    </div>
   );
 };
 

@@ -27,30 +27,35 @@ interface PreviewToggleProps {
   pressed: boolean;
 }
 
-/** A docs-only toggle in the preview's top corner: a ghost icon button, secondary while pressed. */
+/**
+ * A docs-only toggle in the preview's top corner: a ghost icon button, secondary while pressed, over a backdrop blur
+ * so it reads on the scene under it.
+ */
 export const PreviewToggle = ({
   children,
   label,
   onPressedChange,
   pressed,
 }: PreviewToggleProps) => (
-  <Tooltip>
-    <TooltipTrigger
-      delay={0}
-      render={
-        <Button
-          aria-label={label}
-          aria-pressed={pressed}
-          onClick={() => onPressedChange(!pressed)}
-          size="icon"
-          variant={pressed ? "secondary" : "ghost"}
-        />
-      }
-    >
-      {children}
-    </TooltipTrigger>
-    <TooltipContent>{label}</TooltipContent>
-  </Tooltip>
+  <span className="flex rounded-full backdrop-blur-sm">
+    <Tooltip>
+      <TooltipTrigger
+        delay={0}
+        render={
+          <Button
+            aria-label={label}
+            aria-pressed={pressed}
+            onClick={() => onPressedChange(!pressed)}
+            size="icon"
+            variant={pressed ? "secondary" : "ghost"}
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  </span>
 );
 
 interface ComponentPreviewProps {

@@ -33,10 +33,22 @@ export type ExperimentSlug =
 
 export const EXPERIMENTS: readonly Experiment[] = [
   {
-    formula: "L = n · ℓ · x′ = K·x / (d + z)",
-    hint: "Drag to turn it, fling to spin it",
-    name: "Torus",
-    slug: "torus",
+    formula: "θ(h) = θ₀·(h/H)^0.8 · θ̈ = −kθ − cθ̇",
+    hint: "Grab the crown, bend it and let go",
+    name: "Willow",
+    slug: "willow",
+  },
+  {
+    formula: "I = a · mix(n·ŝ, 2μ₀ / (μ₀ + μ), 0.65)",
+    hint: "Drag sideways to turn the phase",
+    name: "Moon",
+    slug: "moon",
+  },
+  {
+    formula: "row = horizon + (cam − h(x,z)) / z · k",
+    hint: "Drag to fly over the range",
+    name: "Terrain",
+    slug: "terrain",
   },
   {
     formula: "I = max(0, n · ŝ) · day + glow(d)",
@@ -51,28 +63,16 @@ export const EXPERIMENTS: readonly Experiment[] = [
     slug: "fire",
   },
   {
-    formula: "row = horizon + (cam − h(x,z)) / z · k",
-    hint: "Drag to fly over the range",
-    name: "Terrain",
-    slug: "terrain",
-  },
-  {
-    formula: "I = a · mix(n·ŝ, 2μ₀ / (μ₀ + μ), 0.65)",
-    hint: "Drag sideways to turn the phase",
-    name: "Moon",
-    slug: "moon",
-  },
-  {
     formula: "I = shade·(1 + k·f) + c·f · f = e^(−t/τ)",
     hint: "Press to strike, move to lean the wind",
     name: "Storm",
     slug: "storm",
   },
   {
-    formula: "θ(h) = θ₀·(h/H)^0.8 · θ̈ = −kθ − cθ̇",
-    hint: "Grab the crown, bend it and let go",
-    name: "Willow",
-    slug: "willow",
+    formula: "L = n · ℓ · x′ = K·x / (d + z)",
+    hint: "Drag to turn it, fling to spin it",
+    name: "Torus",
+    slug: "torus",
   },
   {
     formula: "|t·d − κt²·b| = R · I = tone·e^(−t/λ)",
