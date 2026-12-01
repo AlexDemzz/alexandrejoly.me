@@ -8,18 +8,16 @@ import {
   CarouselStage,
   CarouselPlayToggle,
 } from "@registry/carousel/carousel";
+import { CarouselImage } from "@registry/carousel/carousel-image";
 import { CarouselAudio } from "@registry/carousel/carousel-sound";
 
 const slides = [
-  { alt: "Sand dunes at dusk", src: "/lab/literal-ui/carousel/dunes.webp" },
-  { alt: "A pine forest in fog", src: "/lab/literal-ui/carousel/forest.webp" },
-  {
-    alt: "A glacier above a lake",
-    src: "/lab/literal-ui/carousel/glacier.webp",
-  },
-  { alt: "A red canyon at noon", src: "/lab/literal-ui/carousel/canyon.webp" },
-  { alt: "An alpine meadow", src: "/lab/literal-ui/carousel/meadow.webp" },
-  { alt: "A fishing harbour", src: "/lab/literal-ui/carousel/harbor.webp" },
+  { alt: "Sand dunes at dusk", name: "dunes" },
+  { alt: "A pine forest in fog", name: "forest" },
+  { alt: "A glacier above a lake", name: "glacier" },
+  { alt: "A red canyon at noon", name: "canyon" },
+  { alt: "An alpine meadow", name: "meadow" },
+  { alt: "A fishing harbour", name: "harbor" },
 ];
 
 export const CarouselDemo = () => (
@@ -27,12 +25,13 @@ export const CarouselDemo = () => (
     <CarouselStage>
       <CarouselContent aria-label="Holiday slides">
         {slides.map((slide) => (
-          <CarouselItem key={slide.src}>
-            <img
+          <CarouselItem key={slide.name}>
+            <CarouselImage
               alt={slide.alt}
               className="size-full object-cover"
               height={848}
-              src={slide.src}
+              src={`/lab/literal-ui/carousel/${slide.name}.webp`}
+              srcDepth={`/lab/literal-ui/carousel/${slide.name}.depth.png`}
               width={1264}
             />
           </CarouselItem>
