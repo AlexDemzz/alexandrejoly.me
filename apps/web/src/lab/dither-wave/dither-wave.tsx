@@ -1,8 +1,4 @@
 import "@fontsource-variable/inter/opsz.css";
-import { TextTIcon, TextTSlashIcon } from "@phosphor-icons/react";
-import { useState } from "react";
-
-import { PreviewToggle } from "@/components/docs/component-preview";
 import { DITHER_PAGE } from "@/content";
 
 import { useGlyphCanvas } from "../engine";
@@ -23,13 +19,11 @@ const setup = createDitherWave(LINES);
 
 /**
  * The card as a stage to draw on, rounded on a black frame of drifting smoke: its text at rest, the ink over it,
- * the text's toggle in the frame's top end, then the gestures.
+ * then the gestures.
  */
 export const DitherWave = () => {
   const { canvasRef } = useGlyphCanvas(setup);
   const { canvasRef: cloudsRef } = useGlyphCanvas(createClouds);
-  const [text, setText] = useState(true);
-  const hidden = text ? undefined : "";
 
   return (
     <div>
@@ -51,8 +45,6 @@ export const DitherWave = () => {
           <canvas
             aria-hidden
             className="absolute inset-0 size-full"
-            data-dither-text
-            data-hidden={hidden}
             data-dither-layer="rest"
           />
           <canvas
@@ -65,22 +57,8 @@ export const DitherWave = () => {
           <canvas
             aria-hidden
             className="pointer-events-none absolute inset-0 size-full"
-            data-dither-text
-            data-hidden={hidden}
             data-dither-layer="inked"
           />
-        </div>
-        <div
-          className="absolute end-1.5 top-1.5 sm:end-3 sm:top-3"
-          data-dither-chrome
-        >
-          <PreviewToggle
-            label={DITHER_PAGE.textToggle}
-            onPressedChange={setText}
-            pressed={text}
-          >
-            {text ? <TextTIcon aria-hidden /> : <TextTSlashIcon aria-hidden />}
-          </PreviewToggle>
         </div>
       </div>
       <p className="text-muted-foreground mt-4 text-sm">

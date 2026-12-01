@@ -171,42 +171,9 @@
  */
 [data-lab="dither-wave"] [data-dither-frame] {
   padding: 6%;
-  /* Room above the card for the text's toggle, which the 6% margin can't hold. */
-  padding-block-start: max(6%, 3rem);
 
   @media (width >= 40rem) {
     padding: 11%;
-  }
-}
-
-/*
- * The text's toggle sits on the black frame in both colour schemes, so it
- * takes the card's ink for its icon and a faint white for its fills.
- */
-[data-lab="dither-wave"] [data-dither-chrome] {
-  --foreground: var(--dither-ink);
-  --secondary: oklch(1 0 none / 0.16);
-  --secondary-foreground: var(--dither-ink);
-  --muted: oklch(1 0 none / 0.12);
-
-  color: var(--foreground);
-}
-
-/*
- * The card's text: two canvases the scene draws, faded together by the toggle
- * in the frame's corner through a blur sized with the text. A transition, so a
- * second press turns it round from where it is.
- */
-[data-lab="dither-wave"] [data-dither-text] {
-  transition-property: opacity, filter;
-  transition-duration: 300ms;
-  transition-timing-function: var(--ease-settle);
-
-  /* Leaving is quicker than arriving. */
-  &[data-hidden] {
-    opacity: 0;
-    filter: blur(calc(100cqi * 10 / 1200));
-    transition-duration: 200ms;
   }
 }
 

@@ -267,7 +267,6 @@ export const DITHER_PAGE = {
   /** The rest of the hint, where a pointer can pass over the stage without pressing. */
   hoverHint: ", move through the ink to stir it",
   rowDescription: "An Open Graph card’s wave, drawn by hand: drag, tap, stir",
-  textToggle: "Show text",
   title: "Dither Wave",
 } as const;
 
