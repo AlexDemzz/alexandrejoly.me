@@ -252,11 +252,11 @@ export const DITHER_PAGE = {
     title: "Outtrue",
   },
   credit: [
-    "Drawn after the Open Graph card of ",
+    "The Open Graph card of ",
     { href: "https://jakub.kr/outtrue", text: "Outtrue" },
     " by ",
     { href: "https://jakub.kr", text: "Jakub Krehel" },
-    ", as an independent study. The wave and the text are his.",
+    ", brought to life.",
   ],
   description: `Dither Wave by ${SITE.name}: the wave of an Open Graph card, drawn by hand. Each line grows into the wave, then fades through its dither patterns.`,
   documentTitle: `Dither Wave – Lab – ${SITE.name}`,
