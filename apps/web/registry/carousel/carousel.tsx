@@ -119,21 +119,11 @@ function createStage(focus: number, emit: CarouselEvents["emit"]) {
   let slides = 0;
   let painted = { blur: -1, shutter: -1 };
   let blanked = 0;
-  let page = 0;
-  let watch: MutationObserver | null = null;
-  const focusedByDepth = () => {
-    const item = screen?.querySelectorAll('[data-literal-carousel="item"]')[
-      page - 1
-    ];
-    return Boolean(
-      item?.querySelector('[data-literal-carousel="image"][data-state="ready"]')
-    );
-  };
   const paint = (pose: Pose) => {
     if (!screen) {
       return;
     }
-    const blur = focusedByDepth() ? 0 : Math.abs(pose.focus);
+    const blur = Math.abs(pose.focus);
     const shutter = blanked === 0 ? pose.shutter : 1;
     film ??= screen.querySelector<HTMLElement>(
       '[data-slot="carousel-viewport"]'
@@ -158,16 +148,6 @@ function createStage(focus: number, emit: CarouselEvents["emit"]) {
   return {
     attach: (element: HTMLElement | null) => {
       frame?.style.removeProperty("--literal-film");
-      watch?.disconnect();
-      watch = null;
-      if (element) {
-        watch = new MutationObserver(() => paint(rig.pose));
-        watch.observe(element, {
-          attributeFilter: ["data-state"],
-          attributes: true,
-          subtree: true,
-        });
-      }
       screen = element;
       frame =
         element?.closest<HTMLElement>('[data-slot="literal-carousel-stage"]') ??
@@ -186,7 +166,6 @@ function createStage(focus: number, emit: CarouselEvents["emit"]) {
     },
     dispose: () => {
       clearTimeout(blanked);
-      watch?.disconnect();
       rig.dispose();
     },
     count: (next: number) => {
@@ -195,10 +174,6 @@ function createStage(focus: number, emit: CarouselEvents["emit"]) {
       rig.invalidate();
     },
     rig,
-    page: (next: number) => {
-      page = next;
-      paint(rig.pose);
-    },
     show: (next: CarouselScene | null) => {
       scene = next;
       next?.setSlides(slides);
@@ -248,10 +223,6 @@ function useCarouselContext() {
     throw new Error("Carousel parts must be used within a Carousel component");
   }
   return context;
-}
-
-function useCarouselFocus() {
-  return useCarouselContext().focus;
 }
 
 function useCarouselEvents(): Pick<CarouselEvents, "subscribe"> {
@@ -317,7 +288,6 @@ function Carousel({
   }, [focus, rig]);
 
   const turnTo = (next: number) => {
-    stage.page(next);
     if (shown.current === null) {
       shown.current = next;
       turns.current = next - 1;
@@ -859,6 +829,5 @@ export {
   CarouselStage,
   CarouselPlayToggle,
   useCarouselEvents,
-  useCarouselFocus,
 };
 export type { CarouselEvent, CarouselProps };

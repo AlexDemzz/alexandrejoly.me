@@ -284,8 +284,7 @@
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.2",
         "@ui-sdk/core@0.1.0-beta.2",
-        "three@^0.187.0",
-        "img-auto-parallax@^0.2.1"
+        "three@^0.187.0"
       ],
       "devDependencies": ["@types/three@^0.187.0"],
       "registryDependencies": [],
@@ -299,11 +298,6 @@
           "path": "registry/carousel/carousel-sound.tsx",
           "type": "registry:ui",
           "target": "@ui/literal-ui/carousel/carousel-sound.tsx"
-        },
-        {
-          "path": "registry/carousel/carousel-image.tsx",
-          "type": "registry:ui",
-          "target": "@ui/literal-ui/carousel/carousel-image.tsx"
         },
         {
           "path": "registry/carousel/carousel.css",

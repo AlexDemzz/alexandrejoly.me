@@ -90,7 +90,7 @@ export const CAROUSEL_API: ApiPart[] = [
       {
         default: "50",
         description:
-          "Where the focus knob starts, from 0 to 100. The picture is sharp at 50 and blurs toward either end: all of it, or by distance on a `CarouselImage`.",
+          "Where the focus knob starts, from 0 to 100. The picture is sharp at 50 and blurs toward either end.",
         name: "defaultFocus",
         type: "number",
       },
@@ -162,20 +162,6 @@ export const CAROUSEL_API: ApiPart[] = [
   },
   {
     description:
-      "A photo with depth, in place of the slide's `img`. The focus knob then blurs it by distance: past 50 the nearest things go soft and the farthest stay sharp, under 50 the reverse. `img-auto-parallax`, by Anthony Fu, estimates the depth in the browser, on WebGPU, with a 19 MB model it loads when the slide first shows. Until the depth is ready, and without WebGPU, the slide blurs whole like any other. Import it from `carousel-image`. With Vite, add `img-auto-parallax` and `onnxruntime-web` to `optimizeDeps.exclude`.",
-    extends: { name: "img" },
-    name: "CarouselImage",
-    props: [
-      {
-        description:
-          "A depth map made ahead for this photo: grayscale, near is bright. With it, no model loads. `npx img-auto-parallax-build precompute` writes one beside each JPEG or PNG.",
-        name: "srcDepth",
-        type: "string",
-      },
-    ],
-  },
-  {
-    description:
       "The key on the right. The slide lifts, the tray turns a slot on and the next slide drops into the gate.",
     extends: { href: `${UI_SDK}/carousel`, name: "UI SDK CarouselNext" },
     name: "CarouselNext",
@@ -226,7 +212,7 @@ export const CAROUSEL_API: ApiPart[] = [
   },
   {
     description:
-      "The focus knob. Drag up or down, or use the arrow keys: the lens moves in or out and the picture blurs, by distance on a `CarouselImage`. Its value and range are the carousel's `focus`, so it leaves out `value`, `defaultValue`, `min`, `max` and `orientation`.",
+      "The focus knob. Drag up or down, or use the arrow keys: the lens moves in or out and the picture blurs. Its value and range are the carousel's `focus`, so it leaves out `value`, `defaultValue`, `min`, `max` and `orientation`.",
     extends: { href: `${UI_SDK}/slider`, name: "UI SDK Slider" },
     name: "CarouselFocus",
     props: [
@@ -261,19 +247,6 @@ export const CAROUSEL_API: ApiPart[] = [
           "Silences the projectors below. Turned off during a press, their sounds unlock at once.",
         name: "muted",
         type: "boolean",
-      },
-    ],
-  },
-  {
-    description:
-      "Reads the focus inside a `Carousel`, as `CarouselImage` does, to focus a slide of your own.",
-    name: "useCarouselFocus",
-    nameLabel: "Returns",
-    props: [
-      {
-        description: "The focus knob's value, from 0 to 100. Sharp is 50.",
-        name: "focus",
-        type: "number",
       },
     ],
   },
