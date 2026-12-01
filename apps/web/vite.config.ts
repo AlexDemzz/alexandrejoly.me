@@ -7,7 +7,6 @@ import { defineConfig } from "vite";
 
 import { clientOnly } from "./plugins/client-only.ts";
 import { componentCode } from "./plugins/component-code.ts";
-import { noDepthModel } from "./plugins/no-depth-model.ts";
 import { skillCode } from "./plugins/skill-code.ts";
 
 export default defineConfig({
@@ -17,15 +16,10 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
-  optimizeDeps: {
-    // Pre-bundled, img-auto-parallax would skip plugins/no-depth-model.ts.
-    exclude: ["img-auto-parallax"],
-  },
   plugins: [
     tailwindcss(),
     varlockCloudflareVitePlugin({ viteEnvironment: { name: "ssr" } }),
     clientOnly(),
-    noDepthModel(),
     componentCode(),
     skillCode(),
     tanstackStart(),
