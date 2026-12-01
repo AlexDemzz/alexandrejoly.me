@@ -22,6 +22,7 @@ const paths = [
   "/skills/shadcn-composition-patterns",
   "/lab",
   "/lab/ascii",
+  "/lab/dither-wave",
   "/lab/formula-2030",
   "/lab/formula-1",
   "/lab/literal-ui",

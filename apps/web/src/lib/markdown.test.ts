@@ -290,6 +290,8 @@ describe("markdownFor", () => {
     "/skills/grokbot-notify.md",
     "/lab",
     "/lab/ascii.md",
+    "/lab/dither-wave",
+    "/lab/dither-wave.md",
     "/lab/formula-2030",
     "/lab/formula-1.md",
     "/lab/literal-ui",

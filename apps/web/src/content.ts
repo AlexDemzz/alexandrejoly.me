@@ -240,6 +240,34 @@ export const FORMULA1_PAGE = {
   title: "Ferrari SF-25 Wheel",
 } as const;
 
+/** A lab experiment at `/lab/dither-wave`: an Open Graph card's wave, drawn by hand. */
+export const DITHER_PAGE = {
+  /** The text of the card the stage is drawn after. */
+  card: {
+    /** In the card's two lines. */
+    description: [
+      "Oxlint rules that keep your design",
+      "system clean and agent-ready",
+    ],
+    title: "Outtrue",
+  },
+  credit: [
+    "Drawn after the Open Graph card of ",
+    { href: "https://jakub.kr/outtrue", text: "Outtrue" },
+    " by ",
+    { href: "https://jakub.kr", text: "Jakub Krehel" },
+    ", as an independent study. The wave and the text are his.",
+  ],
+  description: `Dither Wave by ${SITE.name}: the wave of an Open Graph card, drawn by hand. Each line grows into the wave, then fades through its dither patterns.`,
+  documentTitle: `Dither Wave – Lab – ${SITE.name}`,
+  hint: "Drag to draw a wave, press for a ripple",
+  /** The rest of the hint, where a pointer can pass over the stage without pressing. */
+  hoverHint: ", move through the ink to stir it",
+  rowDescription: "An Open Graph card’s wave, drawn by hand: drag, tap, stir",
+  textToggle: "Show text",
+  title: "Dither Wave",
+} as const;
+
 /** The lab's fourth experiment, at `/lab/literal-ui`: a family of pieces, one per UI SDK component. */
 export const LITERAL_PAGE = {
   description: `Literal UI by ${SITE.name}: UI components taken at their word. Each piece is the object its component is named after, modelled in 3D with real, accessible controls, and installed with the shadcn CLI.`,

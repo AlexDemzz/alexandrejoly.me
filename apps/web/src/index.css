@@ -147,6 +147,38 @@
 }
 
 /*
+ * DESIGN.md › Lab › Dither Wave: the stage keeps the tones of the card it is
+ * drawn after, the same in both colour schemes.
+ */
+[data-lab="dither-wave"] {
+  --dither-stage: oklch(0.51 0 none);
+  --dither-ink: oklch(0.946 0 none);
+  --dither-title: oklch(1 0 none);
+  --dither-text: oklch(0.776 0 none);
+  /* The text where ink covers it: dark on the wave, the title still the stronger. */
+  --dither-title-inked: oklch(0.24 0 none);
+  --dither-text-inked: oklch(0.44 0 none);
+}
+
+/*
+ * The card's text: two canvases the scene draws, faded together by the switch
+ * under the stage through a blur sized with the text. A transition, so a
+ * second press turns it round from where it is.
+ */
+[data-lab="dither-wave"] [data-dither-text] {
+  transition-property: opacity, filter;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-settle);
+
+  /* Leaving is quicker than arriving. */
+  &[data-hidden] {
+    opacity: 0;
+    filter: blur(calc(100cqi * 10 / 1200));
+    transition-duration: 200ms;
+  }
+}
+
+/*
  * DESIGN.md › Lab › Registry items in the Lab: the toaster's main demo alone
  * stands in a kitchen, a cream wall over a lighter counter, the same in both
  * colour schemes. The registry item paints nothing behind it. The horizon

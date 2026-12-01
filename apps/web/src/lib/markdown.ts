@@ -13,6 +13,7 @@ import {
   EMPLOYER,
   INTRO,
   ASCII_PAGE,
+  DITHER_PAGE,
   FORMULA_PAGE,
   FORMULA1_PAGE,
   LAB_PAGE,
@@ -37,6 +38,7 @@ import {
   ASCII_PATH,
   EXPERIMENTS,
   FORMULA_PATH,
+  DITHER_PATH,
   FORMULA1_PATH,
   LAB_PATH,
   CAROUSEL_PATH,
@@ -126,6 +128,11 @@ const SITE_PAGES = [
     ASCII_PAGE.description
   ),
   linkItem(
+    `${LAB_PAGE.title}: ${DITHER_PAGE.title}`,
+    markdownUrl(DITHER_PATH),
+    DITHER_PAGE.description
+  ),
+  linkItem(
     `${LAB_PAGE.title}: ${FORMULA_PAGE.title}`,
     markdownUrl(FORMULA_PATH),
     FORMULA_PAGE.description
@@ -210,9 +217,19 @@ const LITERAL_ITEM = linkItem(
   LITERAL_PAGE.rowDescription
 );
 
-const LAB_ITEMS = [ASCII_ITEM, FORMULA_ITEM, FORMULA1_ITEM, LITERAL_ITEM].join(
-  "\n"
+const DITHER_ITEM = linkItem(
+  DITHER_PAGE.title,
+  markdownUrl(DITHER_PATH),
+  DITHER_PAGE.rowDescription
 );
+
+const LAB_ITEMS = [
+  ASCII_ITEM,
+  FORMULA_ITEM,
+  FORMULA1_ITEM,
+  LITERAL_ITEM,
+  DITHER_ITEM,
+].join("\n");
 
 const projectItems = () =>
   PROJECTS.map((project) =>
@@ -323,6 +340,14 @@ export const formulaMarkdown = () =>
     `# ${FORMULA_PAGE.title}`,
     FORMULA_PAGE.description,
     paragraphs([[...FORMULA_PAGE.credit]]),
+    `[Back to ${LAB_PAGE.title}](${markdownUrl(LAB_PATH)})`,
+  ]);
+
+export const ditherMarkdown = () =>
+  markdownDocument([
+    `# ${DITHER_PAGE.title}`,
+    DITHER_PAGE.description,
+    paragraphs([[...DITHER_PAGE.credit]]),
     `[Back to ${LAB_PAGE.title}](${markdownUrl(LAB_PATH)})`,
   ]);
 
@@ -697,6 +722,18 @@ export interface MarkdownPage {
   status: 200 | 404;
 }
 
+/** Pages whose Markdown needs nothing but itself, by their path. */
+const FIXED_PAGES: Record<string, (() => string) | undefined> = {
+  [ASCII_PATH]: asciiMarkdown,
+  [COMPONENTS_PATH]: componentsMarkdown,
+  [DITHER_PATH]: ditherMarkdown,
+  [FORMULA1_PATH]: formula1Markdown,
+  [FORMULA_PATH]: formulaMarkdown,
+  [LAB_PATH]: labMarkdown,
+  [LITERAL_PATH]: literalMarkdown,
+  [PROJECTS_PATH]: projectsMarkdown,
+};
+
 const MARKDOWN_SUFFIX = ".md";
 
 /** The Markdown for a path, with or without its `.md` suffix. */
@@ -710,50 +747,9 @@ export const markdownFor = async (pathname: string): Promise<MarkdownPage> => {
     : path;
 
   const slug = page.slice(1);
-  if (slug === COMPONENTS_PATH) {
-    return {
-      body: componentsMarkdown(),
-      canonical: absolute(COMPONENTS_PATH),
-      status: 200,
-    };
-  }
-  if (slug === PROJECTS_PATH) {
-    return {
-      body: projectsMarkdown(),
-      canonical: absolute(PROJECTS_PATH),
-      status: 200,
-    };
-  }
-  if (slug === LAB_PATH) {
-    return { body: labMarkdown(), canonical: absolute(LAB_PATH), status: 200 };
-  }
-  if (slug === ASCII_PATH) {
-    return {
-      body: asciiMarkdown(),
-      canonical: absolute(ASCII_PATH),
-      status: 200,
-    };
-  }
-  if (slug === FORMULA_PATH) {
-    return {
-      body: formulaMarkdown(),
-      canonical: absolute(FORMULA_PATH),
-      status: 200,
-    };
-  }
-  if (slug === FORMULA1_PATH) {
-    return {
-      body: formula1Markdown(),
-      canonical: absolute(FORMULA1_PATH),
-      status: 200,
-    };
-  }
-  if (slug === LITERAL_PATH) {
-    return {
-      body: literalMarkdown(),
-      canonical: absolute(LITERAL_PATH),
-      status: 200,
-    };
+  const fixed = FIXED_PAGES[slug];
+  if (fixed) {
+    return { body: fixed(), canonical: absolute(slug), status: 200 };
   }
   if (slug === RADIO_PATH) {
     return {
