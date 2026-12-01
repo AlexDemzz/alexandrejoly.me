@@ -52,7 +52,7 @@ const SHOVE = 34;
 const SHOVE_BAND = 3.5;
 
 /** The 4×4 ordered dither: at 3/4, 1/2 and 1/4 it draws the card's grid of holes, checker and grid of dots. */
-const BAYER = [
+export const BAYER = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
   [3, 11, 1, 9],

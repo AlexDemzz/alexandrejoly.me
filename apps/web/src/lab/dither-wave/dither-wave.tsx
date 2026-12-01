@@ -6,6 +6,7 @@ import { DITHER_PAGE } from "@/content";
 
 import { useGlyphCanvas } from "../engine";
 import type { CardLine } from "./card-text";
+import { createClouds } from "./clouds";
 import { createDitherWave } from "./scene";
 
 const [FIRST_LINE, SECOND_LINE] = DITHER_PAGE.card.description;
@@ -31,40 +32,55 @@ const SWITCH = cn(
   "focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
 );
 
-/** The card as a stage to draw on: its text at rest, the ink over it, then the gestures and the text's toggle. */
+/**
+ * The card as a stage to draw on, rounded on a black frame of drifting smoke: its text at rest, the ink over it,
+ * then the gestures and the text's toggle.
+ */
 export const DitherWave = () => {
   const { canvasRef } = useGlyphCanvas(setup);
+  const { canvasRef: cloudsRef } = useGlyphCanvas(createClouds);
   const [text, setText] = useState(true);
   const hidden = text ? undefined : "";
 
   return (
     <div>
       <div
-        // A touch that starts up or down scrolls the page; any other draws.
-        className="@container relative aspect-1200/630 cursor-crosshair touch-pan-y overflow-clip rounded-2xl bg-(--dither-stage) select-none"
-        data-dither-stage
+        className="relative overflow-clip rounded-2xl bg-(--dither-night)"
+        data-dither-frame
       >
-        {/* The card's text, drawn by the scene: in its own colours under the ink, dark over it where it is inked. */}
-        <canvas
-          aria-hidden
-          className="absolute inset-0 size-full"
-          data-dither-text
-          data-hidden={hidden}
-          data-dither-layer="rest"
-        />
-        <canvas
-          aria-hidden
-          // The engine paints in the theme's foreground: on this stage, the card's ink.
-          className="absolute inset-0 size-full [--foreground:var(--dither-ink)]"
-          ref={canvasRef}
-        />
         <canvas
           aria-hidden
           className="pointer-events-none absolute inset-0 size-full"
-          data-dither-text
-          data-hidden={hidden}
-          data-dither-layer="inked"
+          ref={cloudsRef}
         />
+        <div
+          // A touch that starts up or down scrolls the page; any other draws.
+          className="@container relative aspect-1200/630 cursor-crosshair touch-pan-y overflow-clip rounded-xl bg-(--dither-stage) select-none"
+          data-dither-stage
+        >
+          {/* The card's text, drawn by the scene: in its own colours under the ink, dark over it where it is inked. */}
+          <canvas
+            aria-hidden
+            className="absolute inset-0 size-full"
+            data-dither-text
+            data-hidden={hidden}
+            data-dither-layer="rest"
+          />
+          <canvas
+            aria-hidden
+            // The engine paints in the theme's foreground: on this stage, the card's ink.
+            className="absolute inset-0 size-full [--foreground:var(--dither-ink)]"
+            data-dither-ink
+            ref={canvasRef}
+          />
+          <canvas
+            aria-hidden
+            className="pointer-events-none absolute inset-0 size-full"
+            data-dither-text
+            data-hidden={hidden}
+            data-dither-layer="inked"
+          />
+        </div>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="text-muted-foreground text-sm">

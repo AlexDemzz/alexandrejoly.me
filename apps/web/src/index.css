@@ -158,6 +158,23 @@
   /* The text where ink covers it: dark on the wave, the title still the stronger. */
   --dither-title-inked: oklch(0.24 0 none);
   --dither-text-inked: oklch(0.44 0 none);
+  /* The frame around the card: black, and the smoke drifting over it. */
+  --dither-night: oklch(0 0 none);
+  --dither-cloud: oklch(0.4 0 none);
+}
+
+/*
+ * The frame's margin around the card, as a share of the frame's width (block
+ * padding in % is one too), so the card sits on the smoke as on the clip: a
+ * narrow margin on a phone, where the card needs every pixel, a wider one from
+ * sm.
+ */
+[data-lab="dither-wave"] [data-dither-frame] {
+  padding: 6%;
+
+  @media (width >= 40rem) {
+    padding: 11%;
+  }
 }
 
 /*
