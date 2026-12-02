@@ -134,7 +134,7 @@ const createText = (lines: readonly CardLine[]) => {
       }
       blank = true;
     },
-    /** The dark text where the ink is, as dense as the ink. */
+    /** The dark text where the ink is, as dense as the ink, so the text stays readable inside the wave. */
     mark: ({ ages, cols, rows }: InkField, wet: boolean) => {
       if (!(inkedCtx && dark)) {
         return;

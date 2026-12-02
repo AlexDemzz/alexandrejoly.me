@@ -117,8 +117,8 @@
 }
 
 /*
- * DESIGN.md › Lab: the one accent the lab allows, the hot tile under a hand.
- * Off the theme on purpose: no other page uses it.
+ * DESIGN.md › Lab › Interactive canvases: the one accent the lab allows, the
+ * hot tile under a hand. Off the theme on purpose: no other page uses it.
  */
 [data-lab] {
   --lab-hot: oklch(0.74 0.16 62);
@@ -130,9 +130,9 @@
 }
 
 /*
- * DESIGN.md › Lab › Formula 2030: the panel and its rules come from the
- * Formula 2030 package (packages/formula2030/panel). This page only draws the
- * stage it stands on.
+ * DESIGN.md › Lab › Borrowed looks: the Formula 2030 panel and its rules come
+ * from the Formula 2030 package (packages/formula2030/panel). This page only
+ * draws the stage it stands on.
  */
 [data-lab="formula-2030"] [data-formula-stage] {
   display: grid;
@@ -147,8 +147,8 @@
 }
 
 /*
- * DESIGN.md › Lab › Dither Wave: the stage keeps the tones of the card it is
- * drawn after, the same in both colour schemes.
+ * DESIGN.md › Lab › Borrowed looks: the Dither Wave stage keeps the tones of
+ * the card it is drawn after, the same in both colour schemes.
  */
 [data-lab="dither-wave"] {
   --dither-stage: oklch(0.51 0 none);
