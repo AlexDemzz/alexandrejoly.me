@@ -3,7 +3,7 @@
 @import "@fontsource-variable/geist";
 
 @theme {
-  --font-sans: ui-sans-serif, "Geist Variable", Geist, system-ui, sans-serif;
+  --font-sans: "Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --container-column: 56rem;

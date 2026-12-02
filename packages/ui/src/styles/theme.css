@@ -104,10 +104,8 @@
 }
 
 @theme inline {
-  /* macOS keeps San Francisco; every other platform gets Geist. */
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "Geist Variable", ui-sans-serif,
-    system-ui, "Segoe UI", sans-serif;
+  /* Geist on every platform; each site imports @fontsource-variable/geist. */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* Stock shadcn titles (dialog, sheet, drawer) read it. */
   --font-heading: var(--font-sans);
@@ -178,6 +176,29 @@
   * {
     @apply border-border outline-ring/50;
     font-variant-ligatures: none;
+  }
+  /* Geist tightened 1% from 16px up, untouched below (DESIGN.md › Site ›
+     Typography). Each element computes it from its own size; a tracking
+     utility, and the text inside it, keep their own, and monospace stays
+     at 0. */
+  :where(body, body *):not(
+      [class*="tracking-"],
+      [class*="tracking-"] *,
+      .font-mono,
+      .font-mono *,
+      code,
+      code *,
+      kbd,
+      kbd *,
+      samp,
+      samp *,
+      pre,
+      pre *
+    ) {
+    letter-spacing: min(0px, max(-0.01em, (15px - 1em) * 100));
+  }
+  :where(.font-mono, code, kbd, samp, pre) {
+    letter-spacing: normal;
   }
   html {
     @apply font-sans antialiased;
