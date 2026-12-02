@@ -70,3 +70,7 @@ apps/formula2030/public/llms.txt
 
 # Generated from registry.json by apps/web/scripts/sitemap.mjs
 apps/web/public/sitemap.xml
+
+# Private skill, installed with `npx skills add`
+.agents/skills/collection
+.claude/skills/collection
