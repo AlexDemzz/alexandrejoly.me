@@ -38,6 +38,10 @@ const FORMULA1_ICON = new URL(
   "../src/components/formula1-icon.tsx",
   import.meta.url
 );
+const LITERAL_ICON = new URL(
+  "../src/components/literal-icon.tsx",
+  import.meta.url
+);
 const TOAST_ICON = new URL("../src/components/toast-icon.tsx", import.meta.url);
 const CAROUSEL_ICON = new URL(
   "../src/components/carousel-icon.tsx",
@@ -51,7 +55,7 @@ const PAGES = {
   "lab/dither-wave": DITHER_ICON,
   "lab/formula-1": FORMULA1_ICON,
   "lab/formula-2030": FORMULA_ICON,
-  "lab/literal-ui": TOAST_ICON,
+  "lab/literal-ui": LITERAL_ICON,
   "lab/literal-ui/carousel": CAROUSEL_ICON,
   "lab/literal-ui/radio": RADIO_ICON,
   "lab/literal-ui/toast": TOAST_ICON,
@@ -66,6 +70,22 @@ const items = documentedItems(registry);
 const skills = await readJson(new URL("../skills.json", import.meta.url));
 const card = await read(CARD);
 const skillIcon = await read(SKILL_ICON);
+
+// A card redraws only when an input hashed below changes, so an icon the card
+// imports without being hashed would leave its card stale and reported fresh.
+const CARD_ICON_IMPORT = /from "@\/components\/(?<name>[\w-]+-icon)"/gu;
+const hashedIcons = new Set(
+  [SKILL_ICON, ...Object.values(PAGES)].map((icon) => icon.pathname)
+);
+for (const { groups } of card.matchAll(CARD_ICON_IMPORT)) {
+  const icon = new URL(`../src/components/${groups.name}.tsx`, import.meta.url);
+  if (!hashedIcons.has(icon.pathname)) {
+    throw new Error(
+      `og-card.tsx draws ${groups.name}, which no card hashes: add it to PAGES`
+    );
+  }
+}
+
 const previous = existsSync(LOCK) ? await readJson(LOCK) : {};
 
 const iconSource = async (name) => {
@@ -146,7 +166,13 @@ const capture = async (keys) => {
     "pnpm",
     ["exec", "vite", "dev", "--port", String(PORT), "--strictPort"],
     // Its own process group, so the kill below reaches vite and not only pnpm.
-    { cwd: new URL("..", import.meta.url), detached: true, stdio: "ignore" }
+    // No card reads GitHub, so a checkout without the token still draws them.
+    {
+      cwd: new URL("..", import.meta.url),
+      detached: true,
+      env: { GITHUB_TOKEN: "local-dev-placeholder", ...process.env },
+      stdio: "ignore",
+    }
   );
   try {
     await waitForServer();
