@@ -45,11 +45,11 @@ The one design system of the monorepo (`@portfolio/ui`), for alexandrejoly.me an
 
 ### Overview
 
-The mark over a one-sentence 20px statement, then sections whose titles sit above ruled rows. A neutral palette warmed to hue 70, the system font at a 16px reading size, one column. Spacing separates sections; the header is the identity alone.
+The mark over a one-sentence 20px statement, then sections whose titles sit above ruled rows. A neutral palette warmed to hue 70 in light and cooled to slate (hue 255) in dark, the system font at a 16px reading size, one column. Spacing separates sections; the header is the identity alone.
 
 ### Colour
 
-- Neutrals carry hue 70 at chroma ≤ 0.008, too low to read as a colour. `destructive` and `warning` are the only saturated tokens, kept for errors and warning icons.
+- Neutrals carry hue 70 in light and hue 255 in dark, at chroma ≤ 0.008, too low to read as a colour. Dark is cool because a warm near-black reads as yellow. `destructive` and `warning` are the only saturated tokens, kept for errors and warning icons.
 - In light mode the page is a light grey, and `muted`, `accent` and `card` sit lighter than it, close to white, so a fill reads as raised. Dark keeps its near-black page.
 - Prose is `muted-foreground` by default; row titles and links stand out by switching to `foreground`.
 - `border` draws the hairline: row rules, tables and the docs cards.

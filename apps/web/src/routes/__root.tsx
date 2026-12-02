@@ -30,7 +30,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
         name="theme-color"
       />
       <meta
-        content="#0f0e0d"
+        content="#0e0f10"
         media="(prefers-color-scheme: dark)"
         name="theme-color"
       />
