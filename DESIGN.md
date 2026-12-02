@@ -9,7 +9,7 @@ colors: # role of each token; values (oklch, light and dark) live in packages/ui
   underline: resting link underline
   muted: code block fill, social icon hover
   accent: raised fills in stock components
-  card: alerts, popovers and dialogs
+  card: row logos, alerts, popovers and dialogs
   selection: text selection
   scrollbar: scroll thumb, 3:1 on the page and on `muted`
   destructive: errors
@@ -31,7 +31,7 @@ components:
   row: { text: "{colors.foreground}", rule: "{colors.border}", padding-y: 14px, hover: title underline }
   row-description: { text: "{colors.muted-foreground}" }
   row-aside: { text: "{colors.muted-foreground}", numerals: tabular }
-  row-logo: { size: 36px, radius: "{rounded.logo}", shadow: hairline }
+  row-logo: { size: 36px, radius: "{rounded.logo}", fill: "{colors.card}", shadow: hairline }
   section-title: { text: "{colors.muted-foreground}", position: above }
   link: { text: "{colors.foreground}", underline: "{colors.underline}", underline-hover: "{colors.muted-foreground}", offset: 3px }
   link-favicon: { size: 16px, radius: "{rounded.favicon}" }
@@ -50,6 +50,7 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 ### Colour
 
 - Neutrals carry hue 70 at chroma ≤ 0.008, too low to read as a colour. `destructive` and `warning` are the only saturated tokens, kept for errors and warning icons.
+- In light mode the page is a light grey, and `muted`, `accent` and `card` sit lighter than it, close to white, so a fill reads as raised. Dark keeps its near-black page.
 - Prose is `muted-foreground` by default; row titles and links stand out by switching to `foreground`.
 - `border` draws the hairline: row rules, tables and the docs cards.
 - `underline` is the resting link underline, `muted-foreground` its hover colour.
@@ -66,7 +67,7 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 ### Shape
 
 - Surfaces sit flat on the page. Cards appear only where content needs a container: code blocks, the docs cards (see Docs pages) and a library landing's hero card (see Library landings).
-- Row logos are 36px circles on the hairline shadow. Their icon sits at `muted-foreground` 80% and lights to `foreground` while the row is hovered or focused. Favicons inside links are 16px with a 5px radius.
+- Row logos are 36px `card` circles on the hairline shadow. Their icon sits at `muted-foreground` 80% and lights to `foreground` while the row is hovered or focused. Favicons inside links are 16px with a 5px radius.
 - Skill and component glyphs are line icons on a 24px grid at 16px, with a 2px stroke and round caps and joins, the weight of the mark. Only small marks are filled, the badge's dot and the marquee's tiles.
 
 ### Layout

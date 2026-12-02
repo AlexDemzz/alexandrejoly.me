@@ -85,7 +85,7 @@
   }
 
   [data-slot="item-light-media"] {
-    @apply shadow-hairline text-muted-foreground/80 can-hover:group-hover/item:text-foreground group-focus-visible/item:text-foreground relative flex size-9 shrink-0 items-center justify-center gap-2 self-center overflow-hidden rounded-full transition-colors duration-200 ease-out [&_svg]:pointer-events-none [&_svg]:size-5;
+    @apply bg-card shadow-hairline text-muted-foreground/80 can-hover:group-hover/item:text-foreground group-focus-visible/item:text-foreground relative flex size-9 shrink-0 items-center justify-center gap-2 self-center overflow-hidden rounded-full transition-colors duration-200 ease-out [&_svg]:pointer-events-none [&_svg]:size-5;
   }
 
   [data-slot="item-light-content"] {

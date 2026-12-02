@@ -25,7 +25,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
       <HeadContent />
       {/* Outside `head()`: TanStack keeps a single meta per `name`. */}
       <meta
-        content="#fcfbf9"
+        content="#efedea"
         media="(prefers-color-scheme: light)"
         name="theme-color"
       />
