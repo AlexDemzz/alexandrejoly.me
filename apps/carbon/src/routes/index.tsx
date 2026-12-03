@@ -146,7 +146,7 @@ const Faq = () => (
           className="group border-border border-b py-3.5 first:pt-0 last:border-b-0 last:pb-0"
           key={item.question}
         >
-          <summary className="text-foreground font-book flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+          <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
             {item.question}
             <span
               aria-hidden="true"

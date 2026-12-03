@@ -20,7 +20,6 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@portfolio/ui/components/item";
-import { ItemInsetSeparator } from "@portfolio/ui/components/item-inset-separator";
 import {
   Section,
   SectionContent,
@@ -31,7 +30,6 @@ import {
   ToggleGroupItem,
   ToggleGroupItemLabel,
 } from "@portfolio/ui/components/toggle-group";
-import { cn } from "@portfolio/ui/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
 import { flushSync } from "react-dom";
@@ -175,9 +173,9 @@ const Home = () => {
 
       <div className="max-w-column mx-auto mt-16 flex w-full flex-col gap-12">
         <LandingSection title="Pairs">
-          {/* -my-2.75 cancels the rows' hit-area padding and border, so the gaps are the visible ones. */}
+          {/* -my-2.75 cancels the rows' hit-area padding, so the gaps are the visible ones. */}
           <ul className="-my-2.75">
-            {PAIRS.map((item, index) => (
+            {PAIRS.map((item) => (
               <li key={item.slug}>
                 <Item
                   variant="underline"
@@ -195,7 +193,6 @@ const Home = () => {
                       A {item.desktop} at 768px and up, a {item.mobile} below.
                     </ItemDescription>
                   </ItemContent>
-                  {index < PAIRS.length - 1 && <ItemInsetSeparator />}
                 </Item>
               </li>
             ))}
@@ -225,24 +222,29 @@ const Home = () => {
             One file per pair, built on the shadcn components you already
             installed, so it takes their props and runs on their base.
           </p>
-          <ul>
+          <ul className="-my-2.75">
             {BASES.map((base) => (
-              <Row key={base.name}>
-                <a
-                  href={base.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/row flex flex-col"
+              <li key={base.name}>
+                <Item
+                  variant="underline"
+                  render={
+                    // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- Item renders its children into the anchor
+                    <a
+                      href={base.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
                 >
-                  <RowTitle>
-                    <base.icon className="me-2 inline-block size-4 align-[-0.125em]" />
-                    {base.name}
-                  </RowTitle>
-                  <span className="text-muted-foreground text-pretty">
-                    {base.description}
-                  </span>
-                </a>
-              </Row>
+                  <ItemContent>
+                    <ItemTitle>
+                      <base.icon className="size-4 shrink-0" />
+                      {base.name}
+                    </ItemTitle>
+                    <ItemDescription>{base.description}</ItemDescription>
+                  </ItemContent>
+                </Item>
+              </li>
             ))}
           </ul>
         </LandingSection>
@@ -342,23 +344,6 @@ const LandingSection = ({
     </Section>
   );
 };
-
-const Row = ({ children }: { children: React.ReactNode }) => (
-  <li className="border-b py-3.5 leading-relaxed first:pt-0 last:border-b-0 last:pb-0">
-    {children}
-  </li>
-);
-
-const RowTitle = ({ children }: { children: React.ReactNode }) => (
-  <span
-    className={cn(
-      "font-book text-foreground w-fit underline decoration-transparent underline-offset-3 transition-colors duration-200 ease-out",
-      "group-focus-visible/row:decoration-underline can-hover:group-hover/row:decoration-underline"
-    )}
-  >
-    {children}
-  </span>
-);
 
 export const Route = createFileRoute("/")({
   component: Home,

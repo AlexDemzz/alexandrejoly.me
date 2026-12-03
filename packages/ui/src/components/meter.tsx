@@ -19,7 +19,7 @@ function Meter({ className, ...props }: MeterPrimitive.Root.Props) {
 function MeterLabel({ className, ...props }: MeterPrimitive.Label.Props) {
   return (
     <MeterPrimitive.Label
-      className={cn("text-foreground font-book", className)}
+      className={cn("text-foreground font-medium", className)}
       data-slot="meter-label"
       {...props}
     />

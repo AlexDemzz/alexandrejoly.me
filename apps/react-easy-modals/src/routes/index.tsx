@@ -152,7 +152,7 @@ const GetStarted = ({ code }: { code: LandingCode["snippets"] }) => (
         {STEPS.map((step) => (
           <li key={step.title} className="flex flex-col gap-3">
             <Text>
-              <span className="font-book text-foreground">{step.title}.</span>{" "}
+              <span className="text-foreground font-medium">{step.title}.</span>{" "}
               {step.body}
             </Text>
             <CodeSnippet copyable={step.copy} snippet={code[step.code]} />

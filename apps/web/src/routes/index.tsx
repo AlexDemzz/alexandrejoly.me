@@ -35,31 +35,48 @@ import {
   EMPLOYER,
   INTRO,
   LAB_PAGE,
+  PROJECTS,
   PROJECTS_PAGE,
   SITE,
+  SKILLS,
   SOCIALS,
 } from "@/content";
 import { getContributions } from "@/github-contributions";
+import { LAB_PAGES } from "@/lab/lab-pages";
 import { pageHead } from "@/lib/head";
 import { personJsonLd } from "@/lib/person-json-ld";
+import { REGISTRY_ITEMS } from "@/lib/registry";
 
-/** Each home section shows its newest rows, the rest behind "See more". */
+/** Each home section shows its newest rows; the section title opens the full index. */
 const HOME_ROW_LIMIT = 3;
 
-/** A section title that opens the section's index page. */
-const SectionTitleLink = ({
+/** A home section title with its total count inline, linking to its index page when it has one. */
+const HomeSectionTitle = ({
   children,
+  count,
   to,
 }: {
   children: ReactNode;
-  to: LinkProps["to"];
-}) => (
-  <SectionTitle>
-    <Link data-slot="section-title-link" to={to}>
-      {children}
-    </Link>
-  </SectionTitle>
-);
+  count: number;
+  to?: LinkProps["to"];
+}) => {
+  const label = (
+    <>
+      {children} <span className="tabular-nums">({count})</span>
+    </>
+  );
+  return (
+    <SectionTitle>
+      {to === undefined ? (
+        label
+      ) : (
+        <Link data-slot="section-title-link" to={to}>
+          {label}
+        </Link>
+      )}
+    </SectionTitle>
+  );
+};
 
 const HomeComponent = () => {
   const contributions = Route.useLoaderData();
@@ -111,43 +128,47 @@ const HomeComponent = () => {
 
       <SectionStack>
         <Section spacing="none">
-          <SectionTitleLink to="/projects">
+          <HomeSectionTitle count={PROJECTS.length} to="/projects">
             {PROJECTS_PAGE.title}
-          </SectionTitleLink>
+          </HomeSectionTitle>
           <SectionContent>
             <ProjectRows limit={HOME_ROW_LIMIT} />
           </SectionContent>
         </Section>
 
         <Section spacing="none">
-          <SectionTitleLink to="/lab">{LAB_PAGE.title}</SectionTitleLink>
+          <HomeSectionTitle count={LAB_PAGES.length} to="/lab">
+            {LAB_PAGE.title}
+          </HomeSectionTitle>
           <SectionContent>
             <LabRows limit={HOME_ROW_LIMIT} />
           </SectionContent>
         </Section>
 
         <Section spacing="none">
-          <SectionTitleLink to="/skills">Agent skills</SectionTitleLink>
+          <HomeSectionTitle count={SKILLS.length} to="/skills">
+            Agent skills
+          </HomeSectionTitle>
           <SectionContent>
             <SkillRows limit={HOME_ROW_LIMIT} />
           </SectionContent>
         </Section>
 
         <Section spacing="none">
-          <SectionTitleLink to="/components">Components</SectionTitleLink>
+          <HomeSectionTitle count={REGISTRY_ITEMS.length} to="/components">
+            Components
+          </HomeSectionTitle>
           <SectionContent>
             <ComponentRows limit={HOME_ROW_LIMIT} />
           </SectionContent>
         </Section>
 
         <Section spacing="none">
-          <SectionTitle>Recognition</SectionTitle>
+          <HomeSectionTitle count={AWARDS.length}>Recognition</HomeSectionTitle>
           <SectionContent>
             <Rows
-              limit={HOME_ROW_LIMIT}
               rows={AWARDS.map((award) => (
                 <ExternalRow
-                  aside={award.year}
                   description={award.issuer}
                   href={award.href}
                   key={award.href}
@@ -156,7 +177,7 @@ const HomeComponent = () => {
                       <award.icon />
                     </ItemLightMedia>
                   }
-                  title={award.title}
+                  title={`${award.title} (${award.year})`}
                 />
               ))}
             />
@@ -164,13 +185,13 @@ const HomeComponent = () => {
         </Section>
 
         <Section spacing="none">
-          <SectionTitle>Previously</SectionTitle>
+          <HomeSectionTitle count={ARCHIVES.length}>
+            Previously
+          </HomeSectionTitle>
           <SectionContent>
             <Rows
-              limit={HOME_ROW_LIMIT}
               rows={ARCHIVES.map((archive) => (
                 <ExternalRow
-                  aside={archive.year}
                   description={archive.description}
                   href={archive.href}
                   key={archive.href}

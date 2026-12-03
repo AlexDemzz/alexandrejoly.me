@@ -131,7 +131,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-title"
       className={cn(
-        "can-hover:group-data-[variant=underline]/item:group-hover/item:decoration-underline group-data-[variant=underline]/item:group-focus-visible/item:decoration-underline font-book line-clamp-1 flex w-fit items-center gap-2 text-base leading-relaxed underline-offset-4 group-data-[variant=underline]/item:underline group-data-[variant=underline]/item:decoration-transparent group-data-[variant=underline]/item:underline-offset-3 group-data-[variant=underline]/item:transition-[text-decoration-color] group-data-[variant=underline]/item:duration-200 group-data-[variant=underline]/item:ease-out",
+        "can-hover:group-data-[variant=underline]/item:group-hover/item:decoration-underline group-data-[variant=underline]/item:group-focus-visible/item:decoration-underline line-clamp-1 flex w-fit items-center gap-2 text-base leading-relaxed font-medium underline-offset-4 group-data-[variant=underline]/item:underline group-data-[variant=underline]/item:decoration-transparent group-data-[variant=underline]/item:underline-offset-3 group-data-[variant=underline]/item:transition-[text-decoration-color] group-data-[variant=underline]/item:duration-200 group-data-[variant=underline]/item:ease-out",
         className
       )}
       {...props}

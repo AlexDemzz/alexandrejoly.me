@@ -2,7 +2,7 @@
 colors: # role of each token; values (oklch, light and dark) live in packages/ui/src/styles/theme.css
   background: page
   foreground: row titles, links, headings, the name
-  muted-foreground: prose, descriptions, years, section titles, link underline on hover
+  muted-foreground: prose, descriptions, section titles, counts, link underline on hover
   subtle-foreground: decorative marks (heading `#`, breadcrumb `/`)
   faint-foreground: footer
   border: hairline rules
@@ -21,18 +21,17 @@ typography:
   heading: { family: system-ui, size: 16px, weight: 500, line-height: 1.625 }
   docs-title: { family: system-ui, size: 20px, weight: 500, line-height: 1.375 }
   docs-section-title: { family: system-ui, size: 18px, weight: 500, line-height: 1.375 }
-  row-title: { family: system-ui, size: 16px, weight: 450, line-height: 1.625 }
-  link: { family: system-ui, size: 16px, weight: 450, line-height: 1.625 }
+  row-title: { family: system-ui, size: 16px, weight: 500, line-height: 1.625 }
+  link: { family: system-ui, size: 16px, weight: 500, line-height: 1.625 }
   control: { family: system-ui, size: 14px, weight: 500, line-height: 20px }
   dense: { family: system-ui, size: 14px, weight: 400, line-height: 20px }
 rounded: { logo: 9999px, favicon: 5px, focus: 5px, card: 16px, outer-card: 24px }
 spacing: { column: 624px, docs: 864px, lab: 1152px, sidebar: 192px, sidebar-gap: 48px, gutter: 24px, page-y: "48px, 128px from sm, 64px from md", section-y: 40px, page-break: 64px, section-gap: 48px, row-y: 14px }
 components:
-  row: { text: "{colors.foreground}", rule: "{colors.border}", padding-y: 14px, hover: title underline }
+  row: { text: "{colors.foreground}", padding-y: 14px, hover: title underline }
   row-description: { text: "{colors.muted-foreground}" }
-  row-aside: { text: "{colors.muted-foreground}", numerals: tabular }
   row-logo: { size: 36px, radius: "{rounded.logo}", fill: "{colors.card}", shadow: hairline }
-  section-title: { text: "{colors.muted-foreground}", position: above }
+  section-title: { text: "{colors.muted-foreground}", position: above, count: tabular }
   link: { text: "{colors.foreground}", underline: "{colors.underline}", underline-hover: "{colors.muted-foreground}", offset: 3px }
   link-favicon: { size: 16px, radius: "{rounded.favicon}" }
 ---
@@ -45,14 +44,14 @@ The one design system of the monorepo (`@portfolio/ui`), for the site and the do
 
 ### Overview
 
-The mark over a one-sentence 20px statement, then sections whose titles sit above ruled rows. A neutral palette warmed to hue 70 in light and cooled to slate (hue 255) in dark, the system font at a 16px reading size, one column. Spacing separates sections; the header is the identity alone.
+The mark over a one-sentence 20px statement, then sections whose titles sit above open rows. A neutral palette warmed to hue 70 in light and cooled to slate (hue 255) in dark, the system font at a 16px reading size, one column. Spacing separates sections and rows; the header is the identity alone.
 
 ### Colour
 
 - Neutrals carry hue 70 in light and hue 255 in dark, at chroma ≤ 0.008, too low to read as a colour. Dark is cool because a warm near-black reads as yellow. `destructive` and `warning` are the only saturated tokens, kept for errors and warning icons.
 - In light mode the page is a light grey, and `muted`, `accent` and `card` sit lighter than it, close to white, so a fill reads as raised. Dark keeps its near-black page.
 - Prose is `muted-foreground` by default; row titles and links stand out by switching to `foreground`.
-- `border` draws the hairline: row rules, tables and the docs cards.
+- `border` draws the hairline: tables, the docs cards and FAQ rows.
 - `underline` is the resting link underline, `muted-foreground` its hover colour.
 - Dark mode follows `prefers-color-scheme`, with no toggle.
 
@@ -61,8 +60,8 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 - Geist Variable on every platform, then the system UI stack. Geist is the only webfont. Text from 16px up is tracked -1%; 14px and smaller stays at 0. `font-variant-ligatures: none`, antialiased, `text-wrap: pretty` on prose and rows.
 - 16px is the reading size: prose, rows, links and the `heading` level. Display text steps up: 20px for the statement and page titles, 18px for docs section titles. Controls and dense content step down: 14px for buttons, tabs, toggles, tables, panels, code blocks and the footer; compact sizes go smaller, 12.8px for `sm` buttons and toggles, 12px for `xs` buttons and `sm` code blocks.
 - Line-height 1.625 for reading text and the statement, 1.375 for docs titles.
-- Weight carries the hierarchy within a size: 500 for headings and the name, 450 (`font-book`) for row titles and links, 400 for body, the rest of the statement and section titles. Build hierarchy with weight and colour first, and step the size only along this scale.
-- Years use `tabular-nums`.
+- Weight carries the hierarchy within a size, on two weights only: 500 for headings, the name, row titles, links and controls; 400 for body, the rest of the statement, descriptions and section titles. Build hierarchy with weight and colour first, and step the size only along this scale.
+- Counts use `tabular-nums`.
 
 ### Shape
 
@@ -80,16 +79,16 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 ### Components
 
 - **Section** (`Section`, `SectionTitle`, `SectionContent`): the title always sits above the content, a 16px title in `muted-foreground`; `variant="stacked"` makes it the 18px docs section heading in `foreground`. It carries the 40px above and below; `spacing="none"` drops it for a column that spaces its sections with a gap (see Library landings › Rhythm).
-- **Row list** (`RowList`, `RowListItems`, `RowListMore`): rows run newest first, everywhere. A short list shows its newest rows and hides the rest behind a "See more (n)" text button 14px under them, `n` the rows it hides, styled like a linked section title at 14px; it turns into "See less". A section title links to the section's index page when there is one, muted until hover or focus; the footer does not repeat those links. An index page lists every row.
-- **Row** (`ItemLight`): optional round logo (`ItemLightMedia`), title over description, year on the right (`ItemLightActions`), an inset hairline under each row but the last, no fill. Titles wrap to as many lines as they need.
-- **Item** (`Item`, `variant="underline"`): the compact row of link lists, at the 16px reading size, the title in book weight (450) on one line, flush on its description, both at 1.625 line height, and the description on up to two: no horizontal padding, no fill; the title underlines and the media lights to `foreground` while the row is hovered or focused.
-- **Text link** (`TextLink`, `link-text`): `foreground`, weight 450, underline in `underline` at 3px; may lead with a favicon.
+- **Row list** (`Rows`): rows run newest first, everywhere. On the home page, each section shows its newest rows and puts its total count inline in the section title (`Projects (7)`), with `tabular-nums`. When the section has an index page, the whole title and count form one link with a single underline, muted until hover or focus; the footer does not repeat those links. An index page lists every row.
+- **Row** (`ItemLight`): optional round logo (`ItemLightMedia`), title over description, no rule, no right-hand aside, no fill. Titles wrap to as many lines as they need; recognition rows keep their year in parentheses at the end of the title.
+- **Item** (`Item`, `variant="underline"`): the compact row of link lists, at the 16px reading size, the title in medium weight (500) on one line, flush on its description, both at 1.625 line height, and the description on up to two: no horizontal padding, no fill; the title underlines and the media lights to `foreground` while the row is hovered or focused.
+- **Text link** (`TextLink`, `link-text`): `foreground`, weight 500, underline in `underline` at 3px; may lead with a favicon.
 - **Heading** (`Heading`): 16px at 500 in `foreground`, any level through `render`; `variant="title"` is the 20px page title.
 - **Button** (`Button`): shadcn's Button, rounded-full at every size; inside a button group the compact sizes (`xs`, `sm`, `icon-xs`, `icon-sm`) turn `rounded-lg`.
 - **Tabs and toggles** (`Tabs`, `ToggleGroup`, `Toggle`): rounded-full like the button, list and items alike. A tab list wider than its column scrolls sideways, its edges faded with `scroll-fade-x`.
 - **Code** (`Code`, `CodeBlock`): system mono. Inline code is `foreground` at the surrounding size (`muted-foreground` for secondary code such as types). Blocks are a `muted` card at 16px radius with no border, Shiki's vitesse colours highlighted at build time, and a ghost copy button at the top end, or in the header next to a file title, shown on hover or focus and always on touch devices. Capped blocks fade top and bottom with `scroll-fade-y`.
 - **Breadcrumb** (`Breadcrumb`): the way up on every page but the root, above the title, never including the page itself, mirroring the page's `BreadcrumbList` JSON-LD up to the parent. Text links at body size, separated by a `/` in `subtle-foreground`.
-- **Meter** (`Meter`, Base UI's meter): a measured reading, never progress. The label in `foreground` at 450, the value at the end in `muted-foreground` with `tabular-nums`, then a 12px track of 2px ticks on a 5px pitch: lit ticks in `foreground`, the rest in `border`. The fill keeps its first tick lit, so a near-zero reading still reads as running.
+- **Meter** (`Meter`, Base UI's meter): a measured reading, never progress. The label in `foreground` at 500, the value at the end in `muted-foreground` with `tabular-nums`, then a 12px track of 2px ticks on a 5px pitch: lit ticks in `foreground`, the rest in `border`. The fill keeps its first tick lit, so a near-zero reading still reads as running.
 - **Identity** (`Identity`, `IdentityMark`, `IdentityStatement`, `IdentityName`): a 40px mark over one balanced 20px sentence in `muted-foreground`, 24px below it, the name a run-in `h1` in `foreground` at 500. Anything under the statement sits 20px below it. The mark is a single 2px round-capped line on a 24px grid, the same weight in the header and the favicon.
 
 ### States
@@ -105,7 +104,7 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 
 - **Layout:** the Docs layout (Docs pages › Layout), with the Lab sidebar in place of the components one. A page's header is its crumb, its name, and a credit flush under it.
 - **Slot grid:** a list drawn as squares instead of rows, two columns below `sm` and three from `sm`, 12px apart, each a hairline at 16px radius with no fill. Filled slots come first, then empty ones until the last row is full.
-  - A filled slot is a link: its item's poster at rest, every item at one shared scale, over the item's name in `foreground` at 450 and 14px, which underlines on hover or focus. Hovering or focusing it plays the item's signature motion on the live item, through the item's own API, never on an image; leaving puts it back, unless the motion is a step. The live item is inert and hidden from screen readers. With `prefers-reduced-motion` it settles on the motion's final frame.
+  - A filled slot is a link: its item's poster at rest, every item at one shared scale, over the item's name in `foreground` at 500 and 14px, which underlines on hover or focus. Hovering or focusing it plays the item's signature motion on the live item, through the item's own API, never on an image; leaving puts it back, unless the motion is a step. The live item is inert and hidden from screen readers. With `prefers-reduced-motion` it settles on the motion's final frame.
   - An empty slot is a dashed hairline around nothing: no name, no hint of what is to come, hidden from screen readers, and not a link.
 
 ### Interactive canvases
@@ -162,5 +161,5 @@ The home pages of the docs sites, built from `@portfolio/ui`.
 - **Hero card:** the one card a landing allows, wider than the column (`max-w-breakout`, 816px), showing the product live. A card that nests others keeps its radii concentric (outer radius minus the inset). A film in it plays only when clicked, muted and once, with a Play/Pause/Replay pill at its bottom-start corner, in the appearance that matches the page.
 - Then the sections, in the column.
 - **Rhythm**, as on the Site: 64px at each break of the page (header to hero card, hero card to the first section, the last section to the closing call, the closing call to the footer), 48px between two sections, 16px between a section's title and its content. A section is a sibling in a `gap-12` column with no padding of its own (`Section spacing="none"`), so two sections never stack their 40px into 80px and read further apart than the hero.
-- **FAQ:** disclosure rows (`details`), the question in `foreground` at 450 with a `+` at the end that turns into `×` when open, the answer in body prose under it, a hairline between rows and none after the last.
+- **FAQ:** disclosure rows (`details`), the question in `foreground` at 500 with a `+` at the end that turns into `×` when open, the answer in body prose under it, a hairline between rows and none after the last.
 - **Closing call**, aligned to the start: a 20px line in `foreground`, a sentence in `muted-foreground` 8px under it, the large button 24px lower, then any notes at body size, 24px under the button and 20px apart.

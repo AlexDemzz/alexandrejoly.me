@@ -68,7 +68,7 @@ const BuiltSlot = ({ component, Live, poster, to }: Piece) => {
           </span>
         )}
       </span>
-      <span className="text-foreground font-book can-hover:group-hover/slot:decoration-underline group-focus-visible/slot:decoration-underline w-fit text-sm underline decoration-transparent underline-offset-3 transition-colors duration-200 ease-out">
+      <span className="text-foreground can-hover:group-hover/slot:decoration-underline group-focus-visible/slot:decoration-underline w-fit text-sm font-medium underline decoration-transparent underline-offset-3 transition-colors duration-200 ease-out">
         {component}
       </span>
     </Link>

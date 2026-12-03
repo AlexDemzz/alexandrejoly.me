@@ -109,7 +109,6 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* Stock shadcn titles (dialog, sheet, drawer) read it. */
   --font-heading: var(--font-sans);
-  --font-weight-book: 450;
   --shadow-hairline: var(--hairline-shadow);
   --color-subtle-foreground: var(--subtle-foreground);
   --color-faint-foreground: var(--faint-foreground);
@@ -220,6 +219,10 @@
   body {
     @apply bg-background text-foreground leading-relaxed;
   }
+  b,
+  strong {
+    font-weight: 500;
+  }
   ::selection {
     @apply bg-selection;
   }
@@ -242,5 +245,5 @@
  * HTML.
  */
 @utility link-text {
-  @apply font-book text-foreground decoration-underline can-hover:hover:decoration-muted-foreground items-baseline gap-1 underline underline-offset-3 transition-[color,text-decoration-color] duration-200 ease-out has-[svg,img]:inline-flex [&_img]:size-4 [&_img]:self-center [&_img]:rounded-sm [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:self-center;
+  @apply text-foreground decoration-underline can-hover:hover:decoration-muted-foreground items-baseline gap-1 font-medium underline underline-offset-3 transition-[color,text-decoration-color] duration-200 ease-out has-[svg,img]:inline-flex [&_img]:size-4 [&_img]:self-center [&_img]:rounded-sm [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:self-center;
 }

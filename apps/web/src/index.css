@@ -57,12 +57,12 @@
 
 /*
  * DESIGN.md › Site › Components › Row, drawn for the lean parts in
- * components/item-light.tsx: the look that the stock Item, its row overrides
- * and ItemInsetSeparator used to print as classes on every row.
+ * components/item-light.tsx: the look that the stock Item and its row overrides
+ * used to print as classes on every row.
  */
 @layer components {
   [data-slot="item-light"] {
-    @apply focus-visible:outline-ring relative flex w-full items-center gap-4 rounded-none py-3.5 text-base leading-relaxed transition-none outline-none [anchor-scope:--item-content] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid;
+    @apply focus-visible:outline-ring relative flex w-full items-center gap-4 rounded-none py-3.5 text-base leading-relaxed transition-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid;
   }
 
   /* Flush with the section title, and with whatever follows the list. */
@@ -70,18 +70,8 @@
     @apply pt-0;
   }
 
-  /* The last visible row: rows past a RowList's limit are `hidden`. */
-  :nth-last-child(1 of :not([hidden])) > [data-slot="item-light"] {
+  :last-child > [data-slot="item-light"] {
     @apply pb-0;
-  }
-
-  /* The inset rule: from the text start, or the full row without anchors. */
-  [data-slot="item-light"]::after {
-    @apply bg-border absolute start-0 end-0 bottom-0 h-px content-[''] supports-[anchor-name:--a]:start-[anchor(--item-content_start)];
-  }
-
-  :nth-last-child(1 of :not([hidden])) > [data-slot="item-light"]::after {
-    @apply hidden;
   }
 
   [data-slot="item-light-media"] {
@@ -89,30 +79,21 @@
   }
 
   [data-slot="item-light-content"] {
-    @apply flex min-w-0 flex-1 flex-col [anchor-name:--item-content];
+    @apply flex min-w-0 flex-1 flex-col;
   }
 
   [data-slot="item-light-title"] {
-    @apply font-book can-hover:in-[a:hover]:decoration-underline group-focus-visible/item:decoration-underline w-fit text-base leading-relaxed text-pretty underline decoration-transparent underline-offset-3 transition-[text-decoration-color] duration-200 ease-out;
+    @apply can-hover:in-[a:hover]:decoration-underline group-focus-visible/item:decoration-underline w-fit text-base leading-relaxed font-medium text-pretty underline decoration-transparent underline-offset-3 transition-[text-decoration-color] duration-200 ease-out;
   }
 
-  /* A home section title that opens its index page, and RowListMore one step
-     smaller: muted, underlined and in foreground on hover or focus. */
-  [data-slot="section-title-link"],
-  [data-slot="row-list-more"] {
+  /* A home section title that opens its index page: muted, underlined and in
+     foreground on hover or focus. */
+  [data-slot="section-title-link"] {
     @apply can-hover:hover:text-foreground can-hover:hover:decoration-underline focus-visible:text-foreground focus-visible:decoration-underline focus-visible:outline-ring underline decoration-transparent underline-offset-3 transition-[color,text-decoration-color] duration-200 ease-out outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid;
-  }
-
-  [data-slot="row-list-more"] {
-    @apply text-muted-foreground text-sm;
   }
 
   [data-slot="item-light-description"] {
     @apply text-muted-foreground text-base leading-relaxed text-pretty;
-  }
-
-  [data-slot="item-light-actions"] {
-    @apply text-muted-foreground flex shrink-0 items-center gap-2 tabular-nums;
   }
 }
 

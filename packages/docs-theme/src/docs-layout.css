@@ -33,7 +33,7 @@
     background: none;
     color: var(--muted-foreground);
     font-size: 1rem;
-    font-weight: var(--font-weight-book);
+    font-weight: var(--font-weight-medium);
     line-height: 1.625;
     padding-block: 4px;
     text-decoration-line: underline;
@@ -157,6 +157,10 @@
 
     & :where(p, li) {
       line-height: 1.625;
+    }
+
+    & :is(h4, dt, thead th, b, strong, h2 strong, h3 strong, h4 strong) {
+      font-weight: var(--font-weight-medium);
     }
 
     & > * {

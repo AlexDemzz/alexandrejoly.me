@@ -89,7 +89,7 @@ const OgCardFrame = ({
     <div className="flex flex-col gap-8">
       {media}
       <div className="flex max-w-240 flex-col gap-4">
-        <h1 className="text-6xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-6xl font-medium tracking-tight">{title}</h1>
         <p className="text-muted-foreground text-3xl leading-snug text-balance">
           {/* Non-breaking hyphens keep “scroll-driven” and the like whole. */}
           {description.replaceAll("-", "‑")}
@@ -109,7 +109,7 @@ const OgCardFrame = ({
         <path d="M3 12A9 9 0 1 1 12 21" />
         <path d="M9.5 12H14.5" />
       </svg>
-      <span className="text-3xl leading-none font-semibold">{SITE.name}</span>
+      <span className="text-3xl leading-none font-medium">{SITE.name}</span>
     </div>
   </div>
 );

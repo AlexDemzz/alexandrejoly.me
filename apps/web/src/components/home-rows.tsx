@@ -1,18 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import type { LinkProps } from "@tanstack/react-router";
+import { isValidElement } from "react";
 import type { ReactNode } from "react";
 
 import { COMPONENT_ICONS } from "@/components/component-icons";
 import {
   ItemLight,
-  ItemLightActions,
   ItemLightContent,
   ItemLightDescription,
   ItemLightMedia,
   ItemLightTitle,
 } from "@/components/item-light";
 import { MediaBackdrop } from "@/components/media-backdrop";
-import { RowList, RowListItems, RowListMore } from "@/components/row-list";
 import { SkillIcon } from "@/components/skill-icon";
 import { PROJECTS, SKILLS, skillHref } from "@/content";
 import type { Project } from "@/content";
@@ -20,24 +19,26 @@ import { LAB_PAGES } from "@/lab/lab-pages";
 import { REGISTRY_ITEMS } from "@/lib/registry";
 import { isSkillPageName } from "@/skill-pages";
 
-/** Rows in a RowList, with "See more" once there are more than `limit`. */
+/** A vertical list of rows, optionally capped to its first `limit` items. */
 export const Rows = ({
   limit,
   rows,
 }: {
   limit?: number;
   rows: ReactNode[];
-}) => (
-  <RowList limit={limit}>
-    <RowListItems>{rows}</RowListItems>
-    {limit !== undefined && rows.length > limit && (
-      <RowListMore count={rows.length - limit} />
-    )}
-  </RowList>
-);
+}) => {
+  const visible = limit === undefined ? rows : rows.slice(0, limit);
+
+  return (
+    <ul className="flex w-full flex-col">
+      {visible.map((row, index) => (
+        <li key={isValidElement(row) ? row.key : index}>{row}</li>
+      ))}
+    </ul>
+  );
+};
 
 interface ExternalRowProps {
-  aside?: ReactNode;
   description: string;
   href: string;
   media?: ReactNode;
@@ -45,7 +46,6 @@ interface ExternalRowProps {
 }
 
 export const ExternalRow = ({
-  aside,
   description,
   href,
   media,
@@ -60,7 +60,6 @@ export const ExternalRow = ({
       <ItemLightTitle>{title}</ItemLightTitle>
       <ItemLightDescription>{description}</ItemLightDescription>
     </ItemLightContent>
-    {aside === undefined ? null : <ItemLightActions>{aside}</ItemLightActions>}
   </ItemLight>
 );
 
@@ -224,7 +223,6 @@ export const ProjectRows = ({ limit }: { limit?: number }) => (
     limit={limit}
     rows={PROJECTS.map((project) => (
       <ExternalRow
-        aside={project.year}
         description={project.description}
         href={project.href}
         key={project.name}
