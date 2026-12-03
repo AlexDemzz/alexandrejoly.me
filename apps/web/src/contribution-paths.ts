@@ -4,7 +4,7 @@ export const DAYS_PER_WEEK = 7;
 export const LEVELS = 5;
 
 const PITCH = CELL + GAP;
-const CORNER_RADIUS = 2;
+export const CORNER_RADIUS = 2;
 const INNER = CELL - 2 * CORNER_RADIUS;
 
 /**
@@ -61,7 +61,7 @@ export const graphViewBox = (weekCount: number) => {
 };
 
 // Monochrome: GitHub's five quartiles become five strengths of foreground.
-const LEVEL_OPACITY = [0.12, 0.3, 0.5, 0.75, 1] as const;
+export const LEVEL_OPACITY = [0.12, 0.3, 0.5, 0.75, 1] as const;
 
 /**
  * The graph as a standalone black SVG, meant as a mask so the page paints it in
