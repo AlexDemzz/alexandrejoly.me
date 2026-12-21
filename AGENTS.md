@@ -16,6 +16,7 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
 
 - UI work in any app or package: read `DESIGN.md` first.
 - Registry work (a component in `apps/web/registry/`, its docs page or demos): load the `registry-components` skill (`.agents/skills/registry-components/SKILL.md`) first.
+- Articles in `apps/web/src/writing/` and their figures: load the `article-writing` skill (`.agents/skills/article-writing/SKILL.md`) first.
 - Writing docs (docs pages, demo copy, README, `.agents/skills/`): load the `better-writing` skill first and write with it.
 
 # Ultracite Code Standards

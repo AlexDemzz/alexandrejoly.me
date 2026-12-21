@@ -13,11 +13,13 @@ import {
 } from "@/components/item-light";
 import { MediaBackdrop } from "@/components/media-backdrop";
 import { SkillIcon } from "@/components/skill-icon";
+import { WritingIcon } from "@/components/writing-icon";
 import { PROJECTS, SKILLS, skillHref } from "@/content";
 import type { Project } from "@/content";
 import { LAB_PAGES } from "@/lab/lab-pages";
 import { REGISTRY_ITEMS } from "@/lib/registry";
 import { isSkillPageName } from "@/skill-pages";
+import { ARTICLES } from "@/writing";
 
 /** A vertical list of rows, optionally capped to its first `limit` items. */
 export const Rows = ({
@@ -229,6 +231,33 @@ export const ProjectRows = ({ limit }: { limit?: number }) => (
         media={<ProjectMedia project={project} />}
         title={project.name}
       />
+    ))}
+  />
+);
+
+/** One row per article, newest first. */
+export const WritingRows = ({ limit }: { limit?: number }) => (
+  <Rows
+    limit={limit}
+    rows={ARTICLES.map((article) => (
+      <ItemLight
+        key={article.slug}
+        render={(props) => (
+          <Link
+            {...props}
+            params={{ slug: article.slug }}
+            to="/writing/$slug"
+          />
+        )}
+      >
+        <ItemLightMedia>
+          <WritingIcon />
+        </ItemLightMedia>
+        <ItemLightContent>
+          <ItemLightTitle>{article.title}</ItemLightTitle>
+          <ItemLightDescription>{article.rowDescription}</ItemLightDescription>
+        </ItemLightContent>
+      </ItemLight>
     ))}
   />
 );

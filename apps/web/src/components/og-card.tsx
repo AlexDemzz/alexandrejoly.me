@@ -11,10 +11,12 @@ import { LiteralIcon } from "@/components/literal-icon";
 import { RadioIcon } from "@/components/radio-icon";
 import { SkillIcon } from "@/components/skill-icon";
 import { ToastIcon } from "@/components/toast-icon";
+import { WritingIcon } from "@/components/writing-icon";
 import { SITE } from "@/content";
 import type { Skill } from "@/content";
 import { REGISTRY_ITEMS } from "@/lib/registry";
 import type { RegistryItem, RegistryItemName } from "@/lib/registry";
+import type { Article } from "@/writing";
 
 // Judged by eye on the 80px glyph: the badge's square sits low-left of the
 // 24px grid and its dot pulls the mass up-right; the separator's lower rule
@@ -347,5 +349,35 @@ export const RadioOgCard = () => (
       </OgGlyphFrame>
     }
     title={RADIO_CARD.title}
+  />
+);
+
+export const WRITING_CARD = {
+  description:
+    "Long-form notes on how I design and build interfaces: what I tried, what broke and what I kept.",
+  title: "Writing",
+};
+
+const WritingGlyph = () => (
+  <OgGlyphFrame className="size-32" scale="scale-500">
+    <WritingIcon />
+  </OgGlyphFrame>
+);
+
+/** The `/writing` index's card. */
+export const WritingOgCard = () => (
+  <OgCardFrame
+    description={WRITING_CARD.description}
+    media={<WritingGlyph />}
+    title={WRITING_CARD.title}
+  />
+);
+
+/** An article's card: the writing glyph, its title and row description. */
+export const ArticleOgCard = ({ article }: { article: Article }) => (
+  <OgCardFrame
+    description={`${article.rowDescription}.`}
+    media={<WritingGlyph />}
+    title={article.title}
   />
 );

@@ -1,13 +1,13 @@
 ---
 colors: # role of each token; values (oklch, light and dark) live in packages/ui/src/styles/theme.css
   background: page
-  foreground: row titles, links, headings, the name
+  foreground: row titles, links, headings, the name, the pull quote and its rule
   muted-foreground: prose, descriptions, section titles, counts, link underline on hover
   subtle-foreground: decorative marks (heading `#`, breadcrumb `/`)
   faint-foreground: footer
   border: hairline rules
   underline: resting link underline
-  muted: code block fill, social icon hover
+  muted: code block and file tree fill, social icon hover
   accent: raised fills in stock components
   card: row logos, alerts, popovers and dialogs
   selection: text selection
@@ -38,7 +38,7 @@ components:
 
 # DESIGN — alexandrejoly.me
 
-The one design system of the monorepo (`@portfolio/ui`), for the site and the docs sites. **Site** holds the rules for every page; docs pages add **Docs pages**, Lab pages add **Lab**, and the docs sites' home pages add **Library landings**.
+The one design system of the monorepo (`@portfolio/ui`), for the site and the docs sites. **Site** holds the rules for every page; articles add **Writing**, docs pages add **Docs pages**, Lab pages add **Lab**, and the docs sites' home pages add **Library landings**.
 
 ## Site
 
@@ -65,7 +65,7 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 
 ### Shape
 
-- Surfaces sit flat on the page. Cards appear only where content needs a container: code blocks, the docs cards (see Docs pages) and a library landing's hero card (see Library landings).
+- Surfaces sit flat on the page. Cards appear only where content needs a container: code blocks, the docs cards (see Docs pages), an article's figures and file trees (see Writing) and a library landing's hero card (see Library landings).
 - Row logos are 36px `card` circles on the hairline shadow. Their icon sits at `muted-foreground` 80% and lights to `foreground` while the row is hovered or focused. Favicons inside links are 16px with a 5px radius.
 - Glyphs are line icons on a 24px grid at 16px, with a 2px stroke and round caps and joins, the weight of the mark. Only small marks are filled.
 
@@ -99,6 +99,23 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 - Selection: `selection` fill.
 - Load: the mark draws itself once (`animate-mark-draw`, `animate-mark-draw-late`).
 - `prefers-reduced-motion`: transitions, the draw-on and the media motion off; the mark and logos show at rest.
+
+## Writing
+
+- **Layout:** the column. The header is the crumb, then the page title (`Heading variant="title"`) with its date under it in `muted-foreground`, then the lede as plain prose.
+- **Sections:** the docs section (`Section variant="stacked"`), its title linked by its heading anchor.
+- **Figures** (`Figure`): an animation. It sits in the Preview's hairline card at 16px radius with no fill, so it keeps the page background in both colour schemes, starts only once it is in view, and its caption sits centred below it in `muted-foreground` at 14px. As on the Hero card's film, the whole card is its play/pause button, with a `secondary` `sm` Pause/Play pill at its bottom-start corner that hides while it plays until the card is hovered or focused; a pause holds the scene where it stands. Scenes are built with the `stageshow` kit vendored in `apps/web/src/stageshow/kit` and follow its rules.
+- **Figure style:** every figure in a piece reads as one set, drawn from the theme in both colour schemes.
+  - Subject: one, centred, at least 48px from the card's edges (24px on a phone), and no wider than the story needs. Only a phone or an app screen may run off the bottom edge.
+  - Alignment: inside a surface, every line starts on its content edge or on a real column (a dot, icon or avatar plus its gap), never a few pixels off; a list shares its columns across its rows, and its trailing items share one right edge.
+  - Colour: the page as ground, one raised surface (`card`, `secondary` in dark), a well for a surface nested in it or made active, hairlines in `border`, ink in `foreground`, `muted-foreground` and `faint-foreground`. Blue is the one accent, for selection, focus and the primary action. Red, orange and green appear only when the story is about a status; text on them is ink on a tint, or white on red. Depth comes from surfaces and hairlines; only a floating layer takes a soft shadow.
+  - Text: only where the story needs it, such as a prompt or an annotation's words. Screens show bars, not labels, statuses or counts. Names and body are 12px sans; code and annotations are 10px mono. An annotation's leader meets its note at the note's centre and touches the exact element it marks. A tag on a phone screen stands outside the phone, level with what it marks: text drawn on the scaled screen falls below 10px.
+  - Forms: a diagram, a figure that shows a path rather than a screen, draws its steps as the same raised surfaces and hairlines as a screen, one size and one gap, joined by dashed arrows in `muted-foreground` that land on the centres of their edges, with no colour; what travels between steps is centred on them. A phone is a black iPhone: the kit's `pro` frame in its black titanium band. A before and after is two subjects side by side, each under a `Before` or `After` pill. Code is mono lines on the raised surface, on its label's left edge, with no inner well; a diff prefixes them `-` and `+`.
+  - Motion: one thing moves at a time, then holds. Interface transitions take 200–300ms, ease-out. Every figure loops: it goes back to its first frame in one quick motion in place, or out of sight, never by a cut, and it never rests on an empty card; a loop may start on its finished frame and rebuild in place. A scrolling log moves one track by a transform; its lines leave under the crop or a fade.
+- **Tables** (`Table`): a list of names and what each one is or does. The first column names the row, a third of the width, and its code tokens never break.
+- **File tree** (`FileTree`): a folder drawn on the code block's `muted` ground, a Phosphor folder or file icon before each name in mono, its note in `muted-foreground` beside it from `sm` and under it below. A folder's entries hang off a 1px `border` guide under its icon. A long tree collapses like a full source in a code block: its first rows behind a ghost `xs` Show more, then capped and scrolling once expanded.
+- **Pull quotes** (`PullQuote`, a Markdown `>`): a line lifted out of the prose to pop, set as the statement (20px, 400) behind a 2px `foreground` rule, its first paragraph in `foreground` and the rest in `muted-foreground`.
+- `prefers-reduced-motion`: a figure shows its last frame, without its pill.
 
 ## Lab
 

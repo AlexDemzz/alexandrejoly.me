@@ -8,6 +8,7 @@ import { defineConfig } from "vite";
 import { clientOnly } from "./plugins/client-only.ts";
 import { componentCode } from "./plugins/component-code.ts";
 import { skillCode } from "./plugins/skill-code.ts";
+import { writing } from "./plugins/writing.ts";
 
 export default defineConfig({
   server: {
@@ -22,6 +23,7 @@ export default defineConfig({
     clientOnly(),
     componentCode(),
     skillCode(),
+    writing(),
     tanstackStart(),
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),

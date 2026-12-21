@@ -1,0 +1,44 @@
+/* The figure tokens (DESIGN.md › Writing › Figure style): every scene draws
+   from these, so its figures follow the colour scheme as one set. */
+
+[data-slot="figure-media"] {
+  --figure-raised: var(--card);
+  /* A nested or active surface inside a raised one. */
+  --figure-well: color-mix(in srgb, var(--figure-ink) 5%, var(--figure-raised));
+  --figure-line: var(--border);
+  --figure-ink: var(--foreground);
+  --figure-muted: var(--muted-foreground);
+  --figure-faint: var(--faint-foreground);
+  --figure-accent: oklch(0.58 0.19 255);
+  --figure-on-accent: oklch(0.99 0 0);
+  --figure-error: var(--destructive);
+  --figure-on-error: oklch(0.99 0 0);
+  --figure-warning: var(--warning);
+  --figure-ok: oklch(0.6 0.15 150);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-slot="figure-media"] {
+    --figure-raised: var(--secondary);
+    --figure-well: color-mix(
+      in srgb,
+      var(--background) 60%,
+      var(--figure-raised)
+    );
+    --figure-error: oklch(0.68 0.2 25);
+    --figure-accent: oklch(0.72 0.15 255);
+    --figure-on-accent: oklch(0.17 0.01 255);
+    --figure-ok: oklch(0.74 0.16 150);
+  }
+
+  /* The kit's bars, light on the dark ground. */
+  [data-slot="figure-media"] .ss-stage {
+    --ss-ink-1: rgb(255 255 255 / 0.05);
+    --ss-ink-2: rgb(255 255 255 / 0.07);
+    --ss-ink-3: rgb(255 255 255 / 0.1);
+    --ss-ink-4: rgb(255 255 255 / 0.13);
+    --ss-ink-5: rgb(255 255 255 / 0.18);
+    --ss-line: rgb(255 255 255 / 0.08);
+    --ss-line-faint: rgb(255 255 255 / 0.05);
+  }
+}

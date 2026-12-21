@@ -1,5 +1,6 @@
 // Writes public/sitemap.xml: the home page, the about, contact and privacy
-// pages, the projects index, the skills index and skill pages (SKILL_SNIPPETS in
+// pages, the projects index, the writing index and its articles (writing.json),
+// the skills index and skill pages (SKILL_SNIPPETS in
 // src/skill-snippets.ts), the lab and its experiments, the components index, then one page per registry item documented here (see
 // documented-items.mjs).
 import { readFile, writeFile } from "node:fs/promises";
@@ -9,6 +10,9 @@ import { documentedItems } from "./documented-items.mjs";
 const registry = JSON.parse(
   await readFile(new URL("../registry.json", import.meta.url), "utf-8")
 );
+const articles = JSON.parse(
+  await readFile(new URL("../writing.json", import.meta.url), "utf-8")
+);
 const { origin } = new URL(registry.homepage);
 const paths = [
   "/",
@@ -16,6 +20,8 @@ const paths = [
   "/contact",
   "/privacy",
   "/projects",
+  "/writing",
+  ...articles.map(({ slug }) => `/writing/${slug}`),
   "/skills",
   "/skills/grokbot-notify",
   "/skills/design-to-shadcn",

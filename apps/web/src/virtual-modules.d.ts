@@ -18,3 +18,10 @@ declare module "virtual:skill-code/*" {
   const code: Record<string, HighlightedCode>;
   export default code;
 }
+
+declare module "virtual:writing/*" {
+  import type { ArticleBody } from "@/writing";
+
+  const body: ArticleBody;
+  export default body;
+}

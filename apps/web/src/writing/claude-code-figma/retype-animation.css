@@ -1,0 +1,177 @@
+/* Before and Now, stacked in one raised card on the page's ground, drawn
+   from the figure tokens. Labels, code and pills share the part's padding
+   as their one left and right edge. */
+
+.rt .ss-stage {
+  --rt-card: var(--figure-raised);
+  --rt-ink: var(--figure-ink);
+  --rt-muted: var(--figure-muted);
+  --rt-line: var(--figure-line);
+  --rt-well: var(--figure-well);
+  --rt-danger: var(--figure-error);
+  --rt-ok: var(--figure-ok);
+  --rt-inset: 16px;
+
+  overflow: hidden;
+  background: transparent;
+}
+
+.rt .ss-stage * {
+  letter-spacing: normal;
+}
+
+.rt .rt-card {
+  position: absolute;
+  inset: 48px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--rt-line);
+  border-radius: 14px;
+  background: var(--rt-card);
+  color: var(--rt-ink);
+}
+
+.rt .rt-part {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--rt-inset);
+  transition: background-color 250ms ease-out;
+}
+
+.rt .rt-before {
+  flex: 1;
+  min-height: 0;
+}
+
+.rt .rt-now {
+  border-top: 1px solid var(--rt-line);
+}
+
+.rt .rt-before[data-cut] {
+  background: color-mix(in srgb, var(--rt-danger) 5%, transparent);
+}
+
+.rt .rt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 22px;
+}
+
+.rt .rt-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rt .rt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--rt-well);
+  color: var(--rt-ink);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.rt .rt-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentcolor;
+}
+
+.rt .rt-pill[data-tone="danger"] {
+  background: color-mix(in srgb, var(--rt-danger) 10%, transparent);
+  color: var(--rt-danger);
+}
+
+.rt .rt-pill[data-tone="ok"] {
+  background: color-mix(in srgb, var(--rt-ok) 10%, transparent);
+  color: var(--rt-ok);
+}
+
+/* The code sits on the part's edge, with no well, and scrolls up a line at
+   a time under a fade at the top. */
+.rt .rt-code {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+  mask-image: linear-gradient(to bottom, transparent, #000 40px);
+}
+
+.rt .rt-scroll {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--rt-muted);
+  font-family: var(--ss-mono);
+  font-size: 10px;
+  line-height: 1.6;
+  transform: translateY(calc(100cqh - var(--rt-lines) * 1lh));
+  transition:
+    transform 200ms ease-out,
+    opacity 300ms ease-out;
+}
+
+.rt .rt-code-line {
+  min-height: 1lh;
+  white-space: pre;
+}
+
+.rt .rt-line {
+  margin: 0;
+  font-family: var(--ss-mono);
+  font-size: 10px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.rt .rt-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 12px;
+  margin-inline-start: 1px;
+  vertical-align: -2px;
+  background: var(--rt-ink);
+}
+
+/* The loop's reset: what both parts added fades out, the data goes back
+   unseen, and the empty scene shows again. */
+.rt .rt-out {
+  transition: opacity 300ms ease-out;
+}
+
+.rt .rt-card[data-clearing] :is(.rt-out, .rt-scroll) {
+  opacity: 0;
+}
+
+.rt .rt-card[data-clearing] .rt-scroll {
+  transition: opacity 300ms ease-out;
+}
+
+/* Narrow: the card closer to the edges, the line soft-wrapping at its
+   space with both lines held from the first keystroke. */
+.rt .ss-stage[data-layout="compact"] .rt-card {
+  inset: 24px;
+}
+
+.rt .ss-stage[data-layout="compact"] {
+  --rt-inset: 12px;
+}
+
+.rt .ss-stage[data-layout="compact"] .rt-line {
+  min-height: 2lh;
+  white-space: normal;
+}

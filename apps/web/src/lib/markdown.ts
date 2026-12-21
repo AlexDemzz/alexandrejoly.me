@@ -72,6 +72,17 @@ import type {
 } from "@/skill-pages";
 import { SKILL_SNIPPETS } from "@/skill-snippets";
 import type { Snippet } from "@/skill-snippets";
+import {
+  ARTICLES,
+  WRITING_PAGE,
+  WRITING_PATH,
+  articlePath,
+  formatArticleDate,
+  getArticle,
+  getArticleBody,
+} from "@/writing";
+import type { Article } from "@/writing";
+import { FIGURE_TEXT, isFigureName } from "@/writing/figure-names";
 
 // Indents every non-empty line after the first, to nest a step in its list item.
 const PARAGRAPH_LINE = /\n(?=.)/gu;
@@ -110,6 +121,18 @@ const SITE_PAGES = [
     PROJECTS_PAGE.title,
     markdownUrl(PROJECTS_PATH),
     PROJECTS_PAGE.description
+  ),
+  linkItem(
+    WRITING_PAGE.title,
+    markdownUrl(WRITING_PATH),
+    WRITING_PAGE.description
+  ),
+  ...ARTICLES.map((article) =>
+    linkItem(
+      `${WRITING_PAGE.title}: ${article.title}`,
+      markdownUrl(articlePath(article.slug)),
+      article.description
+    )
   ),
   linkItem(
     COMPONENTS_PAGE.title,
@@ -240,6 +263,15 @@ const projectItems = () =>
     )
   ).join("\n");
 
+const articleItems = () =>
+  ARTICLES.map((article) =>
+    linkItem(
+      article.title,
+      markdownUrl(articlePath(article.slug)),
+      `${article.rowDescription} (${formatArticleDate(article.date)})`
+    )
+  ).join("\n");
+
 const skillItems = () =>
   SKILLS.map((skill) =>
     linkItem(skill.name, skillLink(skill.name), skill.description)
@@ -251,6 +283,7 @@ export const homeMarkdown = () =>
     `> Design engineer at [${EMPLOYER.name}](${EMPLOYER.href}), based in Geneva, Switzerland.`,
     INTRO,
     section(PROJECTS_PAGE.title, projectItems()),
+    section(WRITING_PAGE.title, articleItems()),
     section("Agent skills", skillItems()),
     section("Components", COMPONENT_ITEMS.join("\n")),
     section(LAB_PAGE.title, LAB_ITEMS),
@@ -301,6 +334,37 @@ export const projectsMarkdown = () =>
     PROJECTS_PAGE.intro,
     section(PROJECTS_PAGE.listTitle, projectItems()),
     `[Back to ${SITE.name}](${markdownUrl("")})`,
+  ]);
+
+export const writingMarkdown = () =>
+  markdownDocument([
+    `# ${WRITING_PAGE.title}`,
+    WRITING_PAGE.intro,
+    section(WRITING_PAGE.listTitle, articleItems()),
+    `[Back to ${SITE.name}](${markdownUrl("")})`,
+  ]);
+
+const FIGURE_TAG =
+  /^<Figure name="(?<name>[^"]+)" caption="(?<caption>[^"]+)" \/>$/gmu;
+
+/** A figure's text when it has one, else its caption: the twin has no stage to play. */
+const figureMarkdown = (name: string, caption: string) => {
+  const text = isFigureName(name) ? FIGURE_TEXT[name] : null;
+  return text === null ? `*Figure: ${caption}*` : `${text}\n\n*${caption}*`;
+};
+
+/** An article as written, each figure as its text, under its title and publication day. */
+export const articleMarkdown = (article: Article, body: string) =>
+  markdownDocument([
+    `# ${article.title}`,
+    `> ${article.description}`,
+    `By ${SITE.name}, ${formatArticleDate(article.date)}.`,
+    body
+      .trim()
+      .replaceAll(FIGURE_TAG, (_tag, name: string, caption: string) =>
+        figureMarkdown(name, caption)
+      ),
+    `[All writing](${markdownUrl(WRITING_PATH)})`,
   ]);
 
 export const labMarkdown = () =>
@@ -733,6 +797,7 @@ const FIXED_PAGES: Record<string, (() => string) | undefined> = {
   [LAB_PATH]: labMarkdown,
   [LITERAL_PATH]: literalMarkdown,
   [PROJECTS_PATH]: projectsMarkdown,
+  [WRITING_PATH]: writingMarkdown,
 };
 
 const MARKDOWN_SUFFIX = ".md";
@@ -794,6 +859,18 @@ export const markdownFor = async (pathname: string): Promise<MarkdownPage> => {
     return {
       body: skillPageMarkdown(skill),
       canonical: absolute(skillPath(skill)),
+      status: 200,
+    };
+  }
+  const articleSlug = page.startsWith(`/${WRITING_PATH}/`)
+    ? page.slice(`/${WRITING_PATH}/`.length)
+    : "";
+  const article = getArticle(articleSlug);
+  const articleBody = article && (await getArticleBody(article.slug));
+  if (article && articleBody) {
+    return {
+      body: articleMarkdown(article, articleBody.markdown),
+      canonical: absolute(articlePath(article.slug)),
       status: 200,
     };
   }

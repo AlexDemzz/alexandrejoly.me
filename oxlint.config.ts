@@ -12,6 +12,8 @@ export default defineConfig({
     // Registry source ships verbatim to installs: no lint directives in it.
     "apps/web/registry/**",
     "packages/formula2030/registry/**",
+    // Vendored stageshow kit (MIT), kept diffable against its source.
+    "apps/web/src/stageshow/**",
   ],
   jsPlugins: shadcn.jsPlugins,
   overrides: [

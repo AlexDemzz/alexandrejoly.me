@@ -23,6 +23,7 @@ import {
   ProjectRows,
   Rows,
   SkillRows,
+  WritingRows,
 } from "@/components/home-rows";
 import { ItemLightMedia } from "@/components/item-light";
 import { LazyVideo } from "@/components/lazy-video";
@@ -46,6 +47,7 @@ import { LAB_PAGES } from "@/lab/lab-pages";
 import { pageHead } from "@/lib/head";
 import { personJsonLd } from "@/lib/person-json-ld";
 import { REGISTRY_ITEMS } from "@/lib/registry";
+import { ARTICLES, WRITING_PAGE } from "@/writing";
 
 /** Each home section shows its newest rows; the section title opens the full index. */
 const HOME_ROW_LIMIT = 3;
@@ -133,6 +135,15 @@ const HomeComponent = () => {
           </HomeSectionTitle>
           <SectionContent>
             <ProjectRows limit={HOME_ROW_LIMIT} />
+          </SectionContent>
+        </Section>
+
+        <Section spacing="none">
+          <HomeSectionTitle count={ARTICLES.length} to="/writing">
+            {WRITING_PAGE.title}
+          </HomeSectionTitle>
+          <SectionContent>
+            <WritingRows limit={HOME_ROW_LIMIT} />
           </SectionContent>
         </Section>
 

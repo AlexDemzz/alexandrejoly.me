@@ -1,0 +1,352 @@
+/* Claude's first try, then today's screen, in one phone. The screen is laid
+   out in true iOS points and the Phone scales it; its colours come from the
+   figure tokens. The rules' tags stand outside the phone, in stage pixels. */
+
+.ft .ss-stage {
+  --ft-ink: var(--figure-ink);
+  --ft-muted: var(--figure-muted);
+  --ft-line: var(--figure-line);
+  --ft-blue: var(--figure-accent);
+  --ft-on-blue: var(--figure-on-accent);
+  /* The raw hex the first try used: near the token, not it. */
+  --ft-raw-blue: color-mix(
+    in srgb,
+    var(--figure-accent) 78%,
+    var(--figure-raised)
+  );
+  --ft-chip: color-mix(in srgb, var(--figure-ink) 6%, transparent);
+  --ft-warning: var(--figure-warning);
+  --ft-flag: var(--figure-error);
+  --ft-morph: 400ms cubic-bezier(0.45, 0, 0.1, 1);
+
+  overflow: hidden;
+  background: transparent;
+}
+
+.ft .ss-stage * {
+  letter-spacing: normal;
+}
+
+.ft .ft-scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* A black iPhone: the kit's black titanium band, whatever the stage. */
+.ft .ft-phone {
+  --ss-phone-band-1: #5b5c61;
+  --ss-phone-band-2: #2b2c2f;
+  --ss-phone-band-3: #48494d;
+  --ss-phone-band-4: #232427;
+  --ss-phone-band-5: #404145;
+}
+
+/* The status bar and home indicator take the screen's ink in both schemes. */
+.ft .ft-phone .ss-phone__screen {
+  background: var(--figure-raised);
+  color: var(--figure-ink);
+}
+
+/* Wide: the phone centred, the tags in the margin beside it. */
+.ft .ft-pair {
+  position: absolute;
+  inset: 48px 24px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Narrow: the phone at the start, the tags in the column after it. */
+.ft .ss-stage[data-layout="compact"] .ft-pair {
+  inset: 24px;
+  justify-content: flex-start;
+}
+
+/* The screen, in points. It fills the phone, the call to action pinned above
+   the home indicator's 34pt safe area. */
+.ft .ft-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 22px 34px;
+  background: var(--figure-raised);
+  color: var(--ft-ink);
+  font-family: var(--font-sans);
+  line-height: 1.35;
+}
+
+.ft .ft-back {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--ft-line);
+}
+
+.ft .ft-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ft .ft-text {
+  margin: 10px 0 12px;
+  font-size: 16px;
+}
+
+/* Both banners fill one box, so nothing below them moves as they swap. */
+.ft .ft-banner-states {
+  display: grid;
+  align-items: stretch;
+  width: 100%;
+}
+
+.ft .ft-banner-states > .ss-states__item {
+  align-items: stretch;
+}
+
+.ft .ft-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ft-warning) 14%, var(--figure-raised));
+  color: var(--ft-ink);
+  font-size: 13px;
+}
+
+.ft .ft-banner-icon {
+  display: grid;
+  flex: none;
+  color: color-mix(in srgb, var(--ft-warning) 55%, var(--ft-ink));
+}
+
+/* The heading's line is the icon's height, so the two share a centre. */
+.ft .ft-banner b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* CMP-LOOKALIKE: a hand-built banner that copies the alert, badly. */
+.ft .ft-banner-copy {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ft-warning) 24%, var(--figure-raised));
+  color: color-mix(in srgb, var(--ft-warning) 70%, var(--ft-ink));
+  font-size: 12px;
+}
+
+.ft .ft-banner-copy b {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.ft .ft-banner-copy svg {
+  display: inline;
+  vertical-align: -2px;
+  color: var(--ft-warning);
+}
+
+.ft .ft-label {
+  margin: 12px 0 8px;
+  color: var(--ft-muted);
+  font-size: 15px;
+}
+
+/* The month and its arrows sit on the days' columns: an arrow over Mon and
+   one over Sun, the month across the five between. */
+.ft .ft-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 4px;
+  place-items: center;
+}
+
+.ft .ft-month {
+  grid-column: 2 / 7;
+  font-size: 15px;
+}
+
+.ft .ft-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--ft-line);
+}
+
+.ft .ft-weekday {
+  margin-top: 4px;
+  padding-bottom: 6px;
+  color: var(--ft-muted);
+  font-size: 12px;
+}
+
+.ft .ft-day {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  font-size: 16px;
+}
+
+.ft .ft-day[data-outside] {
+  color: var(--ft-muted);
+}
+
+.ft .ft-day[data-today] {
+  color: var(--ft-blue);
+}
+
+.ft .ft-selected {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--ft-blue);
+  color: var(--ft-on-blue);
+  transition: background-color 300ms ease-out;
+}
+
+/* TOK-COLOR: the selected day in a raw hex, off the brand blue. */
+.ft [data-first] .ft-selected {
+  background: var(--ft-raw-blue);
+}
+
+.ft .ft-slots {
+  display: flex;
+  gap: 8px;
+}
+
+.ft .ft-slot {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ft-chip);
+  font-size: 16px;
+  transition: border-radius var(--ft-morph);
+}
+
+.ft .ft-slot[data-on] {
+  background: color-mix(in srgb, var(--ft-blue) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ft-blue);
+  color: var(--ft-blue);
+}
+
+/* CMP-DETACH: chips copied off the component, their corners drifting. */
+.ft [data-first] .ft-slot {
+  border-radius: 6px;
+}
+
+/* The link keeps its row's 44pt in both screens, and 8pt clear of the
+   chips, so the two rings never touch. */
+.ft .ft-more-flag {
+  margin-top: 8px;
+  transition: margin var(--ft-morph);
+}
+
+.ft .ft-more {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  color: var(--ft-blue);
+  font-size: 16px;
+  font-weight: 500;
+  transition: height var(--ft-morph);
+}
+
+/* GL-TOUCH: the link's hit area shrunk to its text. */
+.ft [data-first] .ft-more-flag {
+  margin-block: 18px 10px;
+}
+
+.ft [data-first] .ft-more {
+  height: 24px;
+}
+
+.ft .ft-continue {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  margin-top: auto;
+  border-radius: 14px;
+  background: var(--ft-blue);
+  color: var(--ft-on-blue);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* A flagged element: its ring hugs it, 5pt out. */
+.ft .ft-flagged {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+
+.ft .ft-banner-flag {
+  width: 100%;
+}
+
+.ft .ft-ring {
+  position: absolute;
+  inset: -5px;
+  border: 3px solid var(--ft-flag);
+  border-radius: 10px;
+  opacity: 0;
+  scale: 1.04;
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    opacity 200ms ease-out,
+    scale 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ft .ft-ring[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+.ft .ft-day-flag .ft-ring {
+  border-radius: 999px;
+}
+
+/* A rule's code: mono on a red tag, a hairline leader back to the phone. */
+.ft .ft-tag {
+  position: absolute;
+  top: var(--ft-tag-y);
+  left: var(--ft-tag-x);
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--ft-flag);
+  color: var(--figure-on-error);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.ft .ft-tag::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 16px;
+  height: 1px;
+  background: var(--ft-flag);
+  content: "";
+}
+
+.ft .ft-tag[data-on] {
+  opacity: 1;
+}

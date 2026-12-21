@@ -4,7 +4,8 @@
 // whose card shows every row icon. Each agent skill in skills.json gets
 // public/og/skills/<name>.png the same way, and the skills index, the lab and
 // its ascii, dither-wave, formula-2030, formula-1 and literal-ui pages one card
-// each (PAGES).
+// each (PAGES). The writing index gets public/og/writing.png, and each article
+// in writing.json public/og/writing/<slug>.png.
 // Hashes of those inputs live in og-images.lock.json; a run with nothing stale
 // starts nothing. `--force` redraws every card. Stale cards are screenshotted
 // from a dev server's /og/<card> in a light colour scheme.
@@ -48,6 +49,11 @@ const CAROUSEL_ICON = new URL(
   import.meta.url
 );
 const RADIO_ICON = new URL("../src/components/radio-icon.tsx", import.meta.url);
+const WRITING_ICON = new URL(
+  "../src/components/writing-icon.tsx",
+  import.meta.url
+);
+const ARTICLE_PREFIX = "writing/";
 /** Cards whose copy lives in og-card.tsx, keyed by their path under /og/. */
 const PAGES = {
   lab: LAB_ICON,
@@ -60,6 +66,7 @@ const PAGES = {
   "lab/literal-ui/radio": RADIO_ICON,
   "lab/literal-ui/toast": TOAST_ICON,
   skills: SKILL_ICON,
+  writing: WRITING_ICON,
 };
 
 const read = (url) => readFile(url, "utf-8");
@@ -70,6 +77,8 @@ const items = documentedItems(registry);
 const skills = await readJson(new URL("../skills.json", import.meta.url));
 const card = await read(CARD);
 const skillIcon = await read(SKILL_ICON);
+const articles = await readJson(new URL("../writing.json", import.meta.url));
+const writingIcon = await read(WRITING_ICON);
 
 // A card redraws only when an input hashed below changes, so an icon the card
 // imports without being hashed would leave its card stale and reported fresh.
@@ -120,6 +129,12 @@ const hashes = {
     ])
   ),
   ...Object.fromEntries(
+    articles.map(({ rowDescription, slug, title }) => [
+      `${ARTICLE_PREFIX}${slug}`,
+      hash([title, rowDescription, writingIcon, card]),
+    ])
+  ),
+  ...Object.fromEntries(
     await Promise.all(
       Object.entries(PAGES).map(async ([key, icon]) => [
         key,
@@ -134,7 +149,11 @@ const target = (key) => {
   if (key === INDEX) {
     return { file: `${INDEX}.png`, path: `/og/${INDEX}` };
   }
-  if (key in PAGES || key.startsWith(SKILL_PREFIX)) {
+  if (
+    key in PAGES ||
+    key.startsWith(SKILL_PREFIX) ||
+    key.startsWith(ARTICLE_PREFIX)
+  ) {
     return { file: `${key}.png`, path: `/og/${key}` };
   }
   return { file: `components/${key}.png`, path: `/og/components/${key}` };
@@ -178,6 +197,7 @@ const capture = async (keys) => {
     await waitForServer();
     await mkdir(new URL("components/", OUT_DIR), { recursive: true });
     await mkdir(new URL(SKILL_PREFIX, OUT_DIR), { recursive: true });
+    await mkdir(new URL(ARTICLE_PREFIX, OUT_DIR), { recursive: true });
     await mkdir(new URL("lab/literal-ui/", OUT_DIR), { recursive: true });
     const browser = await chromium.launch();
     const context = await browser.newContext({

@@ -1,0 +1,330 @@
+/* The linter's panel and the score card, two raised surfaces on the page's
+   ground, drawn from the figure tokens. */
+
+.pn .ss-stage {
+  --pn-panel: var(--figure-raised);
+  --pn-line: var(--figure-line);
+  --pn-well: var(--figure-well);
+  --pn-ink: var(--figure-ink);
+  --pn-muted: var(--figure-muted);
+  --pn-error: var(--figure-error);
+  --pn-warning: var(--figure-warning);
+  --pn-info: var(--figure-accent);
+  --pn-ok: var(--figure-ok);
+
+  overflow: hidden;
+  background: transparent;
+}
+
+.pn .ss-stage * {
+  letter-spacing: normal;
+}
+
+/* The panel and the score card share one inset on every side. */
+.pn .pn-subject {
+  position: absolute;
+  inset: 48px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pn .pn-panel {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--pn-panel);
+  color: var(--pn-ink);
+  font-size: 12px;
+  box-shadow: 0 0 0 1px var(--pn-line);
+}
+
+.pn .pn-muted {
+  color: var(--pn-muted);
+}
+
+.pn .pn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--pn-line);
+}
+
+/* The cross's glyph sits inside its box; this puts its ink on the panel's end edge. */
+.pn .pn-close {
+  margin-inline-end: -2px;
+}
+
+.pn .pn-name {
+  font-weight: 600;
+}
+
+.pn .pn-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 10px;
+}
+
+.pn .pn-percent {
+  color: var(--pn-warning);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.pn .pn-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--pn-well);
+  font-size: 11px;
+  will-change: transform;
+}
+
+.pn .pn-tabs > span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--pn-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pn .pn-tabs > span[data-on] {
+  background: var(--pn-panel);
+  color: var(--pn-ink);
+}
+
+.pn .pn-filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 16px 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--pn-well);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pn .pn-filters > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 0;
+}
+
+.pn .pn-filters > span + span {
+  box-shadow: inset 1px 0 var(--pn-line);
+}
+
+.pn i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pn-error);
+  transition: background-color 200ms ease;
+}
+
+.pn i[data-tone="warning"] {
+  background: var(--pn-warning);
+}
+
+.pn i[data-tone="info"] {
+  background: var(--pn-info);
+}
+
+.pn i[data-tone="ok"] {
+  background: var(--pn-ok);
+}
+
+.pn .pn-group {
+  border-top: 1px solid var(--pn-line);
+}
+
+/* Rule rows and their findings share two columns: the dot on the panel's
+   edge, then the text. */
+.pn .pn-row {
+  display: grid;
+  grid-template-columns: 6px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+}
+
+.pn .pn-row b {
+  font-weight: 600;
+}
+
+.pn .pn-ruled {
+  border-top: 1px solid var(--pn-line);
+}
+
+.pn .pn-detail {
+  overflow: hidden;
+  color: var(--pn-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pn .pn-count {
+  color: var(--pn-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pn .pn-finding {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 12px;
+}
+
+.pn .pn-finding i {
+  align-self: start;
+  margin-top: 5px;
+}
+
+.pn .pn-finding-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 16px;
+  transition: opacity 240ms ease-out;
+}
+
+.pn .pn-finding-text > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pn .pn-finding-text .pn-muted {
+  font-size: 10.5px;
+  line-height: 14px;
+}
+
+.pn .pn-finding[data-fixed] .pn-finding-text {
+  opacity: 0.45;
+}
+
+.pn .pn-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--pn-line);
+  color: var(--pn-ink);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+  transition: scale 160ms ease-out;
+}
+
+/* Both labels share one cell, so the button keeps the width of "Fixed" and a
+   fix never moves the text beside it. */
+.pn .pn-label {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.pn .pn-label[data-on] {
+  opacity: 1;
+}
+
+.pn .pn-button[data-pressed] {
+  scale: 0.97;
+}
+
+.pn .pn-finding[data-fixed] .pn-button {
+  color: var(--pn-ok);
+}
+
+.pn .pn-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px;
+  border-top: 1px solid var(--pn-line);
+  font-size: 11px;
+}
+
+.pn .pn-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.pn .pn-run {
+  background: var(--pn-ink);
+  color: var(--pn-panel);
+  box-shadow: none;
+}
+
+/* The score card, beside the panel's top. */
+.pn .pn-scores {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 152px;
+  padding: 4px 16px;
+  border-radius: 14px;
+  background: var(--pn-panel);
+  color: var(--pn-ink);
+  font-size: 12px;
+  box-shadow: 0 0 0 1px var(--pn-line);
+}
+
+.pn .pn-scores-head,
+.pn .pn-scores-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pn .pn-scores-head {
+  padding: 8px 0;
+  color: var(--pn-muted);
+  font-size: 11px;
+}
+
+.pn .pn-scores-row {
+  padding: 8px 0;
+  border-top: 1px solid var(--pn-line);
+}
+
+.pn .pn-scores-row b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pn .pn-scores-row b[data-tone="low"] {
+  color: var(--pn-error);
+}
+
+.pn .pn-rest {
+  position: absolute;
+  top: 564px;
+  left: 440px;
+  width: 8px;
+  height: 8px;
+}
+
+/* Narrow: the panel alone. */
+.pn .ss-stage[data-layout="compact"] .pn-subject {
+  inset: 24px;
+}
+
+.pn .ss-stage[data-layout="compact"] .pn-rest {
+  top: 600px;
+  left: 300px;
+}

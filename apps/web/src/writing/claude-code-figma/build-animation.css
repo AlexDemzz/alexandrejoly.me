@@ -1,0 +1,392 @@
+/* A mockup built from one request: the prompt over two screens on the
+   canvas, their annotations beside them (under them on a phone) and the
+   prototype noodle between them. Positions are design pixels; the stage
+   scales them. Every note centres on what it annotates, its connector
+   running from that element's edge to the note's. */
+
+.bd .ss-stage {
+  --bd-ink: var(--figure-ink);
+  --bd-muted: var(--figure-muted);
+  --bd-line: var(--figure-line);
+  --bd-raised: var(--figure-raised);
+  --bd-well: var(--figure-well);
+  --bd-faint: var(--figure-line);
+  --bd-mark: color-mix(in srgb, var(--figure-ink) 16%, var(--figure-raised));
+  --bd-primary: var(--figure-accent);
+  --bd-noodle: var(--figure-accent);
+  --bd-new: color-mix(in srgb, var(--figure-ok) 22%, var(--figure-raised));
+  --bd-changed: color-mix(
+    in srgb,
+    var(--figure-warning) 22%,
+    var(--figure-raised)
+  );
+  --bd-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  overflow: hidden;
+  background: transparent;
+  color: var(--bd-ink);
+}
+
+.bd .ss-stage * {
+  letter-spacing: normal;
+}
+
+/* The request, as typed in Claude Code. The bar spans the canvas below;
+   the input is sized by the whole prompt and centred in it, so the bar
+   keeps one inset at both ends while the prompt types from its start. */
+.bd .bd-prompt {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 480px;
+  padding: 10px 0;
+  border-radius: 10px;
+  background: var(--bd-well);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-line;
+}
+
+.bd .bd-glyph {
+  color: var(--bd-muted);
+}
+
+.bd .bd-input {
+  display: grid;
+}
+
+.bd .bd-input > * {
+  grid-area: 1 / 1;
+}
+
+.bd .bd-sizer {
+  visibility: hidden;
+}
+
+/* The two screens: phone frames, their button above a home-indicator inset. */
+.bd .bd-frame {
+  position: absolute;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 120px;
+  height: 234px;
+  padding: 12px 12px 20px;
+  border-radius: 10px;
+  background: var(--bd-raised);
+  box-shadow: 0 0 0 1px var(--bd-line);
+  opacity: 0;
+  scale: 0.97;
+  will-change: transform;
+  transition:
+    opacity 250ms ease-out,
+    scale 300ms var(--bd-out);
+}
+
+.bd .bd-frame[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+.bd [data-frame="address"] {
+  left: 156px;
+}
+
+.bd [data-frame="payment"] {
+  left: 300px;
+}
+
+.bd .bd-block {
+  opacity: 0;
+  translate: 0 4px;
+  will-change: transform;
+  transition:
+    opacity 200ms ease-out,
+    translate 250ms var(--bd-out);
+}
+
+.bd .bd-block[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.bd .bd-heading {
+  display: block;
+  width: 62%;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--bd-mark);
+}
+
+.bd .bd-fields,
+.bd .bd-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bd .bd-field {
+  display: block;
+  height: 22px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--bd-faint);
+}
+
+.bd .bd-field[data-short] {
+  width: 60%;
+}
+
+.bd .bd-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--bd-faint);
+}
+
+.bd .bd-card[data-picked] {
+  box-shadow: inset 0 0 0 1.5px var(--bd-primary);
+}
+
+.bd .bd-card-mark {
+  flex: none;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--bd-mark);
+}
+
+.bd .bd-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--bd-faint);
+}
+
+.bd .bd-bar[data-short] {
+  flex: none;
+  width: 50%;
+}
+
+.bd .bd-cta {
+  display: block;
+  height: 26px;
+  margin-top: auto;
+  border-radius: 6px;
+  background: var(--bd-primary);
+}
+
+/* Dev Mode annotations: a card, and a connector to what it annotates. */
+.bd .bd-note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 96px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--bd-raised);
+  box-shadow:
+    0 0 0 1px var(--bd-line),
+    0 6px 16px -10px rgb(0 0 0 / 0.3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  translate: 0 -50%;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.bd .bd-note[data-on] {
+  opacity: 1;
+}
+
+.bd .bd-note b {
+  font-weight: 600;
+}
+
+.bd .bd-category {
+  padding: 0 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.bd .bd-category[data-category="New"] {
+  background: var(--bd-new);
+}
+
+.bd .bd-category[data-category="Changed"] {
+  background: var(--bd-changed);
+}
+
+.bd .bd-bullet {
+  color: var(--bd-muted);
+  text-wrap: balance;
+}
+
+/* Each note's centre sits level with its target's: the Address frame's
+   centre, the Pay button's centre. */
+.bd .bd-note[data-note="address"] {
+  top: 229px;
+  left: 48px;
+}
+
+.bd .bd-note[data-note="payment"] {
+  top: 313px;
+  left: 432px;
+}
+
+/* The connector grows out of the annotated element towards the note. */
+.bd .bd-connector {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: var(--bd-muted);
+  scale: 0 1;
+  transition: scale 250ms var(--bd-out);
+}
+
+.bd .bd-note[data-on] .bd-connector {
+  scale: 1 1;
+}
+
+/* To the Address frame's start edge. */
+.bd .bd-note[data-note="address"] .bd-connector {
+  left: 100%;
+  width: 12px;
+  transform-origin: right;
+}
+
+/* Across the frame's inset, to the Pay button's end edge. */
+.bd .bd-note[data-note="payment"] .bd-connector {
+  right: 100%;
+  width: 24px;
+  transform-origin: left;
+}
+
+/* The prototype noodle draws itself, its arrow landing at the end; it
+   leaves as one fade. */
+.bd .bd-noodle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--bd-noodle);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.bd .bd-noodle[data-on] {
+  opacity: 1;
+  transition-duration: 0ms;
+}
+
+.bd .bd-noodle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0ms 200ms;
+}
+
+.bd .bd-noodle[data-on] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 650ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.bd .bd-noodle circle,
+.bd .bd-noodle .bd-arrow {
+  fill: var(--bd-noodle);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0ms 200ms;
+}
+
+.bd .bd-noodle[data-on] circle {
+  opacity: 1;
+  transition: opacity 150ms ease-out;
+}
+
+.bd .bd-noodle[data-on] .bd-arrow {
+  opacity: 1;
+  transition: opacity 150ms ease-out 600ms;
+}
+
+/* Phone: the screens side by side as wide as the prompt, their
+   annotations under them. */
+.bd .ss-stage[data-layout="compact"] .bd-prompt {
+  top: 24px;
+  left: 55px;
+  width: 248px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bd .ss-stage[data-layout="compact"] .bd-frame {
+  top: 104px;
+  width: 112px;
+  height: 220px;
+}
+
+.bd .ss-stage[data-layout="compact"] [data-frame="address"] {
+  left: 55px;
+}
+
+.bd .ss-stage[data-layout="compact"] [data-frame="payment"] {
+  left: 191px;
+}
+
+.bd .ss-stage[data-layout="compact"] .bd-note {
+  top: 348px;
+  width: 112px;
+  translate: none;
+}
+
+.bd .ss-stage[data-layout="compact"] .bd-note[data-note="address"] {
+  left: 55px;
+}
+
+.bd .ss-stage[data-layout="compact"] .bd-note[data-note="payment"] {
+  left: 191px;
+}
+
+.bd .ss-stage[data-layout="compact"] .bd-connector {
+  top: auto;
+  right: auto;
+  bottom: 100%;
+  left: 50%;
+  width: 1px;
+  margin: 0 0 0 -0.5px;
+  scale: 1 0;
+  transform-origin: top;
+}
+
+.bd .ss-stage[data-layout="compact"] .bd-note[data-on] .bd-connector {
+  scale: 1 1;
+}
+
+/* From the frame's bottom edge. */
+.bd
+  .ss-stage[data-layout="compact"]
+  .bd-note[data-note="address"]
+  .bd-connector {
+  height: 24px;
+}
+
+/* From the Pay button's bottom edge, across the frame's inset. */
+.bd
+  .ss-stage[data-layout="compact"]
+  .bd-note[data-note="payment"]
+  .bd-connector {
+  height: 44px;
+}

@@ -1,0 +1,274 @@
+/* The hook's path as a diagram: three steps in a row (a column on a phone),
+   the skill beside the hook, drawn as the other figures' raised surfaces.
+   Code (the skill's file, the call in flight) is mono; the rest is sans.
+   Every position derives from the first node, the node size and the gap, so
+   arrows and the call in flight sit on the nodes' centres. Positions are
+   design pixels; the stage scales them. */
+
+.hk .ss-stage {
+  --hk-ink: var(--figure-ink);
+  --hk-muted: var(--figure-muted);
+  --hk-line: var(--figure-line);
+  --hk-raised: var(--figure-raised);
+  --hk-fill: var(--figure-well);
+  --hk-stroke: 1px;
+  --hk-travel: cubic-bezier(0.45, 0, 0.1, 1);
+
+  --hk-w: 136px;
+  --hk-h: 144px;
+  --hk-skill-h: 76px;
+  --hk-gap: 36px;
+  --hk-inset: 12px;
+
+  /* Wide: Agent, Hook and Figma in a row, the skill under the hook. */
+  --hk-agent-x: 48px;
+  --hk-agent-y: 48px;
+  --hk-hook-x: calc(var(--hk-agent-x) + var(--hk-w) + var(--hk-gap));
+  --hk-hook-y: var(--hk-agent-y);
+  --hk-figma-x: calc(var(--hk-hook-x) + var(--hk-w) + var(--hk-gap));
+  --hk-figma-y: var(--hk-agent-y);
+  --hk-skill-x: var(--hk-hook-x);
+  --hk-skill-y: calc(var(--hk-hook-y) + var(--hk-h) + var(--hk-gap));
+
+  overflow: hidden;
+  background: transparent;
+  color: var(--hk-ink);
+}
+
+/* Compact: the three steps in a column, the skill level with the hook. */
+.hk .ss-stage[data-layout="compact"] {
+  --hk-agent-x: 24px;
+  --hk-agent-y: 24px;
+  --hk-hook-x: var(--hk-agent-x);
+  --hk-hook-y: calc(var(--hk-agent-y) + var(--hk-h) + var(--hk-gap));
+  --hk-figma-x: var(--hk-agent-x);
+  --hk-figma-y: calc(var(--hk-hook-y) + var(--hk-h) + var(--hk-gap));
+  --hk-skill-x: calc(var(--hk-hook-x) + var(--hk-w) + var(--hk-gap));
+  --hk-skill-y: calc(var(--hk-hook-y) + (var(--hk-h) - var(--hk-skill-h)) / 2);
+}
+
+.hk .ss-stage * {
+  letter-spacing: normal;
+}
+
+.hk .hk-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: var(--hk-w);
+  height: var(--hk-h);
+  padding: var(--hk-inset);
+  border-radius: 12px;
+  background: var(--hk-raised);
+  box-shadow: 0 0 0 1px var(--hk-line);
+  transition: background-color 250ms ease-out;
+}
+
+.hk .hk-node[data-active] {
+  background: var(--hk-fill);
+}
+
+.hk [data-node="agent"] {
+  top: var(--hk-agent-y);
+  left: var(--hk-agent-x);
+}
+
+.hk [data-node="hook"] {
+  top: var(--hk-hook-y);
+  left: var(--hk-hook-x);
+}
+
+.hk [data-node="figma"] {
+  top: var(--hk-figma-y);
+  left: var(--hk-figma-x);
+}
+
+.hk [data-node="skill"] {
+  top: var(--hk-skill-y);
+  left: var(--hk-skill-x);
+  height: var(--hk-skill-h);
+}
+
+.hk .hk-label,
+.hk .hk-sub {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hk .hk-label {
+  font-weight: 600;
+}
+
+.hk .hk-sub {
+  color: var(--hk-muted);
+}
+
+.hk [data-node="skill"] .hk-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Dashed wires, each drawn rightward from where it starts, then turned to
+   the node it points to, with a chevron at that end. */
+.hk .hk-wire {
+  position: absolute;
+  top: calc(var(--hk-wire-y) - var(--hk-stroke) / 2);
+  left: var(--hk-wire-x);
+  width: var(--hk-gap);
+  height: var(--hk-stroke);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--hk-muted) 0 3px,
+    transparent 3px 6px
+  );
+  transform-origin: 0 50%;
+  rotate: var(--hk-wire-turn, 0deg);
+}
+
+.hk .hk-wire::after {
+  position: absolute;
+  top: calc(50% - 3px);
+  right: 1px;
+  width: 6px;
+  height: 6px;
+  border-top: var(--hk-stroke) solid var(--hk-muted);
+  border-right: var(--hk-stroke) solid var(--hk-muted);
+  rotate: 45deg;
+  content: "";
+}
+
+.hk [data-wire="in"] {
+  --hk-wire-x: calc(var(--hk-agent-x) + var(--hk-w));
+  --hk-wire-y: calc(var(--hk-agent-y) + var(--hk-h) / 2);
+}
+
+.hk [data-wire="out"] {
+  --hk-wire-x: calc(var(--hk-hook-x) + var(--hk-w));
+  --hk-wire-y: calc(var(--hk-hook-y) + var(--hk-h) / 2);
+}
+
+.hk [data-wire="skill"] {
+  --hk-wire-x: calc(var(--hk-skill-x) + var(--hk-w) / 2);
+  --hk-wire-y: var(--hk-skill-y);
+  --hk-wire-turn: -90deg;
+}
+
+.hk .ss-stage[data-layout="compact"] [data-wire="in"] {
+  --hk-wire-x: calc(var(--hk-agent-x) + var(--hk-w) / 2);
+  --hk-wire-y: calc(var(--hk-agent-y) + var(--hk-h));
+  --hk-wire-turn: 90deg;
+}
+
+.hk .ss-stage[data-layout="compact"] [data-wire="out"] {
+  --hk-wire-x: calc(var(--hk-hook-x) + var(--hk-w) / 2);
+  --hk-wire-y: calc(var(--hk-hook-y) + var(--hk-h));
+  --hk-wire-turn: 90deg;
+}
+
+.hk .ss-stage[data-layout="compact"] [data-wire="skill"] {
+  --hk-wire-x: var(--hk-skill-x);
+  --hk-wire-y: calc(var(--hk-skill-y) + var(--hk-skill-h) / 2);
+  --hk-wire-turn: 180deg;
+}
+
+/* The call in flight, centred on the node it is at: a one-line chip that
+   the hook swaps for the file, both as wide as a node's content. */
+.hk .hk-packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: calc(var(--hk-w) - 2 * var(--hk-inset));
+  opacity: 0;
+  translate: calc(var(--hk-x) + var(--hk-w) / 2 - 50%)
+    calc(var(--hk-y) + var(--hk-h) / 2 - 50%);
+  will-change: transform;
+  transition:
+    translate 750ms var(--hk-travel),
+    opacity 200ms ease-out;
+}
+
+.hk .hk-packet[data-shown] {
+  opacity: 1;
+}
+
+.hk .hk-packet[data-at="agent"] {
+  --hk-x: var(--hk-agent-x);
+  --hk-y: var(--hk-agent-y);
+}
+
+.hk .hk-packet[data-at="hook"] {
+  --hk-x: var(--hk-hook-x);
+  --hk-y: var(--hk-hook-y);
+}
+
+.hk .hk-packet[data-at="figma"] {
+  --hk-x: var(--hk-figma-x);
+  --hk-y: var(--hk-figma-y);
+}
+
+.hk .hk-chip,
+.hk .hk-block {
+  box-sizing: border-box;
+  grid-area: 1 / 1;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--hk-raised);
+  box-shadow:
+    0 0 0 1px var(--hk-line),
+    0 6px 16px -10px rgb(0 0 0 / 0.3);
+  transition:
+    opacity 250ms ease-out,
+    scale 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hk .hk-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hk .hk-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  opacity: 0;
+  scale: 0.85;
+  will-change: transform;
+}
+
+.hk .hk-packet[data-kind="file"] .hk-chip {
+  opacity: 0;
+  scale: 0.9;
+}
+
+.hk .hk-packet[data-kind="file"] .hk-block {
+  opacity: 1;
+  scale: 1;
+}
+
+.hk .hk-bar {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--hk-line);
+}
+
+.hk .hk-bar:nth-child(2) {
+  width: 72%;
+}
+
+.hk .hk-bar:nth-child(3) {
+  width: 88%;
+}
+
+.hk .hk-bar:nth-child(4) {
+  width: 56%;
+}
