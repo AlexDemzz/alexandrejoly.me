@@ -9,8 +9,8 @@ import "./build-animation.css";
 // together block by block on the canvas, each change gets its Dev Mode
 // annotation and the first screen's button is linked to the second. The
 // request never asks for annotations or links: the skill's definition of
-// done does. Each loop starts on the finished run and rebuilds it in place,
-// so the last screens stay up until the new ones replace them.
+// done does. Each loop starts on the finished run: the request is typed over
+// it, then the whole mockup clears at once and builds again.
 
 const PROMPT = "Mock up the new booking flow: address, then payment.";
 
@@ -33,9 +33,7 @@ const finished: Scene = {
   typed: PROMPT,
 };
 
-const rebuild = async (a: Act<Scene>, screen: "address" | "payment") => {
-  a.put({ [screen]: 0 });
-  await a.wait(300);
+const build = async (a: Act<Scene>, screen: "address" | "payment") => {
   for (let shown = 1; shown <= BLOCKS; shown += 1) {
     a.put({ [screen]: shown });
     // oxlint-disable-next-line no-await-in-loop -- the blocks land one after another
@@ -46,14 +44,14 @@ const rebuild = async (a: Act<Scene>, screen: "address" | "payment") => {
 
 const script = async (a: Act<Scene>) => {
   await a.wait(3000);
-  a.put({ link: false, notes: 0 });
-  await a.wait(300);
   a.put({ typed: "" });
   await a.wait(300);
   await a.type("typed", PROMPT, { interval: 18 });
   await a.wait(250);
-  await rebuild(a, "address");
-  await rebuild(a, "payment");
+  a.put({ address: 0, link: false, notes: 0, payment: 0 });
+  await a.wait(400);
+  await build(a, "address");
+  await build(a, "payment");
   a.put({ notes: 1 });
   await a.wait(450);
   a.put({ notes: 2 });
