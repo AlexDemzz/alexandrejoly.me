@@ -8,6 +8,7 @@ import {
   CAROUSEL_DEMO,
   CAROUSEL_EXAMPLES,
 } from "@/lab/carousel/docs";
+import { INPUT_API, INPUT_DEMO, INPUT_EXAMPLES } from "@/lab/input/docs";
 import { RADIO_API, RADIO_DEMO, RADIO_EXAMPLES } from "@/lab/radio/docs";
 import { TOAST_API, TOAST_DEMO, TOAST_EXAMPLES } from "@/lab/toast/docs";
 import { getComponentCode, getLabItemCode } from "@/lib/component-code";
@@ -23,6 +24,7 @@ import {
   markdownFor,
   skillPageMarkdown,
   carouselMarkdown,
+  inputMarkdown,
   radioMarkdown,
   toastMarkdown,
 } from "./markdown";
@@ -273,6 +275,33 @@ describe("radioMarkdown", () => {
   });
 });
 
+describe("inputMarkdown", () => {
+  it("carries everything the /lab/literal-ui/input page shows", async () => {
+    const code = await getLabItemCode("input");
+    const markdown = await inputMarkdown(code);
+
+    expect(markdown).toContain(
+      "pnpm dlx shadcn@latest add @alexandrejoly/literal-ui/input"
+    );
+    expect(markdown).toContain("[ui-sdk](https://ui-sdk.dev)");
+    expect(markdown).toContain(code.demos[INPUT_DEMO.file]?.code);
+    expect(markdown).toContain(code.usage.imports.code);
+    expect(markdown).toContain(code.usage.markup.code);
+    for (const example of INPUT_EXAMPLES) {
+      expect(markdown).toContain(`### ${example.title}`);
+      expect(markdown).toContain(example.description);
+      expect(markdown).toContain(code.demos[example.file]?.code);
+    }
+    for (const part of INPUT_API) {
+      expect(markdown).toContain(`### ${part.name}`);
+      expect(markdown).toContain(part.description);
+      for (const prop of part.props) {
+        expect(markdown).toContain(`| \`${prop.name}\` |`);
+      }
+    }
+  });
+});
+
 describe("markdownFor", () => {
   it.each([
     "/",
@@ -302,6 +331,8 @@ describe("markdownFor", () => {
     "/lab/literal-ui/carousel.md",
     "/lab/literal-ui/radio",
     "/lab/literal-ui/radio.md",
+    "/lab/literal-ui/input",
+    "/lab/literal-ui/input.md",
   ])("maps %s, with or without .md", async (path) => {
     await expect(markdownFor(path)).resolves.toMatchObject({ status: 200 });
   });
@@ -326,6 +357,7 @@ describe("markdownFor", () => {
       markdownFor("/lab/literal-ui/toast"),
       markdownFor("/lab/literal-ui/carousel"),
       markdownFor("/lab/literal-ui/radio"),
+      markdownFor("/lab/literal-ui/input"),
       ...SKILL_PAGE_NAMES.map((name) => markdownFor(`/skills/${name}`)),
     ]);
     const links = [homeMarkdown(), llmsTxt(), ...pages.map((page) => page.body)]

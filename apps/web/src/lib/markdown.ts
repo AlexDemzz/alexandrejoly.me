@@ -19,6 +19,7 @@ import {
   LAB_PAGE,
   CAROUSEL_PAGE,
   RADIO_PAGE,
+  INPUT_PAGE,
   LITERAL_PAGE,
   SKILLS_PAGE,
   LINKS,
@@ -43,6 +44,7 @@ import {
   LAB_PATH,
   CAROUSEL_PATH,
   RADIO_PATH,
+  INPUT_PATH,
   LITERAL_PATH,
   TOAST_PATH,
 } from "@/lab/experiments";
@@ -185,6 +187,11 @@ const SITE_PAGES = [
     markdownUrl(RADIO_PATH),
     RADIO_PAGE.description
   ),
+  linkItem(
+    `${LITERAL_PAGE.title}: ${INPUT_PAGE.title}`,
+    markdownUrl(INPUT_PATH),
+    INPUT_PAGE.description
+  ),
   ...INFO_PAGE_SLUGS.map((slug) =>
     linkItem(
       INFO_PAGES[slug].title,
@@ -232,6 +239,12 @@ const RADIO_ITEM = linkItem(
   RADIO_PAGE.title,
   markdownUrl(RADIO_PATH),
   RADIO_PAGE.rowDescription
+);
+
+const INPUT_ITEM = linkItem(
+  INPUT_PAGE.title,
+  markdownUrl(INPUT_PATH),
+  INPUT_PAGE.rowDescription
 );
 
 const LITERAL_ITEM = linkItem(
@@ -382,7 +395,7 @@ export const literalMarkdown = () =>
     LITERAL_PAGE.intro,
     section(
       LITERAL_PAGE.listTitle,
-      [TOAST_ITEM, CAROUSEL_ITEM, RADIO_ITEM].join("\n")
+      [TOAST_ITEM, CAROUSEL_ITEM, RADIO_ITEM, INPUT_ITEM].join("\n")
     ),
     `[Back to ${LAB_PAGE.title}](${markdownUrl(LAB_PATH)})`,
   ]);
@@ -722,6 +735,38 @@ export const radioMarkdown = async (code: LabItemCode) => {
   ]);
 };
 
+/** Everything `/lab/literal-ui/input` shows, the docs of the `input` item, each preview as its code. */
+export const inputMarkdown = async (code: LabItemCode) => {
+  // Imported on demand, as the toaster's docs are: they pull in the piece and its CSS.
+  const { INPUT_API, INPUT_DEMO, INPUT_EXAMPLES } =
+    await import("@/lab/input/docs");
+  return markdownDocument([
+    `# ${INPUT_PAGE.title}`,
+    paragraphs([[...INPUT_PAGE.credit]]),
+    `A React component for projects built on shadcn/ui. The [interactive page](${absolute(INPUT_PATH)}) shows each example live.`,
+    demoFence(code, INPUT_DEMO.file),
+    section(
+      "Installation",
+      `With the shadcn CLI:\n\n${fence(code.cli.code, "bash")}`
+    ),
+    section(
+      "Usage",
+      [
+        fence(code.usage.imports.code, "tsx"),
+        fence(code.usage.markup.code, "tsx"),
+      ].join("\n\n")
+    ),
+    section(
+      "Examples",
+      INPUT_EXAMPLES.map((example) => exampleMarkdown(example, code)).join(
+        "\n\n"
+      )
+    ),
+    section("API reference", INPUT_API.map(apiPartMarkdown).join("\n\n")),
+    `[Back to ${LITERAL_PAGE.title}](${markdownUrl(LITERAL_PATH)})`,
+  ]);
+};
+
 export const notFoundMarkdown = (pathname: string) =>
   markdownDocument([
     "# Page not found",
@@ -816,6 +861,13 @@ export const markdownFor = async (pathname: string): Promise<MarkdownPage> => {
   const fixed = FIXED_PAGES[slug];
   if (fixed) {
     return { body: fixed(), canonical: absolute(slug), status: 200 };
+  }
+  if (slug === INPUT_PATH) {
+    return {
+      body: await inputMarkdown(await getLabItemCode("input")),
+      canonical: absolute(INPUT_PATH),
+      status: 200,
+    };
   }
   if (slug === RADIO_PATH) {
     return {

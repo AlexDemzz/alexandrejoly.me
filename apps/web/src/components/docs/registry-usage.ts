@@ -263,4 +263,20 @@ import { RadioAudio } from "@/components/ui/literal-ui/radio/radio-sound";`,
   <RadioAudio />
 </Radio>`,
   },
+  input: {
+    imports: `import {
+  Input,
+  InputClear,
+  InputGroup,
+  InputStage,
+} from "@/components/ui/literal-ui/input/input";
+import { InputAudio } from "@/components/ui/literal-ui/input/input-sound";`,
+    markup: `<InputGroup>
+  <InputStage>
+    <Input aria-label="Title" placeholder="Name your story" />
+    <InputClear />
+  </InputStage>
+  <InputAudio />
+</InputGroup>`,
+  },
 };

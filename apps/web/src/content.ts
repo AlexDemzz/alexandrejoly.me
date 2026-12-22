@@ -332,6 +332,23 @@ export const RADIO_PAGE = {
   title: "Radio",
 } as const;
 
+/** Literal UI's fourth piece, at `/lab/literal-ui/input`: the docs of the `input` registry item. */
+export const INPUT_PAGE = {
+  credit: [
+    "An Input that is a 3D portable typewriter: each letter you type swings its typebar and lands on the paper, and the lever clears the line. Built with ",
+    {
+      href: "https://ui-sdk.dev",
+      text: "ui-sdk",
+    },
+    ".",
+  ],
+  description: `Input by ${SITE.name}: a 3D portable typewriter whose line is a real Input, installed with the shadcn CLI. Each letter you type swings its typebar and lands on the paper, and the lever clears the line.`,
+  documentTitle: `Input – Literal UI – ${SITE.name}`,
+  rowDescription:
+    "A 3D portable typewriter, live: type, and a real input fills in",
+  title: "Input",
+} as const;
+
 /** The `/skills` index of the agent skills. */
 export const SKILLS_PAGE = {
   description: `Agent skills by ${SITE.name}: instructions a coding agent loads to build interfaces the way a design engineer would.`,

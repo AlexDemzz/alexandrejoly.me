@@ -6,6 +6,7 @@ import { COMPONENT_ICONS } from "@/components/component-icons";
 import { DitherIcon } from "@/components/dither-icon";
 import { FormulaIcon } from "@/components/formula-icon";
 import { Formula1Icon } from "@/components/formula1-icon";
+import { InputIcon } from "@/components/input-icon";
 import { LabIcon } from "@/components/lab-icon";
 import { LiteralIcon } from "@/components/literal-icon";
 import { RadioIcon } from "@/components/radio-icon";
@@ -379,5 +380,24 @@ export const ArticleOgCard = ({ article }: { article: Article }) => (
     description={`${article.rowDescription}.`}
     media={<WritingGlyph />}
     title={article.title}
+  />
+);
+
+export const INPUT_CARD = {
+  description:
+    "A 3D portable typewriter, live: type, and a real input fills in.",
+  title: "Input",
+};
+
+/** The `/lab/literal-ui/input` card. */
+export const InputOgCard = () => (
+  <OgCardFrame
+    description={INPUT_CARD.description}
+    media={
+      <OgGlyphFrame className="size-32" scale="scale-500">
+        <InputIcon />
+      </OgGlyphFrame>
+    }
+    title={INPUT_CARD.title}
   />
 );

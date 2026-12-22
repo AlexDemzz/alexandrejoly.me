@@ -3,6 +3,7 @@ import { lazy } from "react";
 import type { ComponentType } from "react";
 
 import { windowedPoster } from "./carousel-window";
+import { windowedInputPoster } from "./input-window";
 import { windowedRadioPoster } from "./radio-window";
 
 /** What a piece's live view receives from its slot. */
@@ -59,6 +60,16 @@ export const PIECES: readonly Piece[] = [
     },
     slug: "radio",
     to: "/lab/literal-ui/radio",
+  },
+  {
+    component: "Input",
+    Live: lazy(() => import("./input-live")),
+    poster: async () => {
+      const { inputPoster } = await import("@registry/input/input-poster");
+      return windowedInputPoster(inputPoster);
+    },
+    slug: "input",
+    to: "/lab/literal-ui/input",
   },
 ];
 

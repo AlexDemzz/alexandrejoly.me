@@ -446,6 +446,89 @@
       "meta": {
         "docs": "https://alexandrejoly.me/lab/literal-ui/radio"
       }
+    },
+    {
+      "name": "literal-ui/input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "An Input that is a 3D portable typewriter. Each letter you type swings its typebar and lands on the paper, Backspace covers it with a correcting ribbon, and the lever clears the line. Built on UI SDK and three.js, with its model, lighting and sounds included.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.2",
+        "@ui-sdk/core@0.1.0-beta.2",
+        "three@^0.187.0"
+      ],
+      "devDependencies": ["@types/three@^0.187.0"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/input/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/literal-ui/input/input.tsx"
+        },
+        {
+          "path": "registry/input/input-sound.tsx",
+          "type": "registry:ui",
+          "target": "@ui/literal-ui/input/input-sound.tsx"
+        },
+        {
+          "path": "registry/input/input.css",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input.css"
+        },
+        {
+          "path": "registry/input/input-frame.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-frame.ts"
+        },
+        {
+          "path": "registry/input/input-rig.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-rig.ts"
+        },
+        {
+          "path": "registry/input/input-scene.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-scene.ts"
+        },
+        {
+          "path": "registry/input/input-paper.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-paper.ts"
+        },
+        {
+          "path": "registry/input/input-sound-engine.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-sound-engine.ts"
+        },
+        {
+          "path": "registry/input/input-model.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-model.ts"
+        },
+        {
+          "path": "registry/input/input-environment.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-environment.ts"
+        },
+        {
+          "path": "registry/input/input-typeface.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-typeface.ts"
+        },
+        {
+          "path": "registry/input/input-poster.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-poster.ts"
+        },
+        {
+          "path": "registry/input/input-sound-samples.ts",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-sound-samples.ts"
+        }
+      ],
+      "meta": {
+        "docs": "https://alexandrejoly.me/lab/literal-ui/input"
+      }
     }
   ]
 }

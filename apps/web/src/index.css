@@ -249,6 +249,67 @@
 }
 
 /*
+ * DESIGN.md › Lab › Registry items in the Lab: the typewriter's main demo
+ * alone stands on a desk against a wall, the same in both colour schemes. The
+ * registry item paints nothing behind it. The desk meets the wall 18 cm behind
+ * the case's back, where the item's camera puts it: 790 px down the item's
+ * frame, clear of the platen's knobs (1980 wide; its stage is the Preview's inner width, at most 48rem).
+ * A narrow preview drops its padding, so the machine runs to the card's edges.
+ * Under 480 px the stage shows the item's crop, 980 px wide from 640 px down:
+ * the same line falls 150 px down it.
+ */
+[data-lab="input"] {
+  --input-wall-top: oklch(0.83 0.026 205);
+  --input-wall-mid: oklch(0.79 0.03 208);
+  --input-wall-bottom: oklch(0.755 0.032 210);
+  --input-wall-shade: oklch(0.35 0.04 220 / 0.09);
+  --input-desk-back: oklch(0.875 0.014 78);
+  --input-desk-front: oklch(0.925 0.012 82);
+}
+
+[data-lab="input"] [data-input-desk] {
+  container-type: inline-size;
+}
+
+[data-lab="input"]
+  [data-input-desk]
+  [data-slot="preview"]
+  [data-slot="literal-input-stage"] {
+  --literal-crop-fade: 0px;
+}
+
+[data-lab="input"] [data-input-desk] [data-slot="preview"] {
+  --desk-inset: 24px;
+  --desk-stage: min(100cqi - 2 * var(--desk-inset), 48rem);
+  --desk-horizon: calc(var(--desk-inset) + var(--desk-stage) * 790 / 1980);
+
+  background:
+    linear-gradient(to right, transparent 55%, var(--input-wall-shade)),
+    linear-gradient(
+      to bottom,
+      var(--input-wall-top),
+      var(--input-wall-mid) calc(var(--desk-horizon) * 0.786),
+      var(--input-wall-bottom) var(--desk-horizon),
+      var(--input-desk-back) calc(var(--desk-horizon) + 3px),
+      var(--input-desk-front)
+    );
+
+  @media (width >= 40rem) {
+    --desk-inset: 40px;
+  }
+
+  @container (width < 528px) {
+    --desk-inset: 0px;
+
+    padding: 0;
+  }
+
+  @container (width < 480px) {
+    --desk-horizon: calc(var(--desk-stage) * 150 / 980);
+  }
+}
+
+/*
  * DESIGN.md › Lab › Registry items in the Lab: the carousel's main demo alone
  * stands in a dim room, as a projection asks, the same in both colour schemes.
  * The registry item paints nothing behind it. The room is one drawing, made
