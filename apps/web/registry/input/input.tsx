@@ -36,7 +36,7 @@ import {
   PRINT,
   PX_PER_METRE,
 } from "./input-frame";
-import { createRig } from "./input-rig";
+import { SHIFTED, createRig } from "./input-rig";
 import type { InputEvent, Pose } from "./input-rig";
 import type { FrameWindow, InputScene } from "./input-scene";
 
@@ -58,6 +58,8 @@ const webglAvailable = () => {
   probe?.getExtension("WEBGL_lose_context")?.loseContext();
   return probe !== null;
 };
+
+const printed = (text: string) => [...text].slice(0, CELLS).join("");
 
 type Listener = (event: InputEvent) => void;
 
@@ -180,7 +182,7 @@ function createStage() {
     },
     setHeading: (heading: string) => {
       if (text) {
-        text.dataset.heading = heading;
+        text.dataset.heading = printed(heading);
       }
     },
     setMark: (element: HTMLElement | null) => {
@@ -189,12 +191,12 @@ function createStage() {
     setText: (element: HTMLElement | null) => {
       text = element;
       if (element) {
-        element.textContent = rig.line;
+        element.textContent = printed(rig.text);
       }
     },
     write: (value: string) => {
       if (text) {
-        text.textContent = value;
+        text.textContent = printed(value);
       }
     },
     setCrops: (next: boolean) => {
@@ -426,8 +428,9 @@ function InputStage({
         {
           dir: "ltr",
           onClick: (event: MouseEvent<HTMLDivElement>) => {
-            const target = event.target as HTMLElement;
+            const { target } = event;
             if (
+              target instanceof Element &&
               !target.closest(
                 '[data-literal-input="lever"], [data-literal-input="key"]'
               )
@@ -468,24 +471,9 @@ function InputStage({
   );
 }
 
-const UPPER: Record<string, string> = {
-  "'": "@",
-  ",": "<",
-  "-": "=",
-  ".": ">",
-  "0": "*",
-  "1": "!",
-  "2": '"',
-  "3": "#",
-  "4": "$",
-  "5": "%",
-  "6": "_",
-  "7": "&",
-  "8": "(",
-  "9": ")",
-  ":": "/",
-  ";": "+",
-};
+const UPPER = Object.fromEntries(
+  Object.entries(SHIFTED).map(([upper, lower]) => [lower, upper])
+);
 const LETTER = /\p{L}/u;
 const SHIFTS = new Set(["Key_shift_left", "Key_shift_right"]);
 const LOCK = "Key_shift_lock";
@@ -737,7 +725,7 @@ function Input({
       return;
     }
     const kept = left !== null && left !== "" && value.startsWith(left);
-    const emptied = value === "" && !erased && stage.rig.line !== "";
+    const emptied = value === "" && !erased && stage.rig.text !== "";
     if ((left !== null && !kept) || emptied) {
       stage.rig.carriageReturn();
     }
@@ -826,6 +814,9 @@ function Input({
         return;
       }
       entered.current = false;
+      if (isLocked(element)) {
+        return;
+      }
       if (timer.current !== 0) {
         settle();
       }
@@ -902,11 +893,11 @@ function Input({
             }
           },
           onMouseDown: (event: MouseEvent<HTMLInputElement>) => {
-            if (event.button !== 0) {
+            const element = event.currentTarget;
+            if (event.button !== 0 || element.selectionStart === null) {
               return;
             }
             event.preventDefault();
-            const element = event.currentTarget;
             const { value } = element;
             const { length } = [...value];
             const cell = Math.min(stage.cellAt(event.clientX), length);
@@ -989,8 +980,7 @@ function InputClear({
     <div
       data-literal-input="lever"
       onClickCapture={(event) => {
-        const button = event.target as HTMLElement;
-        if (button.dataset.allow !== undefined) {
+        if (clear.current?.dataset.allow !== undefined) {
           return;
         }
         if (event.detail === 0) {

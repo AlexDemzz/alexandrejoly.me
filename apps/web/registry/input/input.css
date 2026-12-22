@@ -152,6 +152,13 @@
   }
 }
 
+[data-slot="literal-input-stage"]:not(
+    :has(> [data-slot="literal-input-poster"])
+  )
+  > [data-literal-input="text"] {
+  visibility: hidden;
+}
+
 [data-literal-input="mark"] {
   position: absolute;
   top: calc((var(--print-y) - var(--oy)) * var(--u));

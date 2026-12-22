@@ -59,7 +59,7 @@ export const INPUT_API: ApiPart[] = [
   },
   {
     description:
-      "The line on the paper. Name it with `aria-label`: the stage shows no label. A letter prints as it is typed, Backspace covers it with the correcting ribbon, and Enter returns the carriage, after submitting the form if there is one. `value`, `defaultValue`, `onValueChange`, `name`, `required`, `disabled` and `readOnly` work as on any input.",
+      "The line on the paper. Name it with `aria-label`: the stage shows no label. A letter prints as it is typed, Backspace covers it with the correcting ribbon, and Enter returns the carriage, after submitting the form if there is one. `value`, `defaultValue`, `onValueChange`, `name`, `required`, `disabled` and `readOnly` work as on any input. Every character is printed as typed, so it does not suit a password.",
     extends: { href: `${UI_SDK}/input`, name: "UI SDK Input" },
     name: "Input",
     props: [
@@ -72,7 +72,7 @@ export const INPUT_API: ApiPart[] = [
       },
       {
         description:
-          "Printed on the line above when the typewriter mounts. It stays on the paper while you type.",
+          "Its first 24 characters are printed on the line above when the typewriter mounts, and stay on the paper while you type.",
         name: "placeholder",
         type: "string",
       },

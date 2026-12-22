@@ -147,7 +147,6 @@ export const PX_PER_METRE = 3730;
 export const LINE_ABOVE = 28;
 export const LEVER_START = { h: 200.6, w: 232.3, x: 634.6, y: 774.3 } as const;
 export const LEVER_END = { h: 200.6, w: 262.1, x: 131, y: 774.3 } as const;
-export const KEYBOARD = { h: 307.1, w: 1034, x: 560.2, y: 1239 } as const;
 
 export const KEYS = [
   { char: "1", h: 45.5, name: "Key_49", w: 60.2, x: 633, y: 1236.4 },
@@ -215,9 +214,3 @@ export const KEYS = [
   { char: null, h: 46.8, name: "Key_backspace", w: 61, x: 1506.6, y: 1307.8 },
   { char: null, h: 42.6, name: "Space", w: 668.9, x: 745.1, y: 1507.3 },
 ] as const;
-export const MACHINE = {
-  h: 1505.739_422,
-  w: 1718.049_974,
-  x: 130.975_013,
-  y: 137.130_404,
-} as const;

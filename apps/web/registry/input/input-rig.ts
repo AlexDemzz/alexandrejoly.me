@@ -38,8 +38,8 @@ export type InputEvent =
   | { type: "sheet" }
   | { busy: boolean; type: "busy" };
 
-export const COVER_LIFT = VIBRATOR.cover / VIBRATOR.lift;
-export const LEVER_RUN = 0.014;
+const COVER_LIFT = VIBRATOR.cover / VIBRATOR.lift;
+const LEVER_RUN = 0.014;
 
 const CELLS = CARRIAGE.cells;
 const BELL_BEFORE = 8;
@@ -75,7 +75,7 @@ const ESCAPE_DAMPING = 120;
 const MAX_STEP_S = 1 / 240;
 const SETTLED = 1e-6;
 
-const SHIFTED: Record<string, string> = {
+export const SHIFTED: Record<string, string> = {
   "!": "1",
   '"': "2",
   "#": "3",
@@ -96,7 +96,7 @@ const SHIFTED: Record<string, string> = {
 const ALL_KEYS = ROWS.join("");
 const LETTER = /\p{L}/u;
 
-export const keyFor = (char: string) => {
+const keyFor = (char: string) => {
   const base = char.normalize("NFD")[0] ?? char;
   const upper = base.toUpperCase();
   if (LETTER.test(base) && ALL_KEYS.includes(upper)) {
@@ -116,12 +116,12 @@ export const keyFor = (char: string) => {
   return { code: fallback.codePointAt(0) ?? 0, shift: true };
 };
 
-export const keyName = (code: number) => `Key_${code}`;
+const keyName = (code: number) => `Key_${code}`;
 const SHIFT = "Key_shift_left";
 const BACKSPACE = "Key_backspace";
 const SPACE = "Space";
 
-export const carriageAt = (cell: number) =>
+const carriageAt = (cell: number) =>
   CARRIAGE.start - Math.min(cell, CELLS - 1) * CARRIAGE.pitch;
 const HOME = carriageAt(0);
 
@@ -164,7 +164,7 @@ export interface Rig {
   carriageReturn: () => void;
   latchKey: (name: string, down: boolean) => void;
   jamKey: (char: string) => void;
-  readonly line: string;
+  readonly text: string;
   tapKey: (name: string) => void;
   dispose: () => void;
   holdLever: (metres: number) => boolean;
@@ -587,8 +587,8 @@ export const createRig = (
     if (next === planned) {
       return;
     }
-    const was = [...planned];
-    const chars = [...next];
+    const was = [...planned].slice(0, CELLS);
+    const chars = [...next].slice(0, CELLS);
     let common = 0;
     while (
       common < was.length &&
@@ -611,7 +611,7 @@ export const createRig = (
         wait: after(ERASE_GAP_MS),
       });
     }
-    for (let cell = common; cell < Math.min(chars.length, CELLS); cell += 1) {
+    for (let cell = common; cell < chars.length; cell += 1) {
       const char = chars[cell];
       const wait = after(PASTE_GAP_MS);
       queue.push(
@@ -692,7 +692,7 @@ export const createRig = (
       emit({ type: "jam" });
       wake();
     },
-    get line() {
+    get text() {
       return planned;
     },
     place: (value, heading = "") => {

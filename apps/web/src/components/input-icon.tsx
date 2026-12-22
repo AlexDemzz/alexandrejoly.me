@@ -1,6 +1,6 @@
 import { KeyboardIcon } from "@phosphor-icons/react";
 
-// The Input mark: a keyboard whose keys go down on row hover.
+// The Input mark: a keyboard pressed down on row hover.
 export const InputIcon = () => (
   <KeyboardIcon
     aria-hidden
