@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { CarouselIcon } from "@/components/carousel-icon";
 import { COMPONENT_ICONS } from "@/components/component-icons";
 import { DitherIcon } from "@/components/dither-icon";
+import { DrawerIcon } from "@/components/drawer-icon";
 import { FormulaIcon } from "@/components/formula-icon";
 import { Formula1Icon } from "@/components/formula1-icon";
 import { InputIcon } from "@/components/input-icon";
@@ -399,5 +400,24 @@ export const InputOgCard = () => (
       </OgGlyphFrame>
     }
     title={INPUT_CARD.title}
+  />
+);
+
+export const DRAWER_CARD = {
+  description:
+    "A 3D cash register, live: press a key, and a real drawer springs open.",
+  title: "Drawer",
+};
+
+/** The `/lab/literal-ui/drawer` card. */
+export const DrawerOgCard = () => (
+  <OgCardFrame
+    description={DRAWER_CARD.description}
+    media={
+      <OgGlyphFrame className="size-32" scale="scale-500">
+        <DrawerIcon />
+      </OgGlyphFrame>
+    }
+    title={DRAWER_CARD.title}
   />
 );

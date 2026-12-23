@@ -3,6 +3,7 @@ import { lazy } from "react";
 import type { ComponentType } from "react";
 
 import { windowedPoster } from "./carousel-window";
+import { windowedDrawerPoster } from "./drawer-window";
 import { windowedInputPoster } from "./input-window";
 import { windowedRadioPoster } from "./radio-window";
 
@@ -70,6 +71,16 @@ export const PIECES: readonly Piece[] = [
     },
     slug: "input",
     to: "/lab/literal-ui/input",
+  },
+  {
+    component: "Drawer",
+    Live: lazy(() => import("./drawer-live")),
+    poster: async () => {
+      const { drawerPoster } = await import("@registry/drawer/drawer-poster");
+      return windowedDrawerPoster(drawerPoster);
+    },
+    slug: "drawer",
+    to: "/lab/literal-ui/drawer",
   },
 ];
 

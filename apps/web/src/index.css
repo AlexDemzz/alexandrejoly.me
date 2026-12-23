@@ -310,6 +310,60 @@
 }
 
 /*
+ * DESIGN.md › Lab › Registry items in the Lab: the register's main demo alone
+ * stands on a walnut counter against a wall, the same in both colour schemes.
+ * The registry item paints nothing behind it. The counter is one picture, taken
+ * from the item's own camera so its boards run under the register. It reaches
+ * 700 px past the item's frame on each side and 300 px above and below
+ * (1560 wide; its stage is the Preview's inner width, at most 36rem). A narrow
+ * preview drops its padding, so the register runs to the card's edges. Under
+ * 480 px the stage shows the item's crop, 1160 px wide from 200 px in and
+ * 60 px down.
+ */
+[data-lab="drawer"] [data-drawer-counter] {
+  container-type: inline-size;
+}
+
+[data-lab="drawer"]
+  [data-drawer-counter]
+  [data-slot="preview"]
+  [data-slot="literal-drawer-stage"] {
+  --literal-crop-fade: 0px;
+}
+
+[data-lab="drawer"] [data-drawer-counter] [data-slot="preview"] {
+  --counter-inset: 24px;
+  --counter-stage: min(100cqi - 2 * var(--counter-inset), 36rem);
+  --counter-u: calc(var(--counter-stage) / 1560);
+  --counter-x: -700;
+  --counter-y: -300;
+
+  background: oklch(0.33 0.03 50) url("/lab/literal-ui/drawer/counter.webp")
+    no-repeat;
+  background-position: calc(
+      (100cqi - var(--counter-stage)) / 2 + var(--counter-x) * var(--counter-u)
+    )
+    calc(var(--counter-inset) + var(--counter-y) * var(--counter-u));
+  background-size: calc(2960 * var(--counter-u)) auto;
+
+  @media (width >= 40rem) {
+    --counter-inset: 40px;
+  }
+
+  @container (width < 528px) {
+    --counter-inset: 0px;
+
+    padding: 0;
+  }
+
+  @container (width < 480px) {
+    --counter-u: calc(var(--counter-stage) / 1160);
+    --counter-x: -900;
+    --counter-y: -360;
+  }
+}
+
+/*
  * DESIGN.md › Lab › Registry items in the Lab: the carousel's main demo alone
  * stands in a dim room, as a projection asks, the same in both colour schemes.
  * The registry item paints nothing behind it. The room is one drawing, made

@@ -349,6 +349,23 @@ export const INPUT_PAGE = {
   title: "Input",
 } as const;
 
+/** Literal UI's fifth piece, at `/lab/literal-ui/drawer`: the docs of the `drawer` registry item. */
+export const DRAWER_PAGE = {
+  credit: [
+    "A Drawer that is a 3D cash register: press a key and the drawer springs open with your content on a sheet of paper, then push it home to close it. Built with ",
+    {
+      href: "https://ui-sdk.dev",
+      text: "ui-sdk",
+    },
+    ".",
+  ],
+  description: `Drawer by ${SITE.name}: a 3D cash register whose till is a real Drawer, installed with the shadcn CLI. Press a key and it springs open with your content on a sheet of paper, then push it home to close it.`,
+  documentTitle: `Drawer – Literal UI – ${SITE.name}`,
+  rowDescription:
+    "A 3D cash register, live: press a key, and a real drawer springs open",
+  title: "Drawer",
+} as const;
+
 /** The `/skills` index of the agent skills. */
 export const SKILLS_PAGE = {
   description: `Agent skills by ${SITE.name}: instructions a coding agent loads to build interfaces the way a design engineer would.`,

@@ -66,6 +66,7 @@ const LAB_ITEM_CODE: Record<
   () => Promise<{ default: LabItemCode }>
 > = {
   carousel: () => import("virtual:lab-item-code/carousel"),
+  drawer: () => import("virtual:lab-item-code/drawer"),
   input: () => import("virtual:lab-item-code/input"),
   radio: () => import("virtual:lab-item-code/radio"),
   toast: () => import("virtual:lab-item-code/toast"),

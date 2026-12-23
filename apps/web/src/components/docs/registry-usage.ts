@@ -279,4 +279,28 @@ import { InputAudio } from "@/components/ui/literal-ui/input/input-sound";`,
   <InputAudio />
 </InputGroup>`,
   },
+  drawer: {
+    imports: `import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerStage,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/literal-ui/drawer/drawer";
+import { DrawerAudio } from "@/components/ui/literal-ui/drawer/drawer-sound";`,
+    markup: `<Drawer>
+  <DrawerStage>
+    <DrawerTrigger>Open</DrawerTrigger>
+    <DrawerContent>
+      <DrawerHeader>
+        <DrawerTitle>Order 1042</DrawerTitle>
+        <DrawerDescription>Paid by card, 18.50</DrawerDescription>
+      </DrawerHeader>
+    </DrawerContent>
+  </DrawerStage>
+  <DrawerAudio />
+</Drawer>`,
+  },
 };
