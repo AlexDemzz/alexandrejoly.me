@@ -158,7 +158,6 @@ const HAND_KEY_LEVEL = 0.35;
 const HAND_KEY_PITCH = 1.12;
 const JAM_LEVEL = 0.3;
 const JAM_PITCH = 0.75;
-const SHEET_CLICKS = [0.06, 0.11, 0.17, 0.24];
 const SHEET_LEVEL = 0.25;
 const SAME_INSTANT = 0.008;
 
@@ -426,12 +425,8 @@ export const createTypewriterGraph = (
       case "jam": {
         return play("space", at, { level: JAM_LEVEL, pitch: JAM_PITCH });
       }
-      case "sheet": {
-        let end = at;
-        for (const after of SHEET_CLICKS) {
-          end = play("ratchet", at + after, { level: SHEET_LEVEL });
-        }
-        return end;
+      case "wind": {
+        return play("ratchet", at, { level: SHEET_LEVEL });
       }
       case "carriage-move": {
         return run.move(event.speed, at);

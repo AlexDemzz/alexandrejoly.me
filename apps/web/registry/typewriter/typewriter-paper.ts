@@ -43,6 +43,7 @@ const smoothstep = (t: number) => t * t * (3 - 2 * t);
 const frontPath = (front: number) => {
   const radius = PLATEN.radius + WRAP;
   const leaveAt = (LEAVE - PLATEN.printAngle) * radius;
+  const tail = front - SHEET.height;
   const points: { depth: number; height: number; s: number }[] = [];
   let depth = 0;
   let height = 0;
@@ -59,24 +60,33 @@ const frontPath = (front: number) => {
       depth += Math.sin(lean) * STEP;
       height += Math.cos(lean) * STEP;
     }
-    points.push({ depth, height, s: at });
+    if (at >= tail) {
+      points.push({ depth, height, s: at });
+    }
   }
   return points;
 };
 
-const backPath = (length: number) => {
+const backPath = (front: number) => {
   const radius = PLATEN.radius + WRAP;
   const depth0 = AXIS_DEPTH - radius * Math.cos(BACK_START);
   const height0 = AXIS_HEIGHT + radius * Math.sin(BACK_START);
+  const lead = front + UNDER;
+  const from = Math.max(0, -lead);
+  const length = SHEET.height - Math.max(lead, 0);
+  const points: { depth: number; height: number; top: number }[] = [];
+  if (length <= 0) {
+    return points;
+  }
   const count = Math.max(1, Math.ceil(length / BACK_STEP));
-  const points: { depth: number; height: number; d: number }[] = [];
   for (let index = 0; index <= count; index += 1) {
-    const d = (length * index) / count;
-    const bow = BACK_BOW * Math.sin((Math.PI * d) / length);
+    const along = (length * index) / count;
+    const d = from + along;
+    const bow = BACK_BOW * Math.sin((Math.PI * along) / length);
     points.push({
-      d,
       depth: depth0 + Math.sin(BACK_LEAN) * d - bow * Math.cos(BACK_LEAN),
       height: height0 + Math.cos(BACK_LEAN) * d + bow * Math.sin(BACK_LEAN),
+      top: lead + d,
     });
   }
   return points;
@@ -119,18 +129,7 @@ const sheetGeometry = (front: number) => {
     uvs,
     indices
   );
-  const backStart = front + UNDER;
-  const back = Math.max(SHEET.height - backStart, 0.01);
-  strip(
-    backPath(back).map(({ d, depth, height }) => ({
-      depth,
-      height,
-      top: backStart + d,
-    })),
-    positions,
-    uvs,
-    indices
-  );
+  strip(backPath(front), positions, uvs, indices);
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
@@ -173,6 +172,7 @@ export const createPaper = (): Paper => {
     name: "Paper",
     roughness: 0.62,
     side: DoubleSide,
+    transparent: true,
   });
   let front: number = SHEET.topMargin;
   const mesh = new Mesh(sheetGeometry(front), material);

@@ -16,6 +16,7 @@ export interface Pose {
   keys: Map<string, number>;
   lever: number;
   ribbon: number;
+  roll: number;
   view: number;
 }
 
@@ -36,6 +37,7 @@ export type TypewriterEvent =
   | { speed: number; type: "carriage-stop" }
   | { type: "lever-back" }
   | { type: "sheet" }
+  | { type: "wind" }
   | { busy: boolean; type: "busy" };
 
 const COVER_LIFT = VIBRATOR.cover / VIBRATOR.lift;
@@ -66,6 +68,14 @@ const VIEW_SETTLED = 2e-5;
 const THROW_MS = 95;
 const FEED_FROM_MS = 15;
 const LEVER_BACK_MS = 110;
+const EJECT_MS = 460;
+const EJECTED = SHEET.height + 0.3;
+const GRIPPED = SHEET.height + 0.01;
+const DROP_AFTER_MS = 60;
+const DROP_MS = 300;
+const HELD_ABOVE = -0.38;
+const BEHIND = -0.09;
+const WIND_MS = 460;
 const RETURN_MIN_MS = 120;
 const RETURN_PER_METRE_MS = 1700;
 const GLIDE_MIN_SPEED = 0.4;
@@ -140,13 +150,17 @@ type Return =
   | { phase: "throw"; start: number }
   | { phase: "hand"; anchor: number | null }
   | { from: number; phase: "glide"; start: number; duration: number }
-  | { caught: boolean; from: number; phase: "back"; start: number };
+  | { caught: boolean; from: number; phase: "back"; start: number }
+  | { from: number; phase: "eject"; start: number }
+  | { phase: "drop"; start: number }
+  | { phase: "wind"; start: number };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const span = (t: number, from: number, to: number) =>
   clamp01((t - from) / (to - from));
 const easeInOut = (t: number) =>
   t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const isBlank = (char: string) => char.trim() === "";
 
 const press = (t: number) =>
@@ -193,6 +207,7 @@ export const createRig = (
     keys: new Map(),
     lever: 0,
     ribbon: 0,
+    roll: SHEET.line,
     view: HOME,
   };
   let line = 1;
@@ -213,6 +228,16 @@ export const createRig = (
   let returning: Return | null = null;
   let handTime = 0;
   let feedFrom: number = pose.front;
+  let isFull = false;
+
+  const feedTo = (front: number) => {
+    const clicks = Math.floor(pose.roll / SHEET.line);
+    pose.roll += front - pose.front;
+    pose.front = front;
+    if (isFull && Math.floor(pose.roll / SHEET.line) !== clicks) {
+      emit({ type: "wind" });
+    }
+  };
 
   const cellsOf = (index: number) => {
     while (sheet.lines.length <= index) {
@@ -336,7 +361,8 @@ export const createRig = (
   };
 
   const blocked = () =>
-    returning !== null && !(returning.phase === "back" && returning.caught);
+    returning !== null &&
+    (isFull || !(returning.phase === "back" && returning.caught));
 
   const readyAt = (job: Job) =>
     Math.max(
@@ -371,14 +397,10 @@ export const createRig = (
 
   const feed = (hand: boolean) => {
     line += 1;
-    if (line >= LINES_PER_SHEET) {
-      line = 0;
-      sheet.lines = [[]];
-      feedFrom = SHEET.topMargin - SHEET.line;
-      pose.front = SHEET.topMargin;
-      emit({ type: "sheet" });
+    isFull = line >= LINES_PER_SHEET;
+    if (!isFull) {
+      cellsOf(line);
     }
-    cellsOf(line);
     emit({ hand, type: "catch" });
   };
 
@@ -402,6 +424,39 @@ export const createRig = (
     returning = { caught, from: pose.lever, phase: "back", start: clock };
   };
 
+  const changeSheet = () => {
+    if (returning?.phase === "eject") {
+      const { from, start } = returning;
+      const t = reduced ? 1 : span(clock - start, 0, EJECT_MS);
+      const front = from + (EJECTED - from) * t ** 2.2;
+      feedTo(Math.min(front, Math.max(GRIPPED, pose.front)));
+      pose.front = front;
+      if (t >= 1) {
+        line = 0;
+        sheet.lines = [[]];
+        pose.front = HELD_ABOVE;
+        emit({ type: "sheet" });
+        returning = { phase: "drop", start: clock + DROP_AFTER_MS };
+      }
+    }
+    if (returning?.phase === "drop") {
+      const t = reduced ? 1 : span(clock - returning.start, 0, DROP_MS);
+      pose.front = HELD_ABOVE + (BEHIND - HELD_ABOVE) * easeOut(t);
+      if (t >= 1) {
+        returning = { phase: "wind", start: clock };
+      }
+    }
+    if (returning?.phase === "wind") {
+      const t = reduced ? 1 : span(clock - returning.start, 0, WIND_MS);
+      feedTo(BEHIND + (SHEET.topMargin - BEHIND) * easeInOut(t));
+      if (t >= 1) {
+        isFull = false;
+        returning = null;
+        emit({ busy: false, type: "busy" });
+      }
+    }
+  };
+
   const stepReturn = () => {
     if (!returning) {
       return;
@@ -409,14 +464,15 @@ export const createRig = (
     if (returning.phase === "throw") {
       const t = reduced ? 1 : span(clock - returning.start, 0, THROW_MS);
       pose.lever = easeInOut(t);
-      pose.front =
+      feedTo(
         feedFrom +
-        easeInOut(
-          reduced ? 1 : span(clock - returning.start, FEED_FROM_MS, THROW_MS)
-        ) *
-          SHEET.line;
+          easeInOut(
+            reduced ? 1 : span(clock - returning.start, FEED_FROM_MS, THROW_MS)
+          ) *
+            SHEET.line
+      );
       if (t >= 1) {
-        pose.front = feedFrom + SHEET.line;
+        feedTo(feedFrom + SHEET.line);
         feed(false);
         glide(Number.POSITIVE_INFINITY);
       }
@@ -450,15 +506,20 @@ export const createRig = (
       const t = reduced ? 1 : span(clock - start, 0, LEVER_BACK_MS);
       pose.lever = from * (1 - easeInOut(t));
       if (!caught) {
-        pose.front = feedFrom + easeInOut(pose.lever) * SHEET.line;
+        feedTo(feedFrom + easeInOut(pose.lever) * SHEET.line);
       }
       if (t >= 1) {
         pose.lever = 0;
-        returning = null;
-        emit({ busy: false, type: "busy" });
+        returning = isFull
+          ? { from: pose.front, phase: "eject", start: clock }
+          : null;
+        if (!isFull) {
+          emit({ busy: false, type: "busy" });
+        }
         emit({ type: "lever-back" });
       }
     }
+    changeSheet();
   };
 
   const runThrough = () => {
@@ -655,9 +716,9 @@ export const createRig = (
       }
       if (returning.anchor === null) {
         pose.lever = clamp01(metres / LEVER_RUN);
-        pose.front = feedFrom + easeInOut(pose.lever) * SHEET.line;
+        feedTo(feedFrom + easeInOut(pose.lever) * SHEET.line);
         if (pose.lever >= 1) {
-          pose.front = feedFrom + SHEET.line;
+          feedTo(feedFrom + SHEET.line);
           returning.anchor = pose.carriage;
           queue.length = 0;
           planned = "";

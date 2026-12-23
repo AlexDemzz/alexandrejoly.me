@@ -59,7 +59,7 @@ export const TYPEWRITER_API: ApiPart[] = [
   },
   {
     description:
-      "The line on the paper. Name it with `aria-label`: the stage shows no label. A letter prints as it is typed, Backspace covers it with the correcting ribbon, and Enter returns the carriage, after submitting the form if there is one. `value`, `defaultValue`, `onValueChange`, `name`, `required`, `disabled` and `readOnly` work as on any input. Every character is printed as typed, so it does not suit a password.",
+      "The line on the paper. Name it with `aria-label`: the stage shows no label. A letter prints as it is typed, Backspace covers it with the correcting ribbon, and Enter returns the carriage, after submitting the form if there is one. A sheet holds 28 lines: the next return rolls it out and winds in a new one. `value`, `defaultValue`, `onValueChange`, `name`, `required`, `disabled` and `readOnly` work as on any input. Every character is printed as typed, so it does not suit a password.",
     extends: { href: `${UI_SDK}/input`, name: "UI SDK Input" },
     name: "TypewriterInput",
     props: [

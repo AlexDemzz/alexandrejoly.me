@@ -24,6 +24,7 @@ import {
   ShaderChunk,
   ShaderMaterial,
   SpotLight,
+  Vector2,
   Vector3,
   WebGLRenderTarget,
   WebGLRenderer,
@@ -46,7 +47,6 @@ import {
   LEVER,
   PLATEN,
   PX_PER_METRE,
-  SHEET,
   VIBRATOR,
 } from "./typewriter-frame";
 import { typewriterModel } from "./typewriter-model";
@@ -68,6 +68,7 @@ const STUDIO = {
   radius: 12,
 };
 const MAX_PIXEL_RATIO = 2;
+const BRIM = 130;
 const LAMP = {
   color: 0xff_a0_40,
   distance: 0.16,
@@ -167,6 +168,18 @@ const patchMaterial = (material: Material, diffuseIbl: { value: number }) => {
       .replace("#include <shadowmap_pars_fragment>", SOFT_SHADOWS)}`;
   };
   material.customProgramCacheKey = () => `typewriter-${material.name}`;
+};
+
+const fadeAtBrim = (material: Material, brim: { value: Vector2 }) => {
+  const patched = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    patched(shader, renderer);
+    shader.uniforms.brim = brim;
+    shader.fragmentShader = `uniform vec2 brim;\n${shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      "diffuseColor.a *= smoothstep( 0.0, brim.y, brim.x - gl_FragCoord.y );\n#include <opaque_fragment>"
+    )}`;
+  };
 };
 
 const createContactShadow = (renderer: WebGLRenderer, scene: Scene) => {
@@ -554,7 +567,9 @@ export const createTypewriterScene = async (
     }
 
     paper = createPaper();
+    const brim = { value: new Vector2(1, 1) };
     patchMaterial(paper.mesh.material, diffuseIbl);
+    fadeAtBrim(paper.mesh.material, brim);
     carriage.add(paper.mesh);
     const sheet = paper;
 
@@ -585,12 +600,7 @@ export const createTypewriterScene = async (
       carriage.position.x = pose.carriage;
       platen.quaternion
         .copy(platenRest)
-        .multiply(
-          turn.setFromAxisAngle(
-            X_AXIS,
-            -(pose.front - SHEET.topMargin) / PLATEN.radius
-          )
-        );
+        .multiply(turn.setFromAxisAngle(X_AXIS, -pose.roll / PLATEN.radius));
       lever.quaternion
         .copy(leverRest)
         .multiply(turn.setFromAxisAngle(Y_AXIS, pose.lever * LEVER.throw));
@@ -630,6 +640,10 @@ export const createTypewriterScene = async (
           Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO)
         );
         renderer.setSize(width, (width * h) / w, false);
+        brim.value.set(
+          renderer.domElement.height,
+          cropped ? 1 : (BRIM / h) * renderer.domElement.height
+        );
       },
     };
   } catch (error) {
