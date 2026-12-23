@@ -10,8 +10,10 @@ import { HumantasteIcon } from "@/components/humantaste-icon";
 import { KwernIcon } from "@/components/kwern-icon";
 import { LinkedinIcon } from "@/components/linkedin-icon";
 import { ReactEasyModalsIcon } from "@/components/react-easy-modals-icon";
+import { RebotsIcon } from "@/components/rebots-icon";
 import { ResponsivecnIcon } from "@/components/responsivecn-icon";
 import { SkipprIcon } from "@/components/skippr-icon";
+import { SundownTrafficIcon } from "@/components/sundown-traffic-icon";
 import { XIcon } from "@/components/x-icon";
 import archive2018 from "@/media/archive-2018.webm";
 import archive2018Poster from "@/media/archive-2018.webp?no-inline";
@@ -102,6 +104,22 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    description: "One inbox for everything your AI agents ask you",
+    href: "https://rebots.app",
+    icon: RebotsIcon,
+    kind: "Desktop & web app",
+    name: "Re:bots",
+    year: 2026,
+  },
+  {
+    description: "An endless pixel-art highway game, played in the browser",
+    href: "https://sundowntraffic.alexandrejoly.me",
+    icon: SundownTrafficIcon,
+    kind: "Browser game",
+    name: "Sundown Traffic",
+    year: 2026,
+  },
+  {
     backdrop: kwernLandscapes,
     description: "A team of AI agents that market your product",
     href: "https://kwern.app",
@@ -162,7 +180,7 @@ export const PROJECTS: Project[] = [
 
 /** The `/projects` index. */
 export const PROJECTS_PAGE = {
-  description: `Products and libraries by ${SITE.name}: web, macOS and iOS apps, a shadcn registry and a React library, newest first.`,
+  description: `Products and libraries by ${SITE.name}: web, desktop and iOS apps, a browser game, a shadcn registry and a React library, newest first.`,
   documentTitle: `Projects – ${SITE.name}`,
   intro:
     "Products and libraries I design and build end to end, from web and native apps to open-source code for React and shadcn/ui.",
