@@ -476,6 +476,11 @@
           "target": "@ui/literal-ui/input/input.css"
         },
         {
+          "path": "registry/input/input-placeholder.css",
+          "type": "registry:file",
+          "target": "@ui/literal-ui/input/input-placeholder.css"
+        },
+        {
           "path": "registry/input/input-frame.ts",
           "type": "registry:file",
           "target": "@ui/literal-ui/input/input-frame.ts"

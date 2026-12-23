@@ -40,6 +40,7 @@ import { SHIFTED, createRig } from "./input-rig";
 import type { InputEvent, Pose } from "./input-rig";
 import type { FrameWindow, InputScene } from "./input-scene";
 
+import "./input-placeholder.css";
 import "./input.css";
 
 type InputView = "live" | "loading" | "static";
@@ -445,15 +446,17 @@ function InputStage({
         props
       )}
     >
-      {poster && view !== "live" && (
+      {view !== "live" && (
         <div data-slot="literal-input-poster">
-          <img
-            alt=""
-            decoding="async"
-            height={FRAME.height}
-            src={poster}
-            width={FRAME.width}
-          />
+          {poster && (
+            <img
+              alt=""
+              decoding="sync"
+              height={FRAME.height}
+              src={poster}
+              width={FRAME.width}
+            />
+          )}
         </div>
       )}
       <InputCanvas
