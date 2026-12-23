@@ -32,6 +32,20 @@ const TAKES = {
     [11.353_4, 0.149_04],
     [11.582_44, 0.141_75],
   ],
+  paperDrop: [
+    [14.474_17, 0.32],
+    [14.874_17, 0.32],
+    [15.274_17, 0.24],
+  ],
+  paperOut: [
+    [12.974_19, 0.519_98],
+    [13.574_17, 0.32],
+    [13.974_17, 0.42],
+  ],
+  paperWind: [
+    [15.594_17, 0.63],
+    [16.304_17, 0.56],
+  ],
   ratchet: [
     [5.763_4, 0.154_81],
     [5.998_21, 0.156_19],
@@ -158,7 +172,11 @@ const HAND_KEY_LEVEL = 0.35;
 const HAND_KEY_PITCH = 1.12;
 const JAM_LEVEL = 0.3;
 const JAM_PITCH = 0.75;
-const SHEET_LEVEL = 0.25;
+const SHEET_LEVEL = 0.2;
+const PAPER_OUT_LEVEL = 0.65;
+const PAPER_DROP_LEVEL = 0.4;
+const PAPER_DROP_AFTER = 0.06;
+const PAPER_WIND_LEVEL = 0.5;
 const SAME_INSTANT = 0.008;
 
 const SPACE_KEY = "Space";
@@ -424,6 +442,17 @@ export const createTypewriterGraph = (
       }
       case "jam": {
         return play("space", at, { level: JAM_LEVEL, pitch: JAM_PITCH });
+      }
+      case "sheet-out": {
+        return play("paperOut", at, { level: PAPER_OUT_LEVEL });
+      }
+      case "sheet": {
+        return play("paperDrop", at + PAPER_DROP_AFTER, {
+          level: PAPER_DROP_LEVEL,
+        });
+      }
+      case "sheet-in": {
+        return play("paperWind", at, { level: PAPER_WIND_LEVEL });
       }
       case "wind": {
         return play("ratchet", at, { level: SHEET_LEVEL });

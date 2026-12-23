@@ -36,7 +36,9 @@ export type TypewriterEvent =
   | { speed: number; type: "carriage-move" }
   | { speed: number; type: "carriage-stop" }
   | { type: "lever-back" }
+  | { type: "sheet-out" }
   | { type: "sheet" }
+  | { type: "sheet-in" }
   | { type: "wind" }
   | { busy: boolean; type: "busy" };
 
@@ -444,6 +446,7 @@ export const createRig = (
       pose.front = HELD_ABOVE + (BEHIND - HELD_ABOVE) * easeOut(t);
       if (t >= 1) {
         returning = { phase: "wind", start: clock };
+        emit({ type: "sheet-in" });
       }
     }
     if (returning?.phase === "wind") {
@@ -513,9 +516,7 @@ export const createRig = (
         returning = isFull
           ? { from: pose.front, phase: "eject", start: clock }
           : null;
-        if (!isFull) {
-          emit({ busy: false, type: "busy" });
-        }
+        emit(isFull ? { type: "sheet-out" } : { busy: false, type: "busy" });
         emit({ type: "lever-back" });
       }
     }
