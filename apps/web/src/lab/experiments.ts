@@ -8,7 +8,7 @@ export const LITERAL_PATH = "lab/literal-ui";
 export const TOAST_PATH = "lab/literal-ui/toast";
 export const CAROUSEL_PATH = "lab/literal-ui/carousel";
 export const RADIO_PATH = "lab/literal-ui/radio";
-export const INPUT_PATH = "lab/literal-ui/input";
+export const TYPEWRITER_PATH = "lab/literal-ui/typewriter";
 export const DRAWER_PATH = "lab/literal-ui/drawer";
 /** Where the Toast page lived before the family had its own index. */
 export const TOAST_PATH_BEFORE = "lab/toast";

@@ -448,10 +448,10 @@
       }
     },
     {
-      "name": "literal-ui/input",
+      "name": "literal-ui/typewriter",
       "type": "registry:ui",
-      "title": "Input",
-      "description": "An Input that is a 3D portable typewriter. Each letter you type swings its typebar and lands on the paper, Backspace covers it with a correcting ribbon, and the lever clears the line. Built on UI SDK and three.js, with its model, lighting and sounds included.",
+      "title": "Typewriter",
+      "description": "A text input that is a 3D portable typewriter. Each letter you type swings its typebar and lands on the paper, Backspace covers it with a correcting ribbon, and the lever clears the line. Built on UI SDK and three.js, with its model, lighting and sounds included.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.2",
         "@ui-sdk/core@0.1.0-beta.2",
@@ -461,78 +461,78 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "registry/input/input.tsx",
+          "path": "registry/typewriter/typewriter.tsx",
           "type": "registry:ui",
-          "target": "@ui/literal-ui/input/input.tsx"
+          "target": "@ui/literal-ui/typewriter/typewriter.tsx"
         },
         {
-          "path": "registry/input/input-sound.tsx",
+          "path": "registry/typewriter/typewriter-sound.tsx",
           "type": "registry:ui",
-          "target": "@ui/literal-ui/input/input-sound.tsx"
+          "target": "@ui/literal-ui/typewriter/typewriter-sound.tsx"
         },
         {
-          "path": "registry/input/input.css",
+          "path": "registry/typewriter/typewriter.css",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input.css"
+          "target": "@ui/literal-ui/typewriter/typewriter.css"
         },
         {
-          "path": "registry/input/input-placeholder.css",
+          "path": "registry/typewriter/typewriter-placeholder.css",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-placeholder.css"
+          "target": "@ui/literal-ui/typewriter/typewriter-placeholder.css"
         },
         {
-          "path": "registry/input/input-frame.ts",
+          "path": "registry/typewriter/typewriter-frame.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-frame.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-frame.ts"
         },
         {
-          "path": "registry/input/input-rig.ts",
+          "path": "registry/typewriter/typewriter-rig.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-rig.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-rig.ts"
         },
         {
-          "path": "registry/input/input-scene.ts",
+          "path": "registry/typewriter/typewriter-scene.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-scene.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-scene.ts"
         },
         {
-          "path": "registry/input/input-paper.ts",
+          "path": "registry/typewriter/typewriter-paper.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-paper.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-paper.ts"
         },
         {
-          "path": "registry/input/input-sound-engine.ts",
+          "path": "registry/typewriter/typewriter-sound-engine.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-sound-engine.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-sound-engine.ts"
         },
         {
-          "path": "registry/input/input-model.ts",
+          "path": "registry/typewriter/typewriter-model.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-model.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-model.ts"
         },
         {
-          "path": "registry/input/input-environment.ts",
+          "path": "registry/typewriter/typewriter-environment.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-environment.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-environment.ts"
         },
         {
-          "path": "registry/input/input-typeface.ts",
+          "path": "registry/typewriter/typewriter-typeface.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-typeface.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-typeface.ts"
         },
         {
-          "path": "registry/input/input-poster.ts",
+          "path": "registry/typewriter/typewriter-poster.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-poster.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-poster.ts"
         },
         {
-          "path": "registry/input/input-sound-samples.ts",
+          "path": "registry/typewriter/typewriter-sound-samples.ts",
           "type": "registry:file",
-          "target": "@ui/literal-ui/input/input-sound-samples.ts"
+          "target": "@ui/literal-ui/typewriter/typewriter-sound-samples.ts"
         }
       ],
       "meta": {
-        "docs": "https://alexandrejoly.me/lab/literal-ui/input"
+        "docs": "https://alexandrejoly.me/lab/literal-ui/typewriter"
       }
     },
     {

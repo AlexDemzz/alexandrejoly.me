@@ -1,31 +1,31 @@
 import { Button } from "@portfolio/ui/components/button";
 import {
-  Input,
-  InputClear,
-  InputGroup,
-  InputStage,
-} from "@registry/input/input";
-import { InputAudio } from "@registry/input/input-sound";
+  Typewriter,
+  TypewriterClear,
+  TypewriterInput,
+  TypewriterStage,
+} from "@registry/typewriter/typewriter";
+import { TypewriterAudio } from "@registry/typewriter/typewriter-sound";
 import { useState } from "react";
 
 const openings = ["Dear reader,", "Once upon a time", "To be continued"];
 
-export const InputControlled = () => {
+export const TypewriterControlled = () => {
   const [line, setLine] = useState("Dear reader,");
 
   return (
     <div className="flex w-full flex-col gap-6">
-      <InputGroup>
-        <InputStage>
-          <Input
+      <Typewriter>
+        <TypewriterStage>
+          <TypewriterInput
             aria-label="Opening line"
             onValueChange={setLine}
             value={line}
           />
-          <InputClear />
-        </InputStage>
-        <InputAudio />
-      </InputGroup>
+          <TypewriterClear />
+        </TypewriterStage>
+        <TypewriterAudio />
+      </Typewriter>
       <div className="flex flex-wrap gap-2">
         {openings.map((opening) => (
           <Button

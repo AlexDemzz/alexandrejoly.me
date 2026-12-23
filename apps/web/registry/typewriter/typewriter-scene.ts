@@ -34,7 +34,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HorizontalBlurShader } from "three/addons/shaders/HorizontalBlurShader.js";
 import { VerticalBlurShader } from "three/addons/shaders/VerticalBlurShader.js";
 
-import { inputEnvironment } from "./input-environment";
+import { typewriterEnvironment } from "./typewriter-environment";
 import {
   BAR_PIVOTS,
   BARS,
@@ -48,12 +48,12 @@ import {
   PX_PER_METRE,
   SHEET,
   VIBRATOR,
-} from "./input-frame";
-import { inputModel } from "./input-model";
-import { createPaper, PAPER_FONT_FAMILY } from "./input-paper";
-import type { Paper } from "./input-paper";
-import type { Cell, Pose, Sheet } from "./input-rig";
-import { inputTypeface } from "./input-typeface";
+} from "./typewriter-frame";
+import { typewriterModel } from "./typewriter-model";
+import { createPaper, PAPER_FONT_FAMILY } from "./typewriter-paper";
+import type { Paper } from "./typewriter-paper";
+import type { Cell, Pose, Sheet } from "./typewriter-rig";
+import { typewriterTypeface } from "./typewriter-typeface";
 
 const EXPOSURE = 0.595;
 const DIFFUSE_IBL = 0.45;
@@ -91,7 +91,7 @@ const Y_AXIS = new Vector3(0, 1, 0);
 const KEY_PREFIX = "Key_";
 const BAR_PREFIX = "Bar_";
 
-export interface InputScene {
+export interface TypewriterScene {
   dispose: () => void;
   drawSheet: (sheet: Sheet) => void;
   print: (line: number, cell: number, blow: Cell) => void;
@@ -166,7 +166,7 @@ const patchMaterial = (material: Material, diffuseIbl: { value: number }) => {
       .replace("#include <lights_fragment_maps>", IBL_DIFFUSE_CHUNK)
       .replace("#include <shadowmap_pars_fragment>", SOFT_SHADOWS)}`;
   };
-  material.customProgramCacheKey = () => `input-${material.name}`;
+  material.customProgramCacheKey = () => `typewriter-${material.name}`;
 };
 
 const createContactShadow = (renderer: WebGLRenderer, scene: Scene) => {
@@ -323,7 +323,7 @@ const loadEnvironment = async (url: string) => {
 let typeface: FontFace | null = null;
 let typefaceUsers = 0;
 const holdTypeface = () => {
-  typeface ??= new FontFace(PAPER_FONT_FAMILY, `url(${inputTypeface})`);
+  typeface ??= new FontFace(PAPER_FONT_FAMILY, `url(${typewriterTypeface})`);
   const face = typeface;
   document.fonts.add(face);
   typefaceUsers += 1;
@@ -388,10 +388,10 @@ interface BarNode {
   rest: Quaternion;
 }
 
-export const createInputScene = async (
+export const createTypewriterScene = async (
   canvas: HTMLCanvasElement,
   { onContextLost }: Options
-): Promise<InputScene> => {
+): Promise<TypewriterScene> => {
   const renderer = new WebGLRenderer({
     alpha: true,
     antialias: true,
@@ -450,8 +450,10 @@ export const createInputScene = async (
 
   try {
     const [gltf, equirect] = await Promise.all([
-      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(inputModel),
-      loadEnvironment(inputEnvironment),
+      new GLTFLoader()
+        .setMeshoptDecoder(MeshoptDecoder)
+        .loadAsync(typewriterModel),
+      loadEnvironment(typewriterEnvironment),
       type.loaded,
     ]);
     model = gltf.scene;

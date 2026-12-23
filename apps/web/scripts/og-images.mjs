@@ -54,7 +54,10 @@ const WRITING_ICON = new URL(
   import.meta.url
 );
 const ARTICLE_PREFIX = "writing/";
-const INPUT_ICON = new URL("../src/components/input-icon.tsx", import.meta.url);
+const TYPEWRITER_ICON = new URL(
+  "../src/components/typewriter-icon.tsx",
+  import.meta.url
+);
 const DRAWER_ICON = new URL(
   "../src/components/drawer-icon.tsx",
   import.meta.url
@@ -69,7 +72,7 @@ const PAGES = {
   "lab/literal-ui": LITERAL_ICON,
   "lab/literal-ui/carousel": CAROUSEL_ICON,
   "lab/literal-ui/drawer": DRAWER_ICON,
-  "lab/literal-ui/input": INPUT_ICON,
+  "lab/literal-ui/typewriter": TYPEWRITER_ICON,
   "lab/literal-ui/radio": RADIO_ICON,
   "lab/literal-ui/toast": TOAST_ICON,
   skills: SKILL_ICON,

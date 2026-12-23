@@ -1,5 +1,5 @@
-import { FRAME } from "@registry/input/input-frame";
 import { FRAME as SLOT_FRAME } from "@registry/toast/toast-frame";
+import { FRAME } from "@registry/typewriter/typewriter-frame";
 
 import { cutToWindow } from "./carousel-window";
 import type { SlotWindow } from "./carousel-window";
@@ -13,7 +13,7 @@ const BODY_CENTRE = 1068.6;
  * pieces share one scale, so the slot shows it through the toaster's own
  * frame, standing on the foot of the typewriter's and centred on its body.
  */
-export const INPUT_WINDOW: SlotWindow = {
+export const TYPEWRITER_WINDOW: SlotWindow = {
   h: SLOT_FRAME.height,
   w: SLOT_FRAME.width,
   x: BODY_CENTRE - SLOT_FRAME.width / 2,
@@ -21,5 +21,5 @@ export const INPUT_WINDOW: SlotWindow = {
 };
 
 /** The item's poster in the slot's window, so it stands where the live piece will. */
-export const windowedInputPoster = (poster: string) =>
-  cutToWindow(poster, FRAME.width, INPUT_WINDOW);
+export const windowedTypewriterPoster = (poster: string) =>
+  cutToWindow(poster, FRAME.width, TYPEWRITER_WINDOW);

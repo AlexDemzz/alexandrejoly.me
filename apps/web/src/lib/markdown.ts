@@ -19,7 +19,7 @@ import {
   LAB_PAGE,
   CAROUSEL_PAGE,
   RADIO_PAGE,
-  INPUT_PAGE,
+  TYPEWRITER_PAGE,
   DRAWER_PAGE,
   LITERAL_PAGE,
   SKILLS_PAGE,
@@ -45,7 +45,7 @@ import {
   LAB_PATH,
   CAROUSEL_PATH,
   RADIO_PATH,
-  INPUT_PATH,
+  TYPEWRITER_PATH,
   DRAWER_PATH,
   LITERAL_PATH,
   TOAST_PATH,
@@ -190,9 +190,9 @@ const SITE_PAGES = [
     RADIO_PAGE.description
   ),
   linkItem(
-    `${LITERAL_PAGE.title}: ${INPUT_PAGE.title}`,
-    markdownUrl(INPUT_PATH),
-    INPUT_PAGE.description
+    `${LITERAL_PAGE.title}: ${TYPEWRITER_PAGE.title}`,
+    markdownUrl(TYPEWRITER_PATH),
+    TYPEWRITER_PAGE.description
   ),
   linkItem(
     `${LITERAL_PAGE.title}: ${DRAWER_PAGE.title}`,
@@ -248,10 +248,10 @@ const RADIO_ITEM = linkItem(
   RADIO_PAGE.rowDescription
 );
 
-const INPUT_ITEM = linkItem(
-  INPUT_PAGE.title,
-  markdownUrl(INPUT_PATH),
-  INPUT_PAGE.rowDescription
+const TYPEWRITER_ITEM = linkItem(
+  TYPEWRITER_PAGE.title,
+  markdownUrl(TYPEWRITER_PATH),
+  TYPEWRITER_PAGE.rowDescription
 );
 
 const DRAWER_ITEM = linkItem(
@@ -408,9 +408,13 @@ export const literalMarkdown = () =>
     LITERAL_PAGE.intro,
     section(
       LITERAL_PAGE.listTitle,
-      [TOAST_ITEM, CAROUSEL_ITEM, RADIO_ITEM, INPUT_ITEM, DRAWER_ITEM].join(
-        "\n"
-      )
+      [
+        TOAST_ITEM,
+        CAROUSEL_ITEM,
+        RADIO_ITEM,
+        TYPEWRITER_ITEM,
+        DRAWER_ITEM,
+      ].join("\n")
     ),
     `[Back to ${LAB_PAGE.title}](${markdownUrl(LAB_PATH)})`,
   ]);
@@ -750,16 +754,16 @@ export const radioMarkdown = async (code: LabItemCode) => {
   ]);
 };
 
-/** Everything `/lab/literal-ui/input` shows, the docs of the `input` item, each preview as its code. */
-export const inputMarkdown = async (code: LabItemCode) => {
+/** Everything `/lab/literal-ui/typewriter` shows, the docs of the `typewriter` item, each preview as its code. */
+export const typewriterMarkdown = async (code: LabItemCode) => {
   // Imported on demand, as the toaster's docs are: they pull in the piece and its CSS.
-  const { INPUT_API, INPUT_DEMO, INPUT_EXAMPLES } =
-    await import("@/lab/input/docs");
+  const { TYPEWRITER_API, TYPEWRITER_DEMO, TYPEWRITER_EXAMPLES } =
+    await import("@/lab/typewriter/docs");
   return markdownDocument([
-    `# ${INPUT_PAGE.title}`,
-    paragraphs([[...INPUT_PAGE.credit]]),
-    `A React component for projects built on shadcn/ui. The [interactive page](${absolute(INPUT_PATH)}) shows each example live.`,
-    demoFence(code, INPUT_DEMO.file),
+    `# ${TYPEWRITER_PAGE.title}`,
+    paragraphs([[...TYPEWRITER_PAGE.credit]]),
+    `A React component for projects built on shadcn/ui. The [interactive page](${absolute(TYPEWRITER_PATH)}) shows each example live.`,
+    demoFence(code, TYPEWRITER_DEMO.file),
     section(
       "Installation",
       `With the shadcn CLI:\n\n${fence(code.cli.code, "bash")}`
@@ -773,11 +777,11 @@ export const inputMarkdown = async (code: LabItemCode) => {
     ),
     section(
       "Examples",
-      INPUT_EXAMPLES.map((example) => exampleMarkdown(example, code)).join(
+      TYPEWRITER_EXAMPLES.map((example) => exampleMarkdown(example, code)).join(
         "\n\n"
       )
     ),
-    section("API reference", INPUT_API.map(apiPartMarkdown).join("\n\n")),
+    section("API reference", TYPEWRITER_API.map(apiPartMarkdown).join("\n\n")),
     `[Back to ${LITERAL_PAGE.title}](${markdownUrl(LITERAL_PATH)})`,
   ]);
 };
@@ -916,10 +920,10 @@ export const markdownFor = async (pathname: string): Promise<MarkdownPage> => {
       status: 200,
     };
   }
-  if (slug === INPUT_PATH) {
+  if (slug === TYPEWRITER_PATH) {
     return {
-      body: await inputMarkdown(await getLabItemCode("input")),
-      canonical: absolute(INPUT_PATH),
+      body: await typewriterMarkdown(await getLabItemCode("typewriter")),
+      canonical: absolute(TYPEWRITER_PATH),
       status: 200,
     };
   }

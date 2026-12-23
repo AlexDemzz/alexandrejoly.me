@@ -263,21 +263,21 @@ import { RadioAudio } from "@/components/ui/literal-ui/radio/radio-sound";`,
   <RadioAudio />
 </Radio>`,
   },
-  input: {
+  typewriter: {
     imports: `import {
-  Input,
-  InputClear,
-  InputGroup,
-  InputStage,
-} from "@/components/ui/literal-ui/input/input";
-import { InputAudio } from "@/components/ui/literal-ui/input/input-sound";`,
-    markup: `<InputGroup>
-  <InputStage>
-    <Input aria-label="Title" placeholder="Name your story" />
-    <InputClear />
-  </InputStage>
-  <InputAudio />
-</InputGroup>`,
+  Typewriter,
+  TypewriterClear,
+  TypewriterInput,
+  TypewriterStage,
+} from "@/components/ui/literal-ui/typewriter/typewriter";
+import { TypewriterAudio } from "@/components/ui/literal-ui/typewriter/typewriter-sound";`,
+    markup: `<Typewriter>
+  <TypewriterStage>
+    <TypewriterInput aria-label="Title" placeholder="Name your story" />
+    <TypewriterClear />
+  </TypewriterStage>
+  <TypewriterAudio />
+</Typewriter>`,
   },
   drawer: {
     imports: `import {

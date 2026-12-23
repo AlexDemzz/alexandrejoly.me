@@ -9,9 +9,13 @@ import {
   CAROUSEL_EXAMPLES,
 } from "@/lab/carousel/docs";
 import { DRAWER_API, DRAWER_DEMO, DRAWER_EXAMPLES } from "@/lab/drawer/docs";
-import { INPUT_API, INPUT_DEMO, INPUT_EXAMPLES } from "@/lab/input/docs";
 import { RADIO_API, RADIO_DEMO, RADIO_EXAMPLES } from "@/lab/radio/docs";
 import { TOAST_API, TOAST_DEMO, TOAST_EXAMPLES } from "@/lab/toast/docs";
+import {
+  TYPEWRITER_API,
+  TYPEWRITER_DEMO,
+  TYPEWRITER_EXAMPLES,
+} from "@/lab/typewriter/docs";
 import { getComponentCode, getLabItemCode } from "@/lib/component-code";
 import { REGISTRY_ITEMS, REGISTRY_ITEM_NAMES } from "@/lib/registry";
 import { SKILL_PAGE_NAMES } from "@/skill-pages";
@@ -26,7 +30,7 @@ import {
   skillPageMarkdown,
   carouselMarkdown,
   drawerMarkdown,
-  inputMarkdown,
+  typewriterMarkdown,
   radioMarkdown,
   toastMarkdown,
 } from "./markdown";
@@ -277,24 +281,24 @@ describe("radioMarkdown", () => {
   });
 });
 
-describe("inputMarkdown", () => {
-  it("carries everything the /lab/literal-ui/input page shows", async () => {
-    const code = await getLabItemCode("input");
-    const markdown = await inputMarkdown(code);
+describe("typewriterMarkdown", () => {
+  it("carries everything the /lab/literal-ui/typewriter page shows", async () => {
+    const code = await getLabItemCode("typewriter");
+    const markdown = await typewriterMarkdown(code);
 
     expect(markdown).toContain(
-      "pnpm dlx shadcn@latest add @alexandrejoly/literal-ui/input"
+      "pnpm dlx shadcn@latest add @alexandrejoly/literal-ui/typewriter"
     );
     expect(markdown).toContain("[ui-sdk](https://ui-sdk.dev)");
-    expect(markdown).toContain(code.demos[INPUT_DEMO.file]?.code);
+    expect(markdown).toContain(code.demos[TYPEWRITER_DEMO.file]?.code);
     expect(markdown).toContain(code.usage.imports.code);
     expect(markdown).toContain(code.usage.markup.code);
-    for (const example of INPUT_EXAMPLES) {
+    for (const example of TYPEWRITER_EXAMPLES) {
       expect(markdown).toContain(`### ${example.title}`);
       expect(markdown).toContain(example.description);
       expect(markdown).toContain(code.demos[example.file]?.code);
     }
-    for (const part of INPUT_API) {
+    for (const part of TYPEWRITER_API) {
       expect(markdown).toContain(`### ${part.name}`);
       expect(markdown).toContain(part.description);
       for (const prop of part.props) {
@@ -360,8 +364,8 @@ describe("markdownFor", () => {
     "/lab/literal-ui/carousel.md",
     "/lab/literal-ui/radio",
     "/lab/literal-ui/radio.md",
-    "/lab/literal-ui/input",
-    "/lab/literal-ui/input.md",
+    "/lab/literal-ui/typewriter",
+    "/lab/literal-ui/typewriter.md",
     "/lab/literal-ui/drawer",
     "/lab/literal-ui/drawer.md",
   ])("maps %s, with or without .md", async (path) => {
@@ -388,7 +392,7 @@ describe("markdownFor", () => {
       markdownFor("/lab/literal-ui/toast"),
       markdownFor("/lab/literal-ui/carousel"),
       markdownFor("/lab/literal-ui/radio"),
-      markdownFor("/lab/literal-ui/input"),
+      markdownFor("/lab/literal-ui/typewriter"),
       markdownFor("/lab/literal-ui/drawer"),
       ...SKILL_PAGE_NAMES.map((name) => markdownFor(`/skills/${name}`)),
     ]);

@@ -35,7 +35,7 @@ const paths = [
   "/lab/literal-ui/toast",
   "/lab/literal-ui/carousel",
   "/lab/literal-ui/radio",
-  "/lab/literal-ui/input",
+  "/lab/literal-ui/typewriter",
   "/lab/literal-ui/drawer",
   "/components",
   ...documentedItems(registry).map(({ name }) => `/components/${name}`),

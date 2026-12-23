@@ -1,4 +1,4 @@
-import { CARRIAGE, ROWS, SHEET, VIBRATOR } from "./input-frame";
+import { CARRIAGE, ROWS, SHEET, VIBRATOR } from "./typewriter-frame";
 
 export interface Cell {
   char: string;
@@ -19,7 +19,7 @@ export interface Pose {
   view: number;
 }
 
-export type InputEvent =
+export type TypewriterEvent =
   | {
       cell: number;
       char: string;
@@ -180,7 +180,7 @@ export interface Rig {
 
 export const createRig = (
   draw: (pose: Pose) => void,
-  emit: (event: InputEvent) => void,
+  emit: (event: TypewriterEvent) => void,
   pull: () => void
 ): Rig => {
   const sheet: Sheet = { lines: [[], []] };

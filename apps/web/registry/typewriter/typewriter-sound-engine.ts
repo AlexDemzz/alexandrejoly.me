@@ -1,5 +1,5 @@
-import type { InputEvent } from "./input-rig";
-import { inputSoundSamples } from "./input-sound-samples";
+import type { TypewriterEvent } from "./typewriter-rig";
+import { typewriterSoundSamples } from "./typewriter-sound-samples";
 
 const MARKER_SEARCH = 0.2;
 
@@ -58,9 +58,9 @@ const TAKES = {
   ],
 } as const satisfies Record<string, readonly (readonly [number, number])[]>;
 
-type InputSampleKind = keyof typeof TAKES;
+type TypewriterSampleKind = keyof typeof TAKES;
 
-type InputSamples = Record<InputSampleKind, readonly AudioBuffer[]>;
+type TypewriterSamples = Record<TypewriterSampleKind, readonly AudioBuffer[]>;
 
 const findMarker = (samples: Float32Array, rate: number): number => {
   const end = Math.min(samples.length, Math.round(MARKER_SEARCH * rate));
@@ -79,7 +79,7 @@ const findMarker = (samples: Float32Array, rate: number): number => {
 const cutSprite = (
   context: BaseAudioContext,
   sprite: AudioBuffer
-): InputSamples => {
+): TypewriterSamples => {
   const rate = sprite.sampleRate;
   const whole = sprite.getChannelData(0);
   const marker = findMarker(whole, rate);
@@ -90,27 +90,27 @@ const cutSprite = (
     buffer.copyToChannel(whole.subarray(from, from + length), 0);
     return buffer;
   };
-  const samples: Partial<Record<InputSampleKind, AudioBuffer[]>> = {};
+  const samples: Partial<Record<TypewriterSampleKind, AudioBuffer[]>> = {};
   for (const [kind, takes] of Object.entries(TAKES)) {
-    samples[kind as InputSampleKind] = takes.map(cut);
+    samples[kind as TypewriterSampleKind] = takes.map(cut);
   }
-  return samples as InputSamples;
+  return samples as TypewriterSamples;
 };
 
-export const loadInputSamples = async (
+export const loadTypewriterSamples = async (
   context: BaseAudioContext,
   signal: AbortSignal
-): Promise<InputSamples> => {
-  const response = await fetch(inputSoundSamples, { signal });
+): Promise<TypewriterSamples> => {
+  const response = await fetch(typewriterSoundSamples, { signal });
   const sprite = await context.decodeAudioData(await response.arrayBuffer());
   return cutSprite(context, sprite);
 };
 
-export type { InputSamples };
+export type { TypewriterSamples };
 
-export interface InputGraph {
+export interface TypewriterGraph {
   dispose: () => void;
-  hear: (event: InputEvent, at: number) => number;
+  hear: (event: TypewriterEvent, at: number) => number;
 }
 
 const MASTER = 0.8;
@@ -221,14 +221,14 @@ interface Shot {
 
 const createPlayer = (
   context: BaseAudioContext,
-  samples: InputSamples,
+  samples: TypewriterSamples,
   output: AudioNode
 ) => {
   const playing = new Set<AudioBufferSourceNode>();
-  const last = new Map<InputSampleKind, number>();
-  const startedAt = new Map<InputSampleKind, number>();
+  const last = new Map<TypewriterSampleKind, number>();
+  const startedAt = new Map<TypewriterSampleKind, number>();
 
-  const pick = (kind: InputSampleKind): AudioBuffer => {
+  const pick = (kind: TypewriterSampleKind): AudioBuffer => {
     const takes = samples[kind];
     let index = Math.floor(Math.random() * takes.length);
     if (takes.length > 1 && index === last.get(kind)) {
@@ -238,7 +238,7 @@ const createPlayer = (
     return takes[index];
   };
 
-  const play = (kind: InputSampleKind, at: number, shot: Shot = {}) => {
+  const play = (kind: TypewriterSampleKind, at: number, shot: Shot = {}) => {
     const since = Math.abs(at - (startedAt.get(kind) ?? -1));
     if (playing.size >= MAX_VOICES || since < SAME_INSTANT) {
       return at;
@@ -372,18 +372,18 @@ const createRun = (
   };
 };
 
-export const createInputGraph = (
+export const createTypewriterGraph = (
   context: BaseAudioContext,
-  samples: InputSamples,
+  samples: TypewriterSamples,
   destination: AudioNode = context.destination
-): InputGraph => {
+): TypewriterGraph => {
   const { input, nodes } = buildOutput(context, destination);
   const player = createPlayer(context, samples, input);
   const { play } = player;
   const run = createRun(context, samples.run[0], input);
   let blownAt = Number.NEGATIVE_INFINITY;
 
-  const hear = (event: InputEvent, at: number): number => {
+  const hear = (event: TypewriterEvent, at: number): number => {
     switch (event.type) {
       case "key": {
         if (event.name === SPACE_KEY) {

@@ -4,8 +4,8 @@ import type { ComponentType } from "react";
 
 import { windowedPoster } from "./carousel-window";
 import { windowedDrawerPoster } from "./drawer-window";
-import { windowedInputPoster } from "./input-window";
 import { windowedRadioPoster } from "./radio-window";
+import { windowedTypewriterPoster } from "./typewriter-window";
 
 /** What a piece's live view receives from its slot. */
 export interface LiveProps {
@@ -63,14 +63,15 @@ export const PIECES: readonly Piece[] = [
     to: "/lab/literal-ui/radio",
   },
   {
-    component: "Input",
-    Live: lazy(() => import("./input-live")),
+    component: "Typewriter",
+    Live: lazy(() => import("./typewriter-live")),
     poster: async () => {
-      const { inputPoster } = await import("@registry/input/input-poster");
-      return windowedInputPoster(inputPoster);
+      const { typewriterPoster } =
+        await import("@registry/typewriter/typewriter-poster");
+      return windowedTypewriterPoster(typewriterPoster);
     },
-    slug: "input",
-    to: "/lab/literal-ui/input",
+    slug: "typewriter",
+    to: "/lab/literal-ui/typewriter",
   },
   {
     component: "Drawer",

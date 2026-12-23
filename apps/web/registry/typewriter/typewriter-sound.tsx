@@ -3,9 +3,12 @@
 import { createContext, use, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
-import { useInputEvents } from "./input";
-import type { InputEvent } from "./input-rig";
-import type { InputGraph, InputSamples } from "./input-sound-engine";
+import { useTypewriterEvents } from "./typewriter";
+import type { TypewriterEvent } from "./typewriter-rig";
+import type {
+  TypewriterGraph,
+  TypewriterSamples,
+} from "./typewriter-sound-engine";
 
 const LEAD = 0.005;
 const LATE_MS = 400;
@@ -16,12 +19,12 @@ const WAKE_EVENTS = [
   "touchend",
 ] as const;
 
-type Subscribe = ReturnType<typeof useInputEvents>["subscribe"];
+type Subscribe = ReturnType<typeof useTypewriterEvents>["subscribe"];
 
 interface Player {
-  graph: InputGraph | null;
+  graph: TypewriterGraph | null;
   loading: boolean;
-  missed: { at: number; event: InputEvent }[];
+  missed: { at: number; event: TypewriterEvent }[];
   muted: boolean;
   unsubscribe: () => void;
 }
@@ -30,7 +33,7 @@ const page = {
   abort: new AbortController(),
   context: null as AudioContext | null,
   players: new Set<Player>(),
-  samples: null as Promise<InputSamples> | null,
+  samples: null as Promise<TypewriterSamples> | null,
 };
 
 const isOn = (player: Player) => !player.muted && !document.hidden;
@@ -46,14 +49,14 @@ const suspend = () => {
 const prepare = async (player: Player, context: AudioContext) => {
   player.loading = true;
   try {
-    const { createInputGraph, loadInputSamples } =
-      await import("./input-sound-engine");
-    page.samples ??= loadInputSamples(context, page.abort.signal);
+    const { createTypewriterGraph, loadTypewriterSamples } =
+      await import("./typewriter-sound-engine");
+    page.samples ??= loadTypewriterSamples(context, page.abort.signal);
     const samples = await page.samples;
     if (!page.players.has(player) || page.context !== context) {
       return;
     }
-    const graph = createInputGraph(context, samples);
+    const graph = createTypewriterGraph(context, samples);
     player.graph = graph;
     const now = performance.now();
     for (const { at, event } of player.missed) {
@@ -101,7 +104,7 @@ const onVisibility = () => {
   }
 };
 
-const hear = (player: Player, event: InputEvent) => {
+const hear = (player: Player, event: TypewriterEvent) => {
   const { context } = page;
   if (context === null || !isOn(player)) {
     return;
@@ -166,21 +169,23 @@ function disposePlayer(player: Player) {
   }
 }
 
-const InputAudioContext = createContext(false);
+const TypewriterAudioContext = createContext(false);
 
-function InputAudioProvider({
+function TypewriterAudioProvider({
   children,
   muted,
 }: {
   children: ReactNode;
   muted: boolean;
 }) {
-  return <InputAudioContext value={muted}>{children}</InputAudioContext>;
+  return (
+    <TypewriterAudioContext value={muted}>{children}</TypewriterAudioContext>
+  );
 }
 
-function InputAudio({ muted = false }: { muted?: boolean }) {
-  const { subscribe } = useInputEvents();
-  const silenced = muted || use(InputAudioContext);
+function TypewriterAudio({ muted = false }: { muted?: boolean }) {
+  const { subscribe } = useTypewriterEvents();
+  const silenced = muted || use(TypewriterAudioContext);
   const player = useRef<Player | null>(null);
 
   useEffect(() => {
@@ -207,4 +212,4 @@ function InputAudio({ muted = false }: { muted?: boolean }) {
   return null;
 }
 
-export { InputAudio, InputAudioProvider };
+export { TypewriterAudio, TypewriterAudioProvider };

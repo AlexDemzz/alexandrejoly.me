@@ -26,7 +26,7 @@ export const LAB_ITEM_NAMES = [
   "toast",
   "carousel",
   "radio",
-  "input",
+  "typewriter",
   "drawer",
 ] as const;
 

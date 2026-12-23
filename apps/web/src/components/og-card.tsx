@@ -7,12 +7,12 @@ import { DitherIcon } from "@/components/dither-icon";
 import { DrawerIcon } from "@/components/drawer-icon";
 import { FormulaIcon } from "@/components/formula-icon";
 import { Formula1Icon } from "@/components/formula1-icon";
-import { InputIcon } from "@/components/input-icon";
 import { LabIcon } from "@/components/lab-icon";
 import { LiteralIcon } from "@/components/literal-icon";
 import { RadioIcon } from "@/components/radio-icon";
 import { SkillIcon } from "@/components/skill-icon";
 import { ToastIcon } from "@/components/toast-icon";
+import { TypewriterIcon } from "@/components/typewriter-icon";
 import { WritingIcon } from "@/components/writing-icon";
 import { SITE } from "@/content";
 import type { Skill } from "@/content";
@@ -384,22 +384,22 @@ export const ArticleOgCard = ({ article }: { article: Article }) => (
   />
 );
 
-export const INPUT_CARD = {
+export const TYPEWRITER_CARD = {
   description:
     "A 3D portable typewriter, live: type, and a real input fills in.",
-  title: "Input",
+  title: "Typewriter",
 };
 
-/** The `/lab/literal-ui/input` card. */
-export const InputOgCard = () => (
+/** The `/lab/literal-ui/typewriter` card. */
+export const TypewriterOgCard = () => (
   <OgCardFrame
-    description={INPUT_CARD.description}
+    description={TYPEWRITER_CARD.description}
     media={
       <OgGlyphFrame className="size-32" scale="scale-500">
-        <InputIcon />
+        <TypewriterIcon />
       </OgGlyphFrame>
     }
-    title={INPUT_CARD.title}
+    title={TYPEWRITER_CARD.title}
   />
 );
 

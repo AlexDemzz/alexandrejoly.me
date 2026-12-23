@@ -258,40 +258,40 @@
  * Under 480 px the stage shows the item's crop, 980 px wide from 640 px down:
  * the same line falls 150 px down it.
  */
-[data-lab="input"] {
-  --input-wall-top: oklch(0.83 0.026 205);
-  --input-wall-mid: oklch(0.79 0.03 208);
-  --input-wall-bottom: oklch(0.755 0.032 210);
-  --input-wall-shade: oklch(0.35 0.04 220 / 0.09);
-  --input-desk-back: oklch(0.875 0.014 78);
-  --input-desk-front: oklch(0.925 0.012 82);
+[data-lab="typewriter"] {
+  --typewriter-wall-top: oklch(0.83 0.026 205);
+  --typewriter-wall-mid: oklch(0.79 0.03 208);
+  --typewriter-wall-bottom: oklch(0.755 0.032 210);
+  --typewriter-wall-shade: oklch(0.35 0.04 220 / 0.09);
+  --typewriter-desk-back: oklch(0.875 0.014 78);
+  --typewriter-desk-front: oklch(0.925 0.012 82);
 }
 
-[data-lab="input"] [data-input-desk] {
+[data-lab="typewriter"] [data-typewriter-desk] {
   container-type: inline-size;
 }
 
-[data-lab="input"]
-  [data-input-desk]
+[data-lab="typewriter"]
+  [data-typewriter-desk]
   [data-slot="preview"]
-  [data-slot="literal-input-stage"] {
+  [data-slot="literal-typewriter-stage"] {
   --literal-crop-fade: 0px;
 }
 
-[data-lab="input"] [data-input-desk] [data-slot="preview"] {
+[data-lab="typewriter"] [data-typewriter-desk] [data-slot="preview"] {
   --desk-inset: 24px;
   --desk-stage: min(100cqi - 2 * var(--desk-inset), 48rem);
   --desk-horizon: calc(var(--desk-inset) + var(--desk-stage) * 790 / 1980);
 
   background:
-    linear-gradient(to right, transparent 55%, var(--input-wall-shade)),
+    linear-gradient(to right, transparent 55%, var(--typewriter-wall-shade)),
     linear-gradient(
       to bottom,
-      var(--input-wall-top),
-      var(--input-wall-mid) calc(var(--desk-horizon) * 0.786),
-      var(--input-wall-bottom) var(--desk-horizon),
-      var(--input-desk-back) calc(var(--desk-horizon) + 3px),
-      var(--input-desk-front)
+      var(--typewriter-wall-top),
+      var(--typewriter-wall-mid) calc(var(--desk-horizon) * 0.786),
+      var(--typewriter-wall-bottom) var(--desk-horizon),
+      var(--typewriter-desk-back) calc(var(--desk-horizon) + 3px),
+      var(--typewriter-desk-front)
     );
 
   @media (width >= 40rem) {

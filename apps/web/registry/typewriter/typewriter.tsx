@@ -35,15 +35,15 @@ import {
   LINE_ABOVE,
   PRINT,
   PX_PER_METRE,
-} from "./input-frame";
-import { SHIFTED, createRig } from "./input-rig";
-import type { InputEvent, Pose } from "./input-rig";
-import type { FrameWindow, InputScene } from "./input-scene";
+} from "./typewriter-frame";
+import { SHIFTED, createRig } from "./typewriter-rig";
+import type { TypewriterEvent, Pose } from "./typewriter-rig";
+import type { FrameWindow, TypewriterScene } from "./typewriter-scene";
 
-import "./input-placeholder.css";
-import "./input.css";
+import "./typewriter-placeholder.css";
+import "./typewriter.css";
 
-type InputView = "live" | "loading" | "static";
+type TypewriterView = "live" | "loading" | "static";
 
 const CELLS = CARRIAGE.cells;
 const LEVER_TRAVEL = CARRIAGE.pitch * (CELLS - 1);
@@ -62,10 +62,10 @@ const webglAvailable = () => {
 
 const printed = (text: string) => [...text].slice(0, CELLS).join("");
 
-type Listener = (event: InputEvent) => void;
+type Listener = (event: TypewriterEvent) => void;
 
 function createStage() {
-  let scene: InputScene | null = null;
+  let scene: TypewriterScene | null = null;
   let frame: HTMLElement | null = null;
   let mark: HTMLElement | null = null;
   let lit = false;
@@ -115,7 +115,7 @@ function createStage() {
     () => onFrame()
   );
 
-  const show = (next: InputScene | null) => {
+  const show = (next: TypewriterScene | null) => {
     scene = next;
     rig.setTracking(next !== null && isCropped());
     if (frame) {
@@ -212,7 +212,7 @@ function createStage() {
 
 type StageController = ReturnType<typeof createStage>;
 
-interface InputContextValue {
+interface TypewriterContextValue {
   byHand: { current: boolean };
   clear: { current: HTMLButtonElement | null };
   controller: { current: InputController | null };
@@ -221,22 +221,24 @@ interface InputContextValue {
   stage: StageController;
 }
 
-const InputContext = createContext<InputContextValue | null>(null);
+const TypewriterContext = createContext<TypewriterContextValue | null>(null);
 
-function useInputContext() {
-  const context = use(InputContext);
+function useTypewriterContext() {
+  const context = use(TypewriterContext);
   if (!context) {
-    throw new Error("Input parts must be used within an InputGroup component");
+    throw new Error(
+      "Typewriter parts must be used within a Typewriter component"
+    );
   }
   return context;
 }
 
-function useInputEvents() {
-  const { stage } = useInputContext();
+function useTypewriterEvents() {
+  const { stage } = useTypewriterContext();
   return stage.events;
 }
 
-function InputGroup(props: ComponentProps<typeof SdkInputGroup>) {
+function Typewriter(props: ComponentProps<typeof SdkInputGroup>) {
   const [stage] = useState(createStage);
   const field = useRef<HTMLInputElement | null>(null);
   const clear = useRef<HTMLButtonElement | null>(null);
@@ -256,9 +258,11 @@ function InputGroup(props: ComponentProps<typeof SdkInputGroup>) {
   }, [stage]);
 
   return (
-    <InputContext value={{ byHand, clear, controller, field, leave, stage }}>
-      <SdkInputGroup data-slot="literal-input" {...props} />
-    </InputContext>
+    <TypewriterContext
+      value={{ byHand, clear, controller, field, leave, stage }}
+    >
+      <SdkInputGroup data-slot="literal-typewriter" {...props} />
+    </TypewriterContext>
   );
 }
 
@@ -267,13 +271,13 @@ function startScene(
   frame: HTMLElement,
   hooks: {
     onLost: () => void;
-    onReady: (scene: InputScene) => void;
+    onReady: (scene: TypewriterScene) => void;
     onUnavailable: () => void;
   }
 ) {
   let disposed = false;
-  let scene: InputScene | null = null;
-  let made: InputScene | null = null;
+  let scene: TypewriterScene | null = null;
+  let made: TypewriterScene | null = null;
 
   const resize = new ResizeObserver(() => {
     if (scene) {
@@ -287,11 +291,11 @@ function startScene(
         hooks.onUnavailable();
         return;
       }
-      const { createInputScene } = await import("./input-scene");
+      const { createTypewriterScene } = await import("./typewriter-scene");
       if (disposed) {
         return;
       }
-      made = await createInputScene(canvas, {
+      made = await createTypewriterScene(canvas, {
         onContextLost: () => {
           scene = null;
           hooks.onLost();
@@ -321,14 +325,14 @@ function startScene(
   };
 }
 
-function InputCanvas({
+function TypewriterCanvas({
   onLost,
   onReady,
   onRestored,
   onUnavailable,
 }: {
   onLost: () => void;
-  onReady: (scene: InputScene) => void;
+  onReady: (scene: TypewriterScene) => void;
   onRestored: () => void;
   onUnavailable: () => void;
 }) {
@@ -347,7 +351,11 @@ function InputCanvas({
     };
   }, [onLost, onReady, onRestored, onUnavailable]);
   return (
-    <canvas aria-hidden="true" data-slot="literal-input-canvas" ref={canvas} />
+    <canvas
+      aria-hidden="true"
+      data-slot="literal-typewriter-canvas"
+      ref={canvas}
+    />
   );
 }
 
@@ -369,21 +377,21 @@ const FRAME_BOXES = {
   "--print-y": PRINT.y,
 };
 
-function InputStage({
+function TypewriterStage({
   children,
   crop = true,
   ...props
 }: ComponentProps<"div"> & { crop?: boolean }) {
-  const { field, stage } = useInputContext();
-  const [view, setView] = useState<InputView>("loading");
+  const { field, stage } = useTypewriterContext();
+  const [view, setView] = useState<TypewriterView>("loading");
   const [generation, setGeneration] = useState(0);
   const [poster, setPoster] = useState<string | null>(null);
   useEffect(() => {
     let current = true;
     const show = async () => {
-      const { inputPoster } = await import("./input-poster");
+      const { typewriterPoster } = await import("./typewriter-poster");
       if (current) {
-        setPoster(inputPoster);
+        setPoster(typewriterPoster);
       }
     };
     void show().catch(() => null);
@@ -411,7 +419,7 @@ function InputStage({
     setView("loading");
   }, [stage]);
   const onReady = useCallback(
-    (scene: InputScene) => {
+    (scene: TypewriterScene) => {
       stage.show(scene);
       setView("live");
     },
@@ -423,7 +431,7 @@ function InputStage({
   return (
     <div
       data-crop={crop ? "" : undefined}
-      data-slot="literal-input-stage"
+      data-slot="literal-typewriter-stage"
       data-view={view}
       {...mergeProps(
         {
@@ -433,7 +441,7 @@ function InputStage({
             if (
               target instanceof Element &&
               !target.closest(
-                '[data-literal-input="lever"], [data-literal-input="key"]'
+                '[data-literal-typewriter="lever"], [data-literal-typewriter="key"]'
               )
             ) {
               field.current?.focus({ preventScroll: true });
@@ -447,7 +455,7 @@ function InputStage({
       )}
     >
       {view !== "live" && (
-        <div data-slot="literal-input-poster">
+        <div data-slot="literal-typewriter-poster">
           {poster && (
             <img
               alt=""
@@ -459,16 +467,21 @@ function InputStage({
           )}
         </div>
       )}
-      <InputCanvas
+      <TypewriterCanvas
         key={generation}
         onLost={onLost}
         onReady={onReady}
         onRestored={onRestored}
         onUnavailable={onUnavailable}
       />
-      <span aria-hidden="true" data-literal-input="text" ref={text} />
-      <span aria-hidden="true" data-literal-input="mark" hidden ref={mark} />
-      <InputKeys />
+      <span aria-hidden="true" data-literal-typewriter="text" ref={text} />
+      <span
+        aria-hidden="true"
+        data-literal-typewriter="mark"
+        hidden
+        ref={mark}
+      />
+      <TypewriterKeys />
       {children}
     </div>
   );
@@ -493,8 +506,8 @@ const isFull = (element: HTMLInputElement) => {
   return element.value.length - (end - start) >= element.maxLength;
 };
 
-function InputKeys() {
-  const { byHand, controller, field, stage } = useInputContext();
+function TypewriterKeys() {
+  const { byHand, controller, field, stage } = useTypewriterContext();
   const shift = useRef<{ lock: boolean; once: string | null }>({
     lock: false,
     once: null,
@@ -597,10 +610,10 @@ function InputKeys() {
   };
 
   return (
-    <div aria-hidden="true" data-literal-input="keys">
+    <div aria-hidden="true" data-literal-typewriter="keys">
       {KEYS.map(({ char, h, name, w, x, y }) => (
         <Button
-          data-literal-input="key"
+          data-literal-typewriter="key"
           data-name={name}
           key={name}
           onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
@@ -655,7 +668,7 @@ const DEAD_ACCENT = /^[\^¨`´~ˆ˜]$/u;
 
 type SdkInputProps = ComponentProps<typeof SdkInput>;
 
-function Input({
+function TypewriterInput({
   controller: given,
   maxLength,
   onKeyDown,
@@ -668,7 +681,7 @@ function Input({
     field,
     leave,
     stage,
-  } = useInputContext();
+  } = useTypewriterContext();
   const [own] = useState(createInputController);
   const controller = given ?? own;
   useLayoutEffect(() => {
@@ -873,7 +886,7 @@ function Input({
     <SdkInput
       autoComplete="off"
       controller={controller}
-      data-literal-input="field"
+      data-literal-typewriter="field"
       maxLength={Math.min(maxLength ?? CELLS, CELLS)}
       spellCheck={false}
       {...mergeProps(
@@ -959,11 +972,11 @@ function Input({
   );
 }
 
-function InputClear({
+function TypewriterClear({
   "aria-label": label = "Clear line",
   ...props
 }: ComponentProps<typeof SdkInputClear>) {
-  const { clear, field, leave, stage } = useInputContext();
+  const { clear, field, leave, stage } = useTypewriterContext();
   const drag = useRef<{
     id: number;
     held: boolean;
@@ -981,7 +994,7 @@ function InputClear({
 
   return (
     <div
-      data-literal-input="lever"
+      data-literal-typewriter="lever"
       onClickCapture={(event) => {
         if (clear.current?.dataset.allow !== undefined) {
           return;
@@ -1077,5 +1090,11 @@ function InputClear({
   );
 }
 
-export { Input, InputClear, InputGroup, InputStage, useInputEvents };
-export type { InputEvent };
+export {
+  Typewriter,
+  TypewriterClear,
+  TypewriterInput,
+  TypewriterStage,
+  useTypewriterEvents,
+};
+export type { TypewriterEvent };

@@ -1,12 +1,12 @@
 import { SpeakerHighIcon, SpeakerSlashIcon } from "@phosphor-icons/react";
-import { InputAudioProvider } from "@registry/input/input-sound";
+import { TypewriterAudioProvider } from "@registry/typewriter/typewriter-sound";
 import { useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 
 import { PreviewToggle } from "@/components/docs/component-preview";
 
 /** The visitor's Sound choice for every typewriter preview: on until they turn it off, then remembered. */
-const SOUND_KEY = "input-sound";
+const SOUND_KEY = "typewriter-sound";
 
 const listeners = new Set<() => void>();
 let soundOn: boolean | null = null;
@@ -56,15 +56,17 @@ const useSound = () =>
 
 /**
  * Mutes every typewriter on the page while the visitor's Sound choice is off,
- * through the registry's own `InputAudioProvider`: the demos mount a plain
- * `InputAudio`, so their code never carries the docs' toggle.
+ * through the registry's own `TypewriterAudioProvider`: the demos mount a plain
+ * `TypewriterAudio`, so their code never carries the docs' toggle.
  */
-export const InputSoundScope = ({ children }: { children: ReactNode }) => (
-  <InputAudioProvider muted={!useSound()}>{children}</InputAudioProvider>
+export const TypewriterSoundScope = ({ children }: { children: ReactNode }) => (
+  <TypewriterAudioProvider muted={!useSound()}>
+    {children}
+  </TypewriterAudioProvider>
 );
 
 /** The preview's Sound toggle, drawn by ComponentPreview over a typewriter demo. Every toggle shares the one choice. */
-export const InputSoundChrome = () => {
+export const TypewriterSoundChrome = () => {
   const on = useSound();
   return (
     <PreviewToggle label="Sound" onPressedChange={setSound} pressed={on}>

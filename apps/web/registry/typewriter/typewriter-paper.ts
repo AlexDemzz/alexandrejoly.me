@@ -8,8 +8,8 @@ import {
   SRGBColorSpace,
 } from "three";
 
-import { PLATEN, SHEET } from "./input-frame";
-import type { Cell, Sheet } from "./input-rig";
+import { PLATEN, SHEET } from "./typewriter-frame";
+import type { Cell, Sheet } from "./typewriter-rig";
 
 const PX_PER_MM = 5;
 const PX_PER_M = PX_PER_MM * 1000;
@@ -33,7 +33,7 @@ const PAPER = "rgb(244 240 230)";
 const INK = [26, 26, 31] as const;
 const COVER = "rgb(249 248 243)";
 const FIBRES = 2400;
-const FONT_FAMILY = "LiteralInputType";
+const FONT_FAMILY = "LiteralTypewriterType";
 
 const AXIS_DEPTH = -PLATEN.axis[2];
 const AXIS_HEIGHT = PLATEN.axis[1];

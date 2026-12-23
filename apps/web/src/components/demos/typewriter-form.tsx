@@ -1,14 +1,14 @@
 import { Button } from "@portfolio/ui/components/button";
 import {
-  Input,
-  InputClear,
-  InputGroup,
-  InputStage,
-} from "@registry/input/input";
-import { InputAudio } from "@registry/input/input-sound";
+  Typewriter,
+  TypewriterClear,
+  TypewriterInput,
+  TypewriterStage,
+} from "@registry/typewriter/typewriter";
+import { TypewriterAudio } from "@registry/typewriter/typewriter-sound";
 import { useState } from "react";
 
-export const InputForm = () => {
+export const TypewriterForm = () => {
   const [guests, setGuests] = useState<string[]>([]);
 
   return (
@@ -23,18 +23,18 @@ export const InputForm = () => {
         event.currentTarget.reset();
       }}
     >
-      <InputGroup>
-        <InputStage>
-          <Input
+      <Typewriter>
+        <TypewriterStage>
+          <TypewriterInput
             aria-label="Guest name"
             name="guest"
             placeholder="Sign the guest book"
             required
           />
-          <InputClear />
-        </InputStage>
-        <InputAudio />
-      </InputGroup>
+          <TypewriterClear />
+        </TypewriterStage>
+        <TypewriterAudio />
+      </Typewriter>
       <div className="flex items-center gap-3">
         <Button type="submit">Sign</Button>
         <output className="text-muted-foreground min-w-0 truncate text-sm">

@@ -1,4 +1,4 @@
-[data-slot="literal-input-stage"] {
+[data-slot="literal-typewriter-stage"] {
   --u: calc(100cqi / var(--frame-w));
   --ox: 0;
   --oy: 0;
@@ -9,7 +9,7 @@
   --literal-crop-fade: 20px;
 
   position: relative;
-  container: literal-input / inline-size;
+  container: literal-typewriter / inline-size;
   cursor: default;
 
   &::before {
@@ -25,20 +25,20 @@
   }
 }
 
-@container literal-input (width < 480px) {
-  [data-slot="literal-input-stage"][data-crop]::before {
+@container literal-typewriter (width < 480px) {
+  [data-slot="literal-typewriter-stage"][data-crop]::before {
     aspect-ratio: var(--crop-w) / var(--crop-h);
   }
 
-  [data-slot="literal-input-stage"][data-crop]::after,
-  [data-slot="literal-input-stage"][data-crop] > * {
+  [data-slot="literal-typewriter-stage"][data-crop]::after,
+  [data-slot="literal-typewriter-stage"][data-crop] > * {
     --u: calc(100cqi / var(--crop-w));
     --ox: calc(var(--crop-x) + var(--view, 0));
     --oy: var(--crop-y);
   }
 
-  [data-crop] > [data-slot="literal-input-poster"],
-  [data-crop] > [data-slot="literal-input-canvas"] {
+  [data-crop] > [data-slot="literal-typewriter-poster"],
+  [data-crop] > [data-slot="literal-typewriter-canvas"] {
     mask-image: linear-gradient(
       to right,
       transparent,
@@ -49,12 +49,12 @@
   }
 }
 
-[data-slot="literal-input-stage"][data-busy] {
+[data-slot="literal-typewriter-stage"][data-busy] {
   cursor: progress;
 }
 
-[data-slot="literal-input-poster"],
-[data-slot="literal-input-canvas"] {
+[data-slot="literal-typewriter-poster"],
+[data-slot="literal-typewriter-canvas"] {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -62,7 +62,7 @@
   pointer-events: none;
 }
 
-[data-slot="literal-input-poster"] {
+[data-slot="literal-typewriter-poster"] {
   overflow: clip;
 
   &:not(:has(img)) {
@@ -87,7 +87,7 @@
   }
 }
 
-[data-slot="literal-input-canvas"] {
+[data-slot="literal-typewriter-canvas"] {
   opacity: 0;
 
   [data-view="live"] > & {
@@ -95,7 +95,7 @@
   }
 }
 
-[data-literal-input="field"] {
+[data-literal-typewriter="field"] {
   position: absolute;
   top: calc((var(--print-y) - var(--oy) - 150) * var(--u));
   left: calc((var(--print-x) - 510) * var(--u));
@@ -120,7 +120,7 @@
     color: transparent;
   }
 
-  @container literal-input (width < 480px) {
+  @container literal-typewriter (width < 480px) {
     [data-crop] > & {
       left: 0;
       inline-size: 100%;
@@ -128,7 +128,7 @@
   }
 }
 
-[data-literal-input="text"] {
+[data-literal-typewriter="text"] {
   position: absolute;
   top: calc((var(--print-y) - var(--oy)) * var(--u));
   left: calc((var(--print-x) - var(--ox) - var(--pitch) / 2) * var(--u));
@@ -154,7 +154,7 @@
   }
 }
 
-[data-literal-input="mark"] {
+[data-literal-typewriter="mark"] {
   position: absolute;
   top: calc((var(--print-y) - var(--oy)) * var(--u));
   left: calc(
@@ -177,7 +177,7 @@
   }
 }
 
-[data-slot="literal-input-stage"][data-keyboard]:not(
+[data-slot="literal-typewriter-stage"][data-keyboard]:not(
     [data-view="live"]
   )::after {
   position: absolute;
@@ -195,14 +195,14 @@
   pointer-events: none;
 }
 
-[data-literal-input="keys"] {
+[data-literal-typewriter="keys"] {
   position: absolute;
   inset: 0;
   overflow: clip;
   pointer-events: none;
 }
 
-[data-literal-input="key"] {
+[data-literal-typewriter="key"] {
   position: absolute;
   top: calc((var(--box-y) - var(--oy)) * var(--u));
   left: calc((var(--box-x) - var(--ox)) * var(--u));
@@ -223,14 +223,14 @@
 }
 
 @media (pointer: coarse) {
-  @container literal-input (width < 610px) {
-    [data-literal-input="key"] {
+  @container literal-typewriter (width < 610px) {
+    [data-literal-typewriter="key"] {
       pointer-events: none;
     }
   }
 }
 
-[data-literal-input="lever"] {
+[data-literal-typewriter="lever"] {
   position: absolute;
   top: calc((var(--lever-y) - var(--oy)) * var(--u));
   left: calc((var(--lever-x) - var(--ox)) * var(--u));
@@ -272,6 +272,6 @@
   }
 }
 
-[data-literal-input="lever"]:not(:has([data-slot="input-clear"])) {
+[data-literal-typewriter="lever"]:not(:has([data-slot="input-clear"])) {
   cursor: default;
 }
