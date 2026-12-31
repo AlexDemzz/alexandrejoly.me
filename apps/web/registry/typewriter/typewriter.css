@@ -1,20 +1,13 @@
 [data-slot="literal-typewriter-stage"] {
   --u: calc(100cqi / var(--frame-w));
-  --ox: 0;
-  --oy: 0;
   --literal-focus: oklch(0.45 0.16 250);
   --literal-ring: max(2px, calc(5 * var(--u))) solid transparent;
   --literal-ring-offset: calc(6 * var(--u));
   --literal-target: 44px;
-  --literal-crop-fade: 20px;
 
   position: relative;
-  container: literal-typewriter / inline-size;
+  container-type: inline-size;
   cursor: default;
-
-  &[data-crop] {
-    overflow: clip;
-  }
 
   &::before {
     display: block;
@@ -22,33 +15,8 @@
     content: "";
   }
 
-  &:not([data-view="live"])::after,
   &:not([data-view="live"]) > * {
     --carriage: 0;
-  }
-}
-
-@container literal-typewriter (width < 480px) {
-  [data-slot="literal-typewriter-stage"][data-crop]::before {
-    aspect-ratio: var(--crop-w) / var(--crop-h);
-  }
-
-  [data-slot="literal-typewriter-stage"][data-crop]::after,
-  [data-slot="literal-typewriter-stage"][data-crop] > * {
-    --u: calc(100cqi / var(--crop-w));
-    --ox: var(--crop-x);
-    --oy: var(--crop-y);
-  }
-
-  [data-crop] > [data-slot="literal-typewriter-poster"],
-  [data-crop] > [data-slot="literal-typewriter-canvas"] {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black var(--literal-crop-fade),
-      black calc(100% - var(--literal-crop-fade)),
-      transparent
-    );
   }
 }
 
@@ -69,11 +37,7 @@
   overflow: clip;
 
   &:not(:has(img)) {
-    background: var(--literal-placeholder) no-repeat;
-    background-position: calc(var(--ox) * var(--u) * -1)
-      calc(var(--oy) * var(--u) * -1);
-    background-size: calc(var(--frame-w) * var(--u))
-      calc(var(--frame-h) * var(--u));
+    background: var(--literal-placeholder) 0 0 / 100% 100% no-repeat;
   }
 
   [data-view="live"] > & {
@@ -82,11 +46,9 @@
 
   img {
     position: absolute;
-    top: calc(var(--oy) * var(--u) * -1);
-    left: calc(var(--ox) * var(--u) * -1);
-    inline-size: calc(var(--frame-w) * var(--u));
-    max-inline-size: none;
-    block-size: calc(var(--frame-h) * var(--u));
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
   }
 }
 
@@ -100,7 +62,7 @@
 
 [data-literal-typewriter="field"] {
   position: absolute;
-  top: calc((var(--print-y) - var(--oy) - 150) * var(--u));
+  top: calc((var(--print-y) - 150) * var(--u));
   left: calc((var(--print-x) - 510) * var(--u));
   inline-size: calc(910 * var(--u));
   block-size: max(calc(190 * var(--u)), var(--literal-target));
@@ -113,7 +75,6 @@
   caret-color: transparent;
   outline: none;
   cursor: text;
-  touch-action: pan-y;
 
   &::selection {
     background: transparent;
@@ -123,21 +84,12 @@
   &::placeholder {
     color: transparent;
   }
-
-  @container literal-typewriter (width < 480px) {
-    [data-crop] > & {
-      top: 0;
-      left: 0;
-      inline-size: 100%;
-      block-size: calc((var(--print-y) - var(--oy) + 40) * var(--u));
-    }
-  }
 }
 
 [data-literal-typewriter="text"] {
   position: absolute;
-  top: calc((var(--print-y) - var(--oy)) * var(--u));
-  left: calc((var(--print-x) - var(--ox) - var(--pitch) / 2) * var(--u));
+  top: calc(var(--print-y) * var(--u));
+  left: calc((var(--print-x) - var(--pitch) / 2) * var(--u));
   block-size: 1em;
   color: oklch(0.25 0.01 260);
   font-family: "Courier Prime", "Courier New", ui-monospace, monospace;
@@ -162,9 +114,9 @@
 
 [data-literal-typewriter="mark"] {
   position: absolute;
-  top: calc((var(--print-y) - var(--oy)) * var(--u));
+  top: calc(var(--print-y) * var(--u));
   left: calc(
-    (var(--print-x) - var(--ox) + var(--carriage, 0) + (var(--from) - 0.5) *
+    (var(--print-x) + var(--carriage, 0) + (var(--from) - 0.5) *
         var(--pitch)) *
       var(--u)
   );
@@ -187,8 +139,8 @@
     [data-view="live"]
   )::after {
   position: absolute;
-  top: calc((var(--print-y) - var(--oy)) * var(--u));
-  left: calc((var(--print-x) - var(--ox)) * var(--u));
+  top: calc(var(--print-y) * var(--u));
+  left: calc(var(--print-x) * var(--u));
   inline-size: calc(460 * var(--u));
   block-size: calc(300 * var(--u));
   background: radial-gradient(
@@ -210,8 +162,8 @@
 
 [data-literal-typewriter="key"] {
   position: absolute;
-  top: calc((var(--box-y) - var(--oy)) * var(--u));
-  left: calc((var(--box-x) - var(--ox)) * var(--u));
+  top: calc(var(--box-y) * var(--u));
+  left: calc(var(--box-x) * var(--u));
   inline-size: calc(var(--box-w) * var(--u));
   block-size: calc(var(--box-h) * var(--u));
   padding: 0;
@@ -245,8 +197,8 @@
 
 [data-literal-typewriter="lever"] {
   position: absolute;
-  top: calc((var(--lever-y) - var(--oy)) * var(--u));
-  left: calc((var(--lever-x) - var(--ox)) * var(--u));
+  top: calc(var(--lever-y) * var(--u));
+  left: calc(var(--lever-x) * var(--u));
   inline-size: calc(var(--lever-w) * var(--u));
   block-size: calc(var(--lever-h) * var(--u));
   translate: calc(var(--carriage, 0) * var(--lever-run) * var(--u)) 0;
@@ -282,19 +234,6 @@
     &:focus-visible {
       outline-color: var(--literal-focus);
     }
-  }
-}
-
-@container literal-typewriter (width < 480px) {
-  [data-crop] > [data-literal-typewriter="lever"]:has(:focus-visible) {
-    left: max(
-      calc(
-        (var(--lever-x) - var(--ox) + var(--carriage, 0) * var(--lever-run)) *
-          var(--u)
-      ),
-      12px
-    );
-    translate: none;
   }
 }
 

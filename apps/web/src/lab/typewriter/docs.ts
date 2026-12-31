@@ -47,15 +47,7 @@ export const TYPEWRITER_API: ApiPart[] = [
       "The typewriter in 3D, with the controls laid over its parts. A still picture stands in until the scene loads. Without WebGL 2 the picture stays, and the line you type is drawn on its paper. The machine's own keys type too, by mouse or by touch, and a tap on the paper opens the device's keyboard. They are hidden from screen readers, since a keyboard types in the `TypewriterInput` directly. A line runs left to right in every writing direction, so the stage sets `dir` to `ltr`.",
     extends: { name: "div" },
     name: "TypewriterStage",
-    props: [
-      {
-        default: "true",
-        description:
-          "Closes in on the keyboard and the line while the stage is narrower than 480px, so the keys are wide enough for a finger. Set it to `false` to show the whole machine at every width.",
-        name: "crop",
-        type: "boolean",
-      },
-    ],
+    props: [],
   },
   {
     description:
@@ -80,7 +72,7 @@ export const TYPEWRITER_API: ApiPart[] = [
   },
   {
     description:
-      "The carriage return lever. Press it, or drag it to the right, to clear the line and start a new one. On a touch screen, swiping the paper to the right does the same. As with the UI SDK `InputClear` under it, the button is there only while the line has text.",
+      "The carriage return lever. Press it, or drag it to the right, to clear the line and start a new one. As with the UI SDK `InputClear` under it, the button is there only while the line has text.",
     extends: { href: `${UI_SDK}/input`, name: "UI SDK InputClear" },
     name: "TypewriterClear",
     props: [

@@ -61,15 +61,7 @@ export const DRAWER_API: ApiPart[] = [
       "The register in 3D, with the controls laid over its parts. The triggers and the content go inside it. A still picture stands in until the scene loads. Without WebGL 2 the picture stays, and the sheet slides out over it. The drawer shows in the stage, not above the page, so it scrolls with it.",
     extends: { name: "div" },
     name: "DrawerStage",
-    props: [
-      {
-        default: "true",
-        description:
-          "Closes in on the register while the stage is narrower than 480px, so its keys stay large enough to tap. Set it to `false` to show the whole machine at every width.",
-        name: "crop",
-        type: "boolean",
-      },
-    ],
+    props: [],
   },
   {
     description:

@@ -62,7 +62,7 @@ const DrawerLive = ({ active }: LiveProps) => {
         data-open={open ? "" : undefined}
       >
         <Drawer open={open}>
-          <DrawerStage crop={false}>
+          <DrawerStage>
             <DrawerContent>
               <DrawerHeader>
                 <DrawerTitle className="text-xs">No sale</DrawerTitle>

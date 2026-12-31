@@ -209,7 +209,9 @@
  * registry item paints nothing behind it. The sideboard meets the wall 4 cm
  * behind the cabinet's back, where the item's camera puts it: 730 px down the
  * item's frame (1540 wide; its stage is the Preview's inner width, at most
- * 48rem). The whole cabinet and its contact shadow sit on the sideboard.
+ * 48rem). The whole cabinet and its contact shadow sit on the sideboard. A
+ * narrow preview drops its padding and lets the frame's empty margins run past
+ * its edges, so the keys are wide enough for a finger.
  */
 [data-lab="radio"] {
   --radio-wall-top: oklch(0.93 0.016 83);
@@ -226,10 +228,8 @@
 
 [data-lab="radio"] [data-radio-shelf] [data-slot="preview"] {
   --shelf-inset: 24px;
-  --shelf-horizon: calc(
-    var(--shelf-inset) + min(100cqi - 2 * var(--shelf-inset), 48rem) * 730 /
-      1540
-  );
+  --shelf-stage: min(100cqi - 2 * var(--shelf-inset), 48rem);
+  --shelf-horizon: calc(var(--shelf-inset) + var(--shelf-stage) * 730 / 1540);
 
   background:
     linear-gradient(to right, transparent 55%, var(--radio-wall-shade)) top /
@@ -246,6 +246,24 @@
   @media (width >= 40rem) {
     --shelf-inset: 40px;
   }
+
+  @container (width < 528px) {
+    --shelf-inset: 0px;
+    --shelf-stage: 120cqi;
+
+    padding: 0;
+    overflow: clip;
+  }
+}
+
+[data-lab="radio"]
+  [data-radio-shelf]
+  [data-slot="preview"]
+  [data-slot="literal-radio-stage"] {
+  @container (width < 528px) {
+    inline-size: var(--shelf-stage);
+    margin-inline: calc((100% - var(--shelf-stage)) / 2);
+  }
 }
 
 /*
@@ -254,9 +272,8 @@
  * registry item paints nothing behind it. The desk meets the wall 18 cm behind
  * the case's back, where the item's camera puts it: 790 px down the item's
  * frame, clear of the platen's knobs (1980 wide; its stage is the Preview's inner width, at most 48rem).
- * A narrow preview drops its padding, so the machine runs to the card's edges.
- * Under 480 px the stage shows the item's crop, 1060 px wide from 540 px down:
- * the same line falls 250 px down it.
+ * A narrow preview drops its padding and lets the frame's empty margins run
+ * past its edges: the whole machine shows, at every place of its carriage.
  */
 [data-lab="typewriter"] {
   --typewriter-wall-top: oklch(0.83 0.026 205);
@@ -269,13 +286,6 @@
 
 [data-lab="typewriter"] [data-typewriter-desk] {
   container-type: inline-size;
-}
-
-[data-lab="typewriter"]
-  [data-typewriter-desk]
-  [data-slot="preview"]
-  [data-slot="literal-typewriter-stage"] {
-  --literal-crop-fade: 0px;
 }
 
 [data-lab="typewriter"] [data-typewriter-desk] [data-slot="preview"] {
@@ -300,12 +310,20 @@
 
   @container (width < 528px) {
     --desk-inset: 0px;
+    --desk-stage: 113cqi;
 
     padding: 0;
+    overflow: clip;
   }
+}
 
-  @container (width < 480px) {
-    --desk-horizon: calc(var(--desk-stage) * 250 / 1060);
+[data-lab="typewriter"]
+  [data-typewriter-desk]
+  [data-slot="preview"]
+  [data-slot="literal-typewriter-stage"] {
+  @container (width < 528px) {
+    inline-size: var(--desk-stage);
+    margin-inline: calc((100% - var(--desk-stage)) / 2);
   }
 }
 
@@ -316,19 +334,11 @@
  * from the item's own camera so its boards run under the register. It reaches
  * 700 px past the item's frame on each side and 300 px above and below
  * (1560 wide; its stage is the Preview's inner width, at most 36rem). A narrow
- * preview drops its padding, so the register runs to the card's edges. Under
- * 480 px the stage shows the item's crop, 1160 px wide from 200 px in and
- * 60 px down.
+ * preview drops its padding and lets the frame's empty margins run past its
+ * edges, so the whole register shows as large as it fits.
  */
 [data-lab="drawer"] [data-drawer-counter] {
   container-type: inline-size;
-}
-
-[data-lab="drawer"]
-  [data-drawer-counter]
-  [data-slot="preview"]
-  [data-slot="literal-drawer-stage"] {
-  --literal-crop-fade: 0px;
 }
 
 [data-lab="drawer"] [data-drawer-counter] [data-slot="preview"] {
@@ -352,14 +362,20 @@
 
   @container (width < 528px) {
     --counter-inset: 0px;
+    --counter-stage: 112cqi;
 
     padding: 0;
+    overflow: clip;
   }
+}
 
-  @container (width < 480px) {
-    --counter-u: calc(var(--counter-stage) / 1160);
-    --counter-x: -900;
-    --counter-y: -360;
+[data-lab="drawer"]
+  [data-drawer-counter]
+  [data-slot="preview"]
+  [data-slot="literal-drawer-stage"] {
+  @container (width < 528px) {
+    inline-size: var(--counter-stage);
+    margin-inline: calc((100% - var(--counter-stage)) / 2);
   }
 }
 

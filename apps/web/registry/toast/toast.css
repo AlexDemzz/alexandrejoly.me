@@ -234,6 +234,16 @@
   [data-slot="literal-toast-stage"][data-keyboard] &:focus-visible {
     outline-color: var(--literal-focus);
   }
+
+  &::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: min(0px, max(50% - 22px, -42 * var(--u)));
+    inline-size: max(100%, 44px);
+    block-size: max(100%, 44px);
+    translate: 0 -50%;
+    content: "";
+  }
 }
 
 [data-literal-toast="lever"] {
@@ -269,6 +279,16 @@
     [data-slot="literal-toast-stage"][data-keyboard] &:has(:focus-visible) {
       outline-color: var(--literal-focus);
     }
+
+    &::after {
+      position: absolute;
+      inset-block-end: calc(-10 * var(--u));
+      inset-inline-start: 50%;
+      inline-size: max(100%, 44px);
+      block-size: max(100% + 10 * var(--u), 44px);
+      translate: -50% 0;
+      content: "";
+    }
   }
 
   &[data-dragging] [data-slot="slider-thumb"] {
@@ -297,10 +317,14 @@
 
   [data-slot="slider-control"] {
     position: absolute;
-    inset: 0;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
     display: grid;
     place-items: center;
+    inline-size: max(100%, 44px);
+    block-size: max(100%, 44px);
     border-radius: 50%;
+    translate: -50% -50%;
     cursor: ns-resize;
     touch-action: none;
   }

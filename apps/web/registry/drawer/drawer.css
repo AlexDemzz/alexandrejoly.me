@@ -1,16 +1,13 @@
 [data-slot="literal-drawer-stage"] {
   --u: calc(100cqi / var(--frame-w));
-  --ox: 0;
-  --oy: 0;
   --literal-focus: oklch(0.62 0.17 250);
   --literal-focus-front: oklch(0.97 0.02 88);
   --literal-ink: oklch(0.32 0.012 70);
   --literal-paper: oklch(0.965 0.02 88);
   --literal-target: 44px;
-  --literal-crop-fade: 20px;
 
   position: relative;
-  container: literal-drawer / inline-size;
+  container-type: inline-size;
   cursor: default;
   isolation: isolate;
 
@@ -18,29 +15,6 @@
     display: block;
     aspect-ratio: var(--frame-w) / var(--frame-h);
     content: "";
-  }
-}
-
-@container literal-drawer (width < 480px) {
-  [data-slot="literal-drawer-stage"][data-crop]::before {
-    aspect-ratio: var(--crop-w) / var(--crop-h);
-  }
-
-  [data-slot="literal-drawer-stage"][data-crop] > * {
-    --u: calc(100cqi / var(--crop-w));
-    --ox: var(--crop-x);
-    --oy: var(--crop-y);
-  }
-
-  [data-crop] > [data-slot="literal-drawer-poster"],
-  [data-crop] > [data-slot="literal-drawer-canvas"] {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black var(--literal-crop-fade),
-      black calc(100% - var(--literal-crop-fade)),
-      transparent
-    );
   }
 }
 
@@ -57,20 +31,14 @@
   overflow: clip;
 
   &:not(:has(img)) {
-    background: var(--literal-placeholder) no-repeat;
-    background-position: calc(var(--ox) * var(--u) * -1)
-      calc(var(--oy) * var(--u) * -1);
-    background-size: calc(var(--frame-w) * var(--u))
-      calc(var(--frame-h) * var(--u));
+    background: var(--literal-placeholder) 0 0 / 100% 100% no-repeat;
   }
 
   img {
     position: absolute;
-    top: calc(var(--oy) * var(--u) * -1);
-    left: calc(var(--ox) * var(--u) * -1);
-    inline-size: calc(var(--frame-w) * var(--u));
-    max-inline-size: none;
-    block-size: calc(var(--frame-h) * var(--u));
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
   }
 }
 
@@ -84,8 +52,8 @@
 
 [data-literal-drawer="window"] {
   position: absolute;
-  top: calc((var(--window-y) - var(--oy)) * var(--u));
-  left: calc((var(--window-x) - var(--ox)) * var(--u));
+  top: calc(var(--window-y) * var(--u));
+  left: calc(var(--window-x) * var(--u));
   inline-size: calc(var(--window-w) * var(--u));
   block-size: calc(var(--window-h) * var(--u));
   overflow: clip;
@@ -121,8 +89,8 @@
 
 [data-literal-drawer="key"] {
   position: absolute;
-  top: calc((var(--box-y) - var(--oy)) * var(--u));
-  left: calc((var(--box-x) - var(--ox)) * var(--u));
+  top: calc(var(--box-y) * var(--u));
+  left: calc(var(--box-x) * var(--u));
   inline-size: calc(var(--box-w) * var(--u));
   block-size: calc(var(--box-h) * var(--u));
   padding: 0;
@@ -188,7 +156,7 @@
 
 [data-slot="literal-drawer-stage"] [data-slot="drawer-content"] {
   position: absolute;
-  top: calc((var(--shut-y) - var(--oy)) * var(--u));
+  top: calc(var(--shut-y) * var(--u));
   left: 0;
   inline-size: 100%;
   block-size: calc((var(--open-y) - var(--shut-y)) * var(--u));
@@ -202,7 +170,7 @@
 [data-literal-drawer="bay"] {
   position: absolute;
   top: calc((var(--lip) - var(--shut-y)) * var(--u));
-  left: calc((var(--bay-x) - var(--ox)) * var(--u));
+  left: calc(var(--bay-x) * var(--u));
   inline-size: calc(var(--bay-w) * var(--u));
   overflow: clip;
   pointer-events: auto;
@@ -270,7 +238,7 @@
 [data-literal-drawer="front"] {
   position: absolute;
   top: 0;
-  left: calc((var(--frame-w) / 2 - var(--ox)) * var(--u));
+  left: calc(var(--frame-w) / 2 * var(--u));
   border-radius: calc(12 * var(--u));
   pointer-events: auto;
   touch-action: none;

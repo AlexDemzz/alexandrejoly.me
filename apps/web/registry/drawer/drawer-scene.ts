@@ -34,7 +34,7 @@ import { VerticalBlurShader } from "three/addons/shaders/VerticalBlurShader.js";
 import { drawerEnvironment } from "./drawer-environment";
 import { CAMERA, FLAG, FRAME, KEY, KEY_LIGHT, KEYS } from "./drawer-frame";
 import { drawerModel } from "./drawer-model";
-import type { FrameWindow, Pose } from "./drawer-rig";
+import type { Pose } from "./drawer-rig";
 
 const EXPOSURE = 0.595;
 const DIFFUSE_IBL = 0.45;
@@ -75,7 +75,7 @@ const CONTACT_SLIDE = { x: 0.007, z: 0.002 };
 export interface DrawerScene {
   dispose: () => void;
   render: (pose: Pose) => void;
-  setSize: (width: number, window: FrameWindow | null) => void;
+  setSize: (width: number) => void;
 }
 
 interface Options {
@@ -477,24 +477,11 @@ export const createDrawerScene = async (
         }
         renderer.render(scene, camera);
       },
-      setSize: (width, crop) => {
-        if (crop) {
-          camera.setViewOffset(
-            FRAME.width,
-            FRAME.height,
-            crop.x,
-            crop.y,
-            crop.w,
-            crop.h
-          );
-        } else {
-          camera.clearViewOffset();
-        }
-        const { h, w } = crop ?? { h: FRAME.height, w: FRAME.width };
+      setSize: (width) => {
         renderer.setPixelRatio(
           Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO)
         );
-        renderer.setSize(width, (width * h) / w, false);
+        renderer.setSize(width, (width * FRAME.height) / FRAME.width, false);
       },
     };
   } catch (error) {

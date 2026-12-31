@@ -54,7 +54,7 @@ const TypewriterLive = ({ active }: LiveProps) => {
       style={WINDOW_STYLE}
     >
       <Typewriter className="absolute top-(--stage-y) left-(--stage-x) w-(--stage-w)">
-        <TypewriterStage crop={false}>
+        <TypewriterStage>
           <TypewriterInput
             aria-label="Line"
             readOnly

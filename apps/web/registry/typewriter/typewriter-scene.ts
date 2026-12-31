@@ -96,14 +96,7 @@ export interface TypewriterScene {
   print: (line: number, cell: number, blow: Cell) => void;
   render: (pose: Pose) => void;
   setLamp: (lit: boolean) => void;
-  setSize: (width: number, window: FrameWindow | null) => void;
-}
-
-export interface FrameWindow {
-  h: number;
-  w: number;
-  x: number;
-  y: number;
+  setSize: (width: number) => void;
 }
 
 interface Options {
@@ -617,27 +610,14 @@ export const createTypewriterScene = async (
       setLamp: (lit) => {
         lamp.intensity = lit ? LAMP.intensity : 0;
       },
-      setSize: (width, crop) => {
-        if (crop) {
-          camera.setViewOffset(
-            FRAME.width,
-            FRAME.height,
-            crop.x,
-            crop.y,
-            crop.w,
-            crop.h
-          );
-        } else {
-          camera.clearViewOffset();
-        }
-        const { h, w } = crop ?? { h: FRAME.height, w: FRAME.width };
+      setSize: (width) => {
         renderer.setPixelRatio(
           Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO)
         );
-        renderer.setSize(width, (width * h) / w, false);
+        renderer.setSize(width, (width * FRAME.height) / FRAME.width, false);
         brim.value.set(
           renderer.domElement.height,
-          crop ? 1 : (BRIM / h) * renderer.domElement.height
+          (BRIM / FRAME.height) * renderer.domElement.height
         );
       },
     };

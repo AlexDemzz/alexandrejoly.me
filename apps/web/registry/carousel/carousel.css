@@ -160,12 +160,16 @@
   }
 }
 
-:is([data-literal-carousel="next"], [data-literal-carousel="previous"])::after {
+:is(
+  [data-literal-carousel="next"],
+  [data-literal-carousel="previous"],
+  [data-literal-carousel="play-toggle"]
+)::after {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  inline-size: max(100%, min(44px, calc(250 * var(--u))));
-  block-size: max(100%, min(44px, calc(250 * var(--u))));
+  inline-size: max(100%, min(44px, calc(284 * var(--u))));
+  block-size: max(100%, 44px);
   translate: -50% -50%;
   content: "";
 }
@@ -209,10 +213,14 @@
 
   [data-slot="slider-control"] {
     position: absolute;
-    inset: 0;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
     display: grid;
     place-items: center;
+    inline-size: max(100%, min(44px, calc(284 * var(--u))));
+    block-size: max(100%, 44px);
     border-radius: 50%;
+    translate: -50% -50%;
     cursor: ns-resize;
     touch-action: none;
   }

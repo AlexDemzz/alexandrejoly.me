@@ -1,12 +1,5 @@
 import { CAMERA, DRAWER, FLAG, FRAME, KEY, KEYS, SHEET } from "./drawer-frame";
 
-export interface FrameWindow {
-  h: number;
-  w: number;
-  x: number;
-  y: number;
-}
-
 export interface Pose {
   drawer: number;
   flag: number;

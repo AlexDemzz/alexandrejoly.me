@@ -43,7 +43,7 @@ import {
   sheetMatrix,
   SHUT_Y,
 } from "./drawer-rig";
-import type { DrawerEvent, FrameWindow, Pose, View } from "./drawer-rig";
+import type { DrawerEvent, Pose, View } from "./drawer-rig";
 import type { DrawerScene } from "./drawer-scene";
 
 import "./drawer-placeholder.css";
@@ -52,8 +52,6 @@ import "./drawer.css";
 type DrawerView = "live" | "loading" | "static";
 type KeyShape = "round" | "wide";
 
-const CROP: FrameWindow = { h: 1800, w: 1160, x: 200, y: 60 };
-const CROP_BELOW = 480;
 const BAY = { w: 1190, x: 185 };
 const SHEET_WIDTH = 1077;
 const PLACES: Record<KeyShape, readonly (readonly number[])[]> = {
@@ -102,7 +100,6 @@ function createStage() {
   let frame: HTMLElement | null = null;
   let flag: HTMLElement | null = null;
   let parts: ContentParts | null = null;
-  let crops = true;
   let close: CloseDrawer = () => false;
   let byKey = false;
   let holder: string | null = null;
@@ -111,17 +108,11 @@ function createStage() {
   const keys = new Set<KeyPart>();
   const listeners = new Set<Listener>();
 
-  const isCropped = () =>
-    crops &&
-    frame !== null &&
-    frame.clientWidth > 0 &&
-    frame.clientWidth < CROP_BELOW;
-  const view = (): View => {
-    const { w, x, y } = isCropped()
-      ? CROP
-      : { w: FRAME.width as number, x: 0, y: 0 };
-    return { scale: (frame?.clientWidth ?? 0) / w, x, y };
-  };
+  const view = (): View => ({
+    scale: (frame?.clientWidth ?? 0) / FRAME.width,
+    x: 0,
+    y: 0,
+  });
 
   const layFlag = (up: number, at: View) => {
     if (!flag) {
@@ -198,7 +189,7 @@ function createStage() {
   const show = (next: DrawerScene | null) => {
     scene = next;
     if (frame) {
-      next?.setSize(frame.clientWidth, isCropped() ? CROP : null);
+      next?.setSize(frame.clientWidth);
     }
     lay(rig.pose);
     next?.render(rig.pose);
@@ -307,12 +298,6 @@ function createStage() {
     },
     rig,
     seat,
-    setCrops: (next: boolean) => {
-      if (next !== crops) {
-        crops = next;
-        show(scene);
-      }
-    },
     setFlag: (element: HTMLElement | null) => {
       flag = element;
     },
@@ -536,10 +521,6 @@ function DrawerCanvas({
 const FRAME_BOXES = {
   "--bay-w": BAY.w,
   "--bay-x": BAY.x,
-  "--crop-h": CROP.h,
-  "--crop-w": CROP.w,
-  "--crop-x": CROP.x,
-  "--crop-y": CROP.y,
   "--frame-h": FRAME.height,
   "--frame-w": FRAME.width,
   "--key-radius": KEY.radius,
@@ -569,9 +550,8 @@ const keepInStage = (event: Event) => {
 
 function DrawerStage({
   children,
-  crop = true,
   ...props
-}: ComponentProps<"div"> & { crop?: boolean }) {
+}: ComponentProps<"div">) {
   const stage = useStage();
   const [view, setView] = useState<DrawerView>("loading");
   const [generation, setGeneration] = useState(0);
@@ -589,7 +569,6 @@ function DrawerStage({
       current = false;
     };
   }, []);
-  useLayoutEffect(() => stage.setCrops(crop), [crop, stage]);
 
   const frame = useCallback(
     (element: HTMLDivElement) => {
@@ -631,7 +610,6 @@ function DrawerStage({
 
   return (
     <div
-      data-crop={crop ? "" : undefined}
       data-slot="literal-drawer-stage"
       data-view={view}
       {...mergeProps(
