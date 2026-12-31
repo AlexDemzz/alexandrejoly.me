@@ -255,8 +255,8 @@
  * the case's back, where the item's camera puts it: 790 px down the item's
  * frame, clear of the platen's knobs (1980 wide; its stage is the Preview's inner width, at most 48rem).
  * A narrow preview drops its padding, so the machine runs to the card's edges.
- * Under 480 px the stage shows the item's crop, 980 px wide from 640 px down:
- * the same line falls 150 px down it.
+ * Under 480 px the stage shows the item's crop, 1060 px wide from 540 px down:
+ * the same line falls 250 px down it.
  */
 [data-lab="typewriter"] {
   --typewriter-wall-top: oklch(0.83 0.026 205);
@@ -305,7 +305,7 @@
   }
 
   @container (width < 480px) {
-    --desk-horizon: calc(var(--desk-stage) * 150 / 980);
+    --desk-horizon: calc(var(--desk-stage) * 250 / 1060);
   }
 }
 

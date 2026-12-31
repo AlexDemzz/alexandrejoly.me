@@ -40,13 +40,11 @@ import {
   BAR_PIVOTS,
   BARS,
   CAMERA,
-  CARRIAGE,
   FRAME,
   KEY,
   KEY_LIGHT,
   LEVER,
   PLATEN,
-  PX_PER_METRE,
   VIBRATOR,
 } from "./typewriter-frame";
 import { typewriterModel } from "./typewriter-model";
@@ -516,7 +514,6 @@ export const createTypewriterScene = async (
       PLATEN.axis[2] + PLATEN.radius + LAMP.out
     );
     scene.add(lamp);
-    let cropped: FrameWindow | null = null;
 
     model.updateMatrixWorld(true);
     const keys = new Map<string, KeyNode>();
@@ -605,16 +602,6 @@ export const createTypewriterScene = async (
         .copy(leverRest)
         .multiply(turn.setFromAxisAngle(Y_AXIS, pose.lever * LEVER.throw));
       sheet.setFront(pose.front);
-      if (cropped) {
-        camera.setViewOffset(
-          FRAME.width,
-          FRAME.height,
-          cropped.x + (pose.view - CARRIAGE.start) * PX_PER_METRE,
-          cropped.y,
-          cropped.w,
-          cropped.h
-        );
-      }
       renderer.render(scene, camera);
     };
 
@@ -631,18 +618,26 @@ export const createTypewriterScene = async (
         lamp.intensity = lit ? LAMP.intensity : 0;
       },
       setSize: (width, crop) => {
-        cropped = crop;
-        if (!cropped) {
+        if (crop) {
+          camera.setViewOffset(
+            FRAME.width,
+            FRAME.height,
+            crop.x,
+            crop.y,
+            crop.w,
+            crop.h
+          );
+        } else {
           camera.clearViewOffset();
         }
-        const { h, w } = cropped ?? { h: FRAME.height, w: FRAME.width };
+        const { h, w } = crop ?? { h: FRAME.height, w: FRAME.width };
         renderer.setPixelRatio(
           Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO)
         );
         renderer.setSize(width, (width * h) / w, false);
         brim.value.set(
           renderer.domElement.height,
-          cropped ? 1 : (BRIM / h) * renderer.domElement.height
+          crop ? 1 : (BRIM / h) * renderer.domElement.height
         );
       },
     };

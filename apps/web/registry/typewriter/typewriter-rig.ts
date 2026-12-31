@@ -17,7 +17,6 @@ export interface Pose {
   lever: number;
   ribbon: number;
   roll: number;
-  view: number;
 }
 
 export type TypewriterEvent =
@@ -65,8 +64,6 @@ const COVERED_MS = 42;
 const STEPPED_MS = 4;
 const SHIFT_HELD_MS = 220;
 const JAM_DEPTH = 0.3;
-const VIEW_RATE = 14;
-const VIEW_SETTLED = 2e-5;
 const THROW_MS = 95;
 const FEED_FROM_MS = 15;
 const LEVER_BACK_MS = 110;
@@ -189,7 +186,6 @@ export interface Rig {
   readonly pose: Pose;
   releaseLever: (speed: number) => void;
   setReducedMotion: (reduced: boolean) => void;
-  setTracking: (tracking: boolean) => void;
   setValue: (value: string, strokes?: number) => void;
   readonly sheet: Sheet;
 }
@@ -210,10 +206,8 @@ export const createRig = (
     lever: 0,
     ribbon: 0,
     roll: SHEET.line,
-    view: HOME,
   };
   let line = 1;
-  let tracking = false;
   let planned = "";
   const queue: (Job | { kind: "return" })[] = [];
   let running: Running[] = [];
@@ -570,17 +564,6 @@ export const createRig = (
     }
   };
 
-  const stepView = (dt: number) => {
-    if (!tracking || returning?.phase === "hand") {
-      return;
-    }
-    const away = pose.carriage - pose.view;
-    pose.view =
-      reduced || Math.abs(away) < VIEW_SETTLED
-        ? pose.carriage
-        : pose.view + away * (1 - Math.exp(-VIEW_RATE * dt));
-  };
-
   const holdHands = () => {
     for (const name of latched) {
       hold(name, 1);
@@ -602,7 +585,6 @@ export const createRig = (
     holdHands();
     stepReturn();
     stepCarriage(dt);
-    stepView(dt);
   };
 
   const still = () =>
@@ -610,7 +592,6 @@ export const createRig = (
     running.length === 0 &&
     taps.length === 0 &&
     !returning &&
-    (!tracking || pose.view === pose.carriage) &&
     pose.carriage === carriageTarget;
 
   const tick = (now: number) => {
@@ -623,7 +604,6 @@ export const createRig = (
       runThrough();
       taps = [];
       holdHands();
-      stepView(elapsed);
     } else {
       let left = elapsed;
       while (left > 0) {
@@ -769,7 +749,6 @@ export const createRig = (
       sheet.lines[line] = typed(value);
       carriageTarget = carriageAt([...value].length);
       pose.carriage = carriageTarget;
-      pose.view = carriageTarget;
       carriageVelocity = 0;
       wake();
     },
@@ -787,12 +766,6 @@ export const createRig = (
     },
     setReducedMotion: (value) => {
       reduced = value;
-    },
-    setTracking: (value) => {
-      if (value !== tracking) {
-        tracking = value;
-        pose.view = pose.carriage;
-      }
     },
     latchKey: (name, down) => {
       if (down === latched.has(name)) {

@@ -49,9 +49,10 @@ const CELLS = CARRIAGE.cells;
 const LEVER_TRAVEL = CARRIAGE.pitch * (CELLS - 1);
 const LEVER_PX_PER_METRE = (LEVER_START.x - LEVER_END.x) / LEVER_TRAVEL;
 const PITCH = CARRIAGE.pitch * PX_PER_METRE;
-const CROP: FrameWindow = { h: 1130, w: 980, x: 614, y: 640 };
+const CROP: FrameWindow = { h: 1200, w: 1060, x: 547, y: 540 };
 const CROP_BELOW = 480;
 const DRAG_SLOP = 3;
+const SWIPE_SLOP = 8;
 const VELOCITY_WINDOW_MS = 80;
 
 const webglAvailable = () => {
@@ -69,6 +70,7 @@ function createStage() {
   let frame: HTMLElement | null = null;
   let mark: HTMLElement | null = null;
   let lit = false;
+  let touched = false;
   let crops = true;
   const listeners = new Set<Listener>();
   let onHandCatch = () => {};
@@ -78,7 +80,6 @@ function createStage() {
   const travelled = (x: number) => (x - CARRIAGE.start) * PX_PER_METRE;
   const place = (pose: Pose) => {
     frame?.style.setProperty("--carriage", String(travelled(pose.carriage)));
-    frame?.style.setProperty("--view", String(travelled(pose.view)));
   };
   const isCropped = () =>
     crops &&
@@ -117,7 +118,6 @@ function createStage() {
 
   const show = (next: TypewriterScene | null) => {
     scene = next;
-    rig.setTracking(next !== null && isCropped());
     if (frame) {
       next?.setSize(frame.clientWidth, isCropped() ? CROP : null);
     }
@@ -141,8 +141,7 @@ function createStage() {
       const left = frame?.getBoundingClientRect().left ?? 0;
       const live = scene !== null;
       const carriage = live ? travelled(rig.pose.carriage) : 0;
-      const view = live ? travelled(rig.pose.view) : 0;
-      const x = (clientX - left) * scale() + (isCropped() ? CROP.x + view : 0);
+      const x = (clientX - left) * scale() + (isCropped() ? CROP.x : 0);
       return Math.max(
         0,
         Math.round((x - PRINT.x + PITCH / 2 - carriage) / PITCH)
@@ -171,6 +170,12 @@ function createStage() {
     },
     rig,
     scale,
+    get touched() {
+      return touched;
+    },
+    setTouched: (next: boolean) => {
+      touched = next;
+    },
     setHandCatch: (handler: () => void) => {
       onHandCatch = handler;
     },
@@ -444,10 +449,16 @@ function TypewriterStage({
                 '[data-literal-typewriter="lever"], [data-literal-typewriter="key"]'
               )
             ) {
-              field.current?.focus({ preventScroll: true });
+              const line = field.current?.getBoundingClientRect();
+              if (!stage.touched || (line && event.clientY <= line.bottom)) {
+                field.current?.focus({ preventScroll: true });
+              }
             }
           },
-          onPointerDownCapture: () => stage.light(false),
+          onPointerDownCapture: (event: PointerEvent<HTMLDivElement>) => {
+            stage.setTouched(event.pointerType === "touch");
+            stage.light(false);
+          },
           ref: frame,
           style: FRAME_BOXES as CSSProperties,
         },
@@ -513,6 +524,7 @@ function TypewriterKeys() {
     once: null,
   });
   const repeat = useRef(0);
+  const repeated = useRef(false);
   useEffect(() => () => window.clearTimeout(repeat.current), []);
 
   const type = (element: HTMLInputElement, text: string) => {
@@ -561,6 +573,14 @@ function TypewriterKeys() {
     }
   };
 
+  const holdErase = () => {
+    stopRepeat();
+    repeat.current = window.setTimeout(() => {
+      repeated.current = true;
+      eraseAgain();
+    }, REPEAT_AFTER_MS);
+  };
+
   const release = () => {
     const { once } = shift.current;
     if (once) {
@@ -596,8 +616,6 @@ function TypewriterKeys() {
     }
     if (name === "Key_backspace") {
       erase(element);
-      stopRepeat();
-      repeat.current = window.setTimeout(eraseAgain, REPEAT_AFTER_MS);
       return;
     }
     const typed = name === "Space" ? " " : (char ?? "");
@@ -621,13 +639,26 @@ function TypewriterKeys() {
               return;
             }
             event.preventDefault();
+            repeated.current = false;
             if (event.pointerType !== "touch") {
               field.current?.focus({ preventScroll: true });
+              strike(name, char);
             }
-            strike(name, char);
+            if (name === "Key_backspace") {
+              holdErase();
+            }
           }}
+          onMouseDown={(event: MouseEvent<HTMLButtonElement>) =>
+            event.preventDefault()
+          }
+          onPointerCancel={stopRepeat}
           onPointerLeave={stopRepeat}
-          onPointerUp={stopRepeat}
+          onPointerUp={(event: PointerEvent<HTMLButtonElement>) => {
+            stopRepeat();
+            if (event.pointerType === "touch" && !repeated.current) {
+              strike(name, char);
+            }
+          }}
           style={
             {
               "--box-h": h,
@@ -641,6 +672,91 @@ function TypewriterKeys() {
       ))}
     </div>
   );
+}
+
+interface Pull {
+  held: boolean;
+  id: number;
+  samples: { t: number; x: number }[];
+  scale: number;
+  slop: number;
+  startX: number;
+}
+
+function useCarriagePull() {
+  const { clear, stage } = useTypewriterContext();
+  const pull = useRef<Pull | null>(null);
+
+  const cancel = () => {
+    if (pull.current?.held) {
+      stage.rig.releaseLever(0);
+    }
+    pull.current = null;
+  };
+
+  const start = (event: PointerEvent<HTMLElement>, slop: number) => {
+    if (event.button !== 0 || !clear.current || pull.current) {
+      return;
+    }
+    event.currentTarget.setPointerCapture(event.pointerId);
+    pull.current = {
+      held: false,
+      id: event.pointerId,
+      samples: [{ t: event.timeStamp, x: event.clientX }],
+      scale: stage.scale(),
+      slop,
+      startX: event.clientX,
+    };
+  };
+
+  const move = (event: PointerEvent<HTMLElement>) => {
+    const state = pull.current;
+    if (!state || state.id !== event.pointerId) {
+      return false;
+    }
+    state.samples.push({ t: event.timeStamp, x: event.clientX });
+    while (
+      state.samples.length > 2 &&
+      event.timeStamp - state.samples[0].t > VELOCITY_WINDOW_MS
+    ) {
+      state.samples.shift();
+    }
+    if (!state.held) {
+      if (Math.abs(event.clientX - state.startX) < state.slop) {
+        return false;
+      }
+      state.held = stage.rig.holdLever(0);
+      if (!state.held) {
+        pull.current = null;
+        return false;
+      }
+    }
+    stage.rig.holdLever(
+      ((event.clientX - state.startX) * state.scale) / LEVER_PX_PER_METRE
+    );
+    return true;
+  };
+
+  const end = (event: PointerEvent<HTMLElement>) => {
+    const state = pull.current;
+    if (!state || state.id !== event.pointerId) {
+      return null;
+    }
+    pull.current = null;
+    if (!state.held) {
+      return "press";
+    }
+    const [first] = state.samples;
+    const dt = (event.timeStamp - first.t) / 1000;
+    const speed =
+      dt > 0
+        ? ((event.clientX - first.x) * state.scale) / LEVER_PX_PER_METRE / dt
+        : 0;
+    stage.rig.releaseLever(Math.max(speed, 0));
+    return "pull";
+  };
+
+  return { cancel, end, move, start };
 }
 
 const WORD = /[\p{L}\p{N}'_-]/u;
@@ -687,6 +803,7 @@ function TypewriterInput({
   useLayoutEffect(() => {
     shared.current = controller;
   }, [controller, shared]);
+  const pull = useCarriagePull();
   const placed = useRef(false);
   const timer = useRef(0);
   const leaving = useRef<string | null>(null);
@@ -757,6 +874,7 @@ function TypewriterInput({
 
   const empty = useCallback(() => {
     const button = clear.current;
+    const wasFocused = document.activeElement === field.current;
     if (button?.isConnected) {
       button.dataset.allow = "";
       button.click();
@@ -764,7 +882,10 @@ function TypewriterInput({
     } else {
       controller.clear();
     }
-  }, [clear, controller]);
+    if (stage.touched && !wasFocused) {
+      field.current?.blur();
+    }
+  }, [clear, controller, field, stage]);
 
   useLayoutEffect(() => {
     stage.setOnFrame(() => {
@@ -940,13 +1061,21 @@ function TypewriterInput({
           },
           onPointerCancel: () => {
             anchor.current = null;
+            pull.cancel();
           },
           onPointerDown: (event: PointerEvent<HTMLInputElement>) => {
+            if (event.pointerType === "touch") {
+              pull.start(event, SWIPE_SLOP);
+            }
             if (event.pointerType === "mouse" && event.button === 0) {
               event.currentTarget.setPointerCapture(event.pointerId);
             }
           },
           onPointerMove: (event: PointerEvent<HTMLInputElement>) => {
+            if (event.pointerType === "touch") {
+              pull.move(event);
+              return;
+            }
             const element = event.currentTarget;
             const from = anchor.current;
             const cell = Math.min(
@@ -961,8 +1090,9 @@ function TypewriterInput({
               select(element, from, cell);
             }
           },
-          onPointerUp: () => {
+          onPointerUp: (event: PointerEvent<HTMLInputElement>) => {
             anchor.current = null;
+            pull.end(event);
           },
           ref: field,
         },
@@ -977,20 +1107,7 @@ function TypewriterClear({
   ...props
 }: ComponentProps<typeof SdkInputClear>) {
   const { clear, field, leave, stage } = useTypewriterContext();
-  const drag = useRef<{
-    id: number;
-    held: boolean;
-    samples: { t: number; x: number }[];
-    startX: number;
-    scale: number;
-  } | null>(null);
-
-  const metresOf = (clientX: number) => {
-    const state = drag.current;
-    return state
-      ? ((clientX - state.startX) * state.scale) / LEVER_PX_PER_METRE
-      : 0;
-  };
+  const pull = useCarriagePull();
 
   return (
     <div
@@ -1007,79 +1124,25 @@ function TypewriterClear({
         event.preventDefault();
         event.stopPropagation();
       }}
-      onLostPointerCapture={() => {
-        drag.current = null;
-      }}
       onMouseDown={(event) => event.preventDefault()}
       onPointerCancel={(event) => {
-        if (drag.current?.held) {
-          stage.rig.releaseLever(0);
-        }
         event.currentTarget.removeAttribute("data-held");
-        drag.current = null;
+        pull.cancel();
       }}
-      onPointerDown={(event) => {
-        if (event.button !== 0 || !clear.current) {
-          return;
-        }
-
-        event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = {
-          held: false,
-          id: event.pointerId,
-          samples: [{ t: event.timeStamp, x: event.clientX }],
-          scale: stage.scale(),
-          startX: event.clientX,
-        };
-      }}
+      onPointerDown={(event) => pull.start(event, DRAG_SLOP)}
       onPointerMove={(event) => {
-        const state = drag.current;
-        if (!state || state.id !== event.pointerId) {
-          return;
-        }
-        state.samples.push({ t: event.timeStamp, x: event.clientX });
-        while (
-          state.samples.length > 2 &&
-          event.timeStamp - state.samples[0].t > VELOCITY_WINDOW_MS
-        ) {
-          state.samples.shift();
-        }
-        if (!state.held && Math.abs(event.clientX - state.startX) < DRAG_SLOP) {
-          return;
-        }
-        if (!state.held) {
-          state.held = stage.rig.holdLever(0);
-          if (!state.held) {
-            drag.current = null;
-            return;
-          }
+        if (pull.move(event)) {
           event.currentTarget.dataset.held = "";
         }
-        stage.rig.holdLever(metresOf(event.clientX));
       }}
       onPointerUp={(event) => {
-        const state = drag.current;
-        drag.current = null;
         event.currentTarget.removeAttribute("data-held");
-        if (!state) {
-          return;
-        }
-        if (!state.held) {
+        const ended = pull.end(event);
+        if (ended === "press") {
           leave.current();
-          return;
-        }
-        if (event.pointerType !== "touch") {
+        } else if (ended === "pull" && event.pointerType !== "touch") {
           field.current?.focus({ preventScroll: true });
         }
-        const first = state.samples[0];
-        const dt = (event.timeStamp - first.t) / 1000;
-        const speed =
-          dt > 0
-            ? ((event.clientX - first.x) * state.scale) /
-              LEVER_PX_PER_METRE /
-              dt
-            : 0;
-        stage.rig.releaseLever(Math.max(speed, 0));
       }}
     >
       <SdkInputClear
