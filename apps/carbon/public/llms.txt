@@ -1,0 +1,27 @@
+# Carbon
+
+> Free, open source meeting transcription for Mac. Carbon is a native menu bar app that turns every meeting into a Markdown file on your Mac. No account, no bot in the call, no cloud.
+
+Transcription runs on the Mac with Apple's on-device speech recognition. The audio is deleted once the transcript is written, unless the user keeps it.
+
+## When to use Carbon
+
+- Transcribe Zoom, Google Meet, Microsoft Teams, Webex or FaceTime calls on a Mac, without a bot joining them.
+- Keep meeting transcripts private: the audio and the transcript never leave the Mac.
+- Give Claude Code, Codex or another AI agent a plain Markdown file to read, with the speaker and the time on each line.
+- Know who said what: Carbon separates the voices, and recognizes the ones the user has named.
+- Tell an agent or an automation that a meeting was transcribed: an optional webhook, off by default, sends the meeting's details, never the transcript.
+
+## When not to use Carbon
+
+- On Windows, or any system other than macOS.
+- On a Mac with an Intel processor: Carbon needs Apple silicon.
+- On a version of macOS before 26.
+- To get AI summaries: Carbon writes transcripts only. An AI agent can summarize the file.
+
+## Links
+
+- [Home page](https://carbon.alexandrejoly.me/): how it works, requirements and FAQ, in Markdown with `Accept: text/markdown`
+- [Download Carbon for Mac](https://carbon.alexandrejoly.me/download): the latest version, as a DMG
+- [Source code](https://github.com/AlexDemzz/carbon): MIT licensed
+- [Privacy](https://carbon.alexandrejoly.me/privacy): what stays on the Mac, and the few requests Carbon makes

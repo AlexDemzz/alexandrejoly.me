@@ -14,8 +14,21 @@ From the repository root:
 pnpm install
 pnpm --filter carbon dev            # http://localhost:3002
 pnpm --filter carbon check-types
+pnpm --filter carbon test
 pnpm --filter carbon build          # prerenders dist/client/index.html
 ```
+
+## Agents and search
+
+`/` and unknown paths answer Markdown to a request that prefers `text/markdown` in `Accept`, and HTML to everyone else:
+
+```sh
+curl -H "Accept: text/markdown" https://carbon.alexandrejoly.me/
+```
+
+`/` is prerendered, so `run_worker_first` in `wrangler.jsonc` sends it to the Worker (`src/server.ts`), which picks the version. Other static files, `/privacy` included, never reach the Worker.
+
+The page and its Markdown version share their copy, in `src/lib/home-content.ts`. `public/llms.txt` is written by hand: when a requirement or a feature changes, update it too.
 
 ## The film
 
