@@ -3,7 +3,12 @@
   "name": "carbon",
   "compatibility_date": "2026-10-19",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry",
+  "main": "./src/server.ts",
+  "assets": {
+    "binding": "ASSETS",
+    // The prerendered home page also has a Markdown version, chosen on Accept.
+    "run_worker_first": ["/"],
+  },
   "routes": [{ "pattern": "carbon.alexandrejoly.me", "custom_domain": true }],
   "observability": { "enabled": true },
 }

@@ -56,7 +56,7 @@ const Privacy = () => (
       <Text>
         No account to sign in to, no analytics, and no server of mine for Carbon
         to report to. Nothing about your meetings, or how you use Carbon, is
-        sent anywhere.
+        sent anywhere, unless you turn on the webhook.
       </Text>
     </AnchoredSection>
 
@@ -64,10 +64,14 @@ const Privacy = () => (
       <Text>
         Carbon asks <Code>carbon.alexandrejoly.me</Code> whether a newer version
         exists, and downloads it if there is one. That’s Sparkle, and it’s the
-        only call Carbon makes. You can turn automatic checks off in Settings.
+        only call Carbon makes by default. You can turn automatic checks off in
+        Settings.
       </Text>
       <Text>
-        The only other traffic is macOS downloading Apple’s own speech models.
+        The only other traffic is macOS downloading Apple’s own speech models
+        and, if you turn it on, the webhook, which sends each meeting’s details,
+        such as its title, times, participants and file path, to the URL you
+        set, never its transcript.
       </Text>
     </AnchoredSection>
 
