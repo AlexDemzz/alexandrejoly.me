@@ -23,7 +23,7 @@ export const OgCard = () => (
     <p
       style={{
         color: COLOR.pageMuted,
-        fontSize: 52,
+        fontSize: 48,
         letterSpacing: -0.8,
         lineHeight: 1.3,
         margin: 0,
@@ -33,9 +33,9 @@ export const OgCard = () => (
       <strong style={{ color: COLOR.pageForeground, fontWeight: 600 }}>
         Carbon
       </strong>{" "}
-      is a lightweight, native macOS app that turns every meeting into a
-      Markdown file on your Mac, ready for any AI agent. No sign-in, no bot, no
-      cloud.
+      is free, open source meeting transcription for Mac: a lightweight, native
+      app that turns every meeting into a Markdown file on your Mac, ready for
+      any AI agent. No sign-in, no bot, no cloud.
     </p>
   </AbsoluteFill>
 );

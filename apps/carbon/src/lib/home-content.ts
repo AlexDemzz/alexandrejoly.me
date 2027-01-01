@@ -19,7 +19,10 @@ interface HomeSection {
 export const STARTS: HomeSection = {
   body: [
     "When Zoom, Google Meet, Teams or any other meeting app starts using your microphone, Carbon starts transcribing. ",
-    { emphasis: "The dot in its menu bar icon stays red" },
+    {
+      emphasis:
+        "Its menu bar icon becomes three bars that follow your microphone",
+    },
     " for as long as it does. Click Stop on its notification and nothing is kept.",
   ],
   id: "starts",
