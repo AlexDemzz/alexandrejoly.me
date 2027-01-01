@@ -4,7 +4,7 @@ A figure is an animated scene between an article's paragraphs, built with the `s
 
 ## Build
 
-1. Load the `stageshow` skill, and import the kit from its copy vendored in `apps/web/src/stageshow/kit`. That copy carries fixes for this app, so it can differ from the skill's:
+1. Load the `stageshow` skill, and import the kit from its copy vendored in `apps/web/src/stageshow/kit`. The skill comes from a public repo: make a fix for this app in the vendored copy, which can therefore differ from the skill's:
    - The app builds with the React Compiler, which deletes an unused read such as `void el.offsetWidth`. Force a reflow with a call: `el.getBoundingClientRect()` (as in `kit/motion/Roll.tsx`).
 2. Put the figure in `src/writing/<slug>/<figure>-animation.tsx` and `.css`, its styles scoped under one short class (`.xx`). Register its name in `figure-names.ts` (`FIGURE_TEXT`, with a sentence for the Markdown twin when the caption is not enough) and its component in `figures.tsx`.
 3. Give the `Stage` the `paused` from `useFigurePlayback()`, `play="loop"`, a `compact` layout below 560px and a `poster`: the story in one frame, which reduced motion shows.

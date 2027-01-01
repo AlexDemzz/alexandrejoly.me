@@ -71,7 +71,7 @@ The mark over a one-sentence 20px statement, then sections whose titles sit abov
 
 ### Layout
 
-- **Column** `max-w-column` (624px, a 576px measure inside the `px-6` gutters), `py-12 sm:py-32 md:py-16`: every page without navigation.
+- **Column** `max-w-column` (624px, a 576px measure inside the `px-6` gutters), `py-12 sm:py-32 md:py-16`: every page without navigation. Everything in a section stays within the column, hover states included.
 - **Index page** (`IndexPage`): a crumb to the root, the `h1` with its intro flush under it, then one titled list of rows to its pages. Each page under an index carries a crumb back to it.
 - Sections: the title above its rows with a 16px gap, at every width. On a page of sections, they sit 48px apart and 64px from the header and the footer, in a `SectionStack` of `Section spacing="none"`, so the breaks around them read larger than the gaps between them.
 - The first row of a section has no top padding, so its title lines up with the section title, and the last row has no bottom padding, so the gap after it is the visible one.

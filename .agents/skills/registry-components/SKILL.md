@@ -34,6 +34,9 @@ Done when `og:images` prints "OG images up to date".
 
 A registry file reads like stock shadcn source: code only, with no comments, since it ships verbatim to every install. Oxlint ignores `apps/web/registry/**`, so the file needs no `oxlint-disable` directive. Behaviour, caveats and browser support go on the component's docs page.
 
+- Ship what the part needs to work. A formatting extra (a `99+` cap, `max`, `tabular-nums`) is a display prop, with the convention shown in a demo.
+- A shadcn primitive inside an item keeps its stock look: pick a variant, pass layout classes. Exception: a shape the item's geometry needs.
+
 ## Icons
 
 A registry file draws each icon with `IconPlaceholder` from `@/components/icon-placeholder`, named in all five libraries shadcn supports, as stock shadcn source does:
@@ -91,7 +94,7 @@ Done when the server HTML already shows the right state: `curl` the docs page fr
 `apps/web/plugins/component-code.ts` highlights every code block of a docs page at build time, so the page loads no Shiki and has no pending state. It reads:
 
 - the source in `apps/web/registry/<name>.tsx`;
-- the usage snippet in `apps/web/src/components/docs/registry-usage.ts`: `imports` and `markup` as two plain strings, shown as two cards as in the shadcn docs, kept apart from the JSX of `registry-docs.tsx`;
+- the usage snippet in `apps/web/src/components/docs/registry-usage.ts`: `imports` and `markup` as two plain strings, shown as two cards as in the shadcn docs, kept apart from the JSX of `registry-docs.tsx`. The markup uses the item's own parts and plain HTML;
 - every demo named `<name>-*.tsx` in `apps/web/src/components/demos/`. Name a component's demo and examples after it, or their code tab stays empty.
 
 ## Demos
@@ -105,6 +108,12 @@ A demo file ships whole in its code tab, so it holds exactly what a reader copie
 ## API reference
 
 Each table lists only the props the part adds, as the shadcn docs do: `extends` already covers everything the target accepts. List `render` on each part that takes it (see Polymorphism).
+
+`wcag` lists the criteria the item's own code meets with any theme, which leaves out contrast and what the wrapped part provides. None left: no list. Descriptions leave WCAG out.
+
+## Docs copy
+
+Document what our layer adds, and link what ui.shadcn.com already says. Remarks on upstream libraries are theirs to make.
 
 ## Browser support
 

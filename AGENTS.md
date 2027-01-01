@@ -17,7 +17,11 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
 - UI work in any app or package: read `DESIGN.md` first.
 - Registry work (a component in `apps/web/registry/`, its docs page or demos): load the `registry-components` skill (`.agents/skills/registry-components/SKILL.md`) first.
 - Articles in `apps/web/src/writing/` and their figures: load the `article-writing` skill (`.agents/skills/article-writing/SKILL.md`) first.
-- Writing docs (docs pages, demo copy, README, `.agents/skills/`): load the `better-writing` skill first and write with it.
+- Writing docs (docs pages, demo copy, README, `.agents/skills/`): load the `better-writing` skill first and write with it. Docs and commits name products and credited authors only.
+- `DESIGN.md` holds reusable design rules only, with no page, product or piece by name. Process goes in a skill, the why of a one-off value in a code comment.
+- Icons: Phosphor, in every app and package; registry files keep `IconPlaceholder` and its libraries. An icon Phosphor lacks is a question for the owner.
+- A shadcn component keeps its stock file: theme it where `DESIGN.md` asks, take usage from its page on ui.shadcn.com, and silence lint on it in `oxlint.config.ts`.
+- Research notes go to the session scratch folder, whatever the research skill says.
 
 # Ultracite Code Standards
 
